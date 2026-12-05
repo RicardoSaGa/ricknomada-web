@@ -1,0 +1,67 @@
+---
+// Fila deslizable de tarjetas: en celular se desliza con el dedo; en compu, con las flechas.
+type Props = { titulo: string; enlace?: string; textoEnlace?: string };
+const { titulo, enlace, textoEnlace = "Ver todo →" } = Astro.props;
+---
+<section class="car max-w-sitio" data-carrusel>
+  <div class="cab">
+    <h2>{titulo}</h2>
+    <div class="der">
+      {enlace && <a href={enlace}>{textoEnlace}</a>}
+      <div class="fl">
+        <button type="button" class="ant" aria-label={`Anteriores de ${titulo}`} disabled>‹</button>
+        <button type="button" class="sig" aria-label={`Siguientes de ${titulo}`}>›</button>
+      </div>
+    </div>
+  </div>
+  <ul class="pista" aria-label={titulo}><slot /></ul>
+</section>
+
+<style>
+  .car { margin: 0 auto; padding: clamp(28px, 4vw, 56px) max(4vw, 16px) 0; }
+  .cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+  h2 { font-size: clamp(34px, 5vw, 56px); margin: 0; }
+  .der { display: flex; align-items: center; gap: 1rem; }
+  .der a { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .fl { display: flex; gap: .4rem; }
+  .fl button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--background); font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s, opacity .2s; }
+  .fl button:hover:not(:disabled) { background: var(--muted); }
+  .fl button:disabled { opacity: .3; cursor: default; }
+  .pista { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2rem) / 3); gap: 1rem; margin: 0; padding: 4px 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pista::-webkit-scrollbar { display: none; }
+  .pista > :global(*) { scroll-snap-align: start; }
+  @media (max-width: 1000px) { .pista { grid-auto-columns: calc((100% - 1rem) / 2.15); } }
+  @media (max-width: 640px) {
+    .car { padding-inline: 0; }
+    .cab { padding-inline: 16px; }
+    .fl { display: none; }
+    .pista { grid-auto-columns: 82%; padding-inline: 16px; scroll-padding-inline: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pista { scroll-behavior: auto; } }
+</style>
+
+<script>
+  function iniciarCarruseles() {
+    document.querySelectorAll<HTMLElement>("[data-carrusel]").forEach(c => {
+      if (c.dataset.listo) return;
+      c.dataset.listo = "1";
+      const pista = c.querySelector<HTMLElement>(".pista")!;
+      const ant = c.querySelector<HTMLButtonElement>(".ant")!;
+      const sig = c.querySelector<HTMLButtonElement>(".sig")!;
+      const revisar = () => {
+        const max = pista.scrollWidth - pista.clientWidth - 4;
+        ant.disabled = pista.scrollLeft <= 4;
+        sig.disabled = pista.scrollLeft >= max;
+        if (max <= 0) c.querySelector<HTMLElement>(".fl")!.style.visibility = "hidden";
+      };
+      const paso = () => (pista.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? pista.clientWidth;
+      ant.addEventListener("click", () => pista.scrollBy({ left: -(paso() + 16) * Math.max(1, Math.floor(pista.clientWidth / paso())) }));
+      sig.addEventListener("click", () => pista.scrollBy({ left: (paso() + 16) * Math.max(1, Math.floor(pista.clientWidth / paso())) }));
+      pista.addEventListener("scroll", revisar, { passive: true });
+      addEventListener("resize", revisar);
+      revisar();
+    });
+  }
+  iniciarCarruseles();
+  document.addEventListener("astro:page-load", iniciarCarruseles);
+</script>

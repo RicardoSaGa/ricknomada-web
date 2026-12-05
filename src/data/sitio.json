@@ -101,6 +101,73 @@
         "valor": "97%",
         "texto": "del público de Facebook es de México: Monterrey, Guadalupe y Apodaca"
       }
+    ],
+    "presentacion": [
+      {
+        "activo": true,
+        "etiqueta": "Navidad 2026",
+        "titulo": "Luces, pistas de hielo y planes gratis en Monterrey",
+        "texto": "Macro Navidad, Luztopía, Plaza Zaragoza y el show de Apodaca: fechas, horarios y precios en un solo lugar.",
+        "imagen": "/src/assets/rutas/navidad-contigo-apodaca/pino.jpg",
+        "imagenAlt": "Pino navideño gigante iluminado en Apodaca",
+        "boton": "Ver fechas y horarios",
+        "enlace": "/posts/navidad-monterrey-2026-luces-pistas-de-hielo/",
+        "boton2": "",
+        "enlace2": "",
+        "hasta": "2027-01-07"
+      },
+      {
+        "activo": true,
+        "etiqueta": "Gratis · Apodaca",
+        "titulo": "El show sobre hielo donde Santa hace nevar",
+        "texto": "Patinadores, acróbatas y nieve sobre el público. Cómo registrarte y dónde es exactamente.",
+        "imagen": "/src/assets/rutas/navidad-contigo-apodaca/santa-nevando.jpg",
+        "imagenAlt": "Santa haciendo nevar sobre la pista de hielo en Apodaca",
+        "boton": "Cómo ir",
+        "enlace": "/posts/navidad-contigo-apodaca-show-sobre-hielo/",
+        "boton2": "",
+        "enlace2": "",
+        "hasta": "2027-01-07"
+      },
+      {
+        "activo": true,
+        "etiqueta": "Nuevo · solo en diciembre",
+        "titulo": "Tu Senderismo Wrapped 2026",
+        "texto": "Marca los cerros que subiste este año y saca tu tarjeta para historias, con tu apodo de senderista.",
+        "imagen": "/src/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg",
+        "imagenAlt": "Antena del Cerro de la Silla sobre el mar de nubes",
+        "boton": "Armar el mío",
+        "enlace": "/wrapped/",
+        "boton2": "",
+        "enlace2": "",
+        "hasta": "2027-01-15"
+      },
+      {
+        "activo": true,
+        "etiqueta": "Temporada de frío",
+        "titulo": "4 cerros para subir en invierno",
+        "texto": "Cuánto se tarda cada uno, qué tan pesado es y qué llevar para no congelarte esperando la cama de nubes.",
+        "imagen": "/src/assets/rutas/la-rayita-la-huasteca/02.jpg",
+        "imagenAlt": "La Huasteca pintada de rosa al amanecer desde La Rayita",
+        "boton": "Ver los cerros",
+        "enlace": "/posts/cerros-para-subir-en-invierno-monterrey/",
+        "boton2": "",
+        "enlace2": "",
+        "hasta": ""
+      },
+      {
+        "activo": true,
+        "etiqueta": "Nuevo León, a pie, en moto y con dron",
+        "titulo": "Lugares que sí vale la pena visitar",
+        "texto": "Te cuento cómo llegar, cuánto cuesta y qué hay, de cada cerro, cascada y mirador al que he ido.",
+        "imagen": "/src/assets/rutas/cerro-de-la-silla-pico-antenas/02.jpg",
+        "imagenAlt": "Mar de nubes desde el Pico Antenas del Cerro de la Silla al amanecer",
+        "boton": "Ver lugares",
+        "enlace": "/posts/",
+        "boton2": "Senderismo Wrapped",
+        "enlace2": "/wrapped/",
+        "hasta": ""
+      }
     ]
   },
   "anunciate": {

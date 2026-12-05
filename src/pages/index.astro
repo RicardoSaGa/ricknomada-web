@@ -6,6 +6,8 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tarjeta from "@/components/Tarjeta.astro";
 import Anuncio from "@/components/Anuncio.astro";
+import Presentacion from "@/components/Presentacion.astro";
+import Carrusel from "@/components/Carrusel.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { monetizacion } from "@/monetizacion";
 import sitio from "@/data/sitio.json";
@@ -14,9 +16,9 @@ import heroImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/02.jpg";
 import wrappedImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg";
 
 const posts = getSortedPosts(await getCollection("posts"));
-const destacados = posts.filter(p => p.data.featured).slice(0, 3);
-const noticias = posts.filter(p => p.data.tipo === "noticia").slice(0, 3);
-const recientes = posts.filter(p => !destacados.includes(p) && p.data.tipo !== "noticia").slice(0, 6);
+const destacados = posts.filter(p => p.data.featured).slice(0, 8);
+const noticias = posts.filter(p => p.data.tipo === "noticia").slice(0, 8);
+const recientes = posts.filter(p => !destacados.includes(p) && p.data.tipo !== "noticia").slice(0, 10);
 
 const temas = [
   { t: "cerros", n: "Cerros y cumbres" },
@@ -37,24 +39,11 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
   <Header sobreFoto />
   <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "RickNómada", url: "https://ricknomada.com/", inLanguage: "es-MX", publisher: { "@type": "Organization", name: "RickNómada", sameAs: ["https://www.youtube.com/@ricknomada", "https://www.facebook.com/ricknomadamx", "https://www.tiktok.com/@ricknomada", "https://www.instagram.com/ricknomada/"] } })} />
   <main id="main-content">
-    <!-- Portada: mar de nubes desde el Pico Antenas -->
-    <section class="portada">
-      <Image src={heroImg} alt="Mar de nubes desde el Pico Antenas del Cerro de la Silla al amanecer" widths={[640, 1000, 1600]} sizes="100vw" loading="eager" fetchpriority="high" class="p-foto" />
-      <div class="nube n1" aria-hidden="true"></div>
-      <div class="nube n2" aria-hidden="true"></div>
-      <div class="p-tx max-w-sitio">
-        <p class="p-ante">{ini.antetitulo}</p>
-        <h1>{ini.titulo}</h1>
-        <p class="p-sub">{ini.subtitulo}</p>
-        <div class="p-bs">
-          <a class="b b1" href="/posts/">Ver lugares</a>
-          <a class="b b2" href="/wrapped/">Arma tu Senderismo Wrapped</a>
-        </div>
-      </div>
-      <ul class="cifras max-w-sitio" aria-label="RickNómada en números">
-        {ini.cifras.map(c => <li><b>{c.valor}</b><span>{c.texto}</span></li>)}
-      </ul>
-    </section>
+    <!-- Presentación: lo más importante del momento (se edita en el admin) -->
+    <Presentacion />
+    <ul class="cifras max-w-sitio" aria-label="RickNómada en números">
+      {ini.cifras.map(c => <li><b>{c.valor}</b><span>{c.texto}</span></li>)}
+    </ul>
 
     <!-- Temas -->
     <nav class="temas max-w-sitio" aria-label="Temas">
@@ -62,27 +51,22 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
     </nav>
 
     {destacados.length > 0 && (
-      <section class="sec max-w-sitio">
-        <div class="sec-cab"><h2>Lo más visto</h2><a href="/posts/">Todos los lugares →</a></div>
-        <ul class="g-dest">
-          {destacados.map((p, i) => <Tarjeta post={p} grande={i === 0} prioridad={i === 0} />)}
-        </ul>
-      </section>
+      <Carrusel titulo="Lo más visto" enlace="/posts/" textoEnlace="Todos los lugares →">
+        {destacados.map((p, i) => <Tarjeta post={p} prioridad={i === 0} />)}
+      </Carrusel>
     )}
 
     {noticias.length > 0 && (
-      <section class="sec max-w-sitio">
-        <div class="sec-cab"><h2>Noticias de NL</h2><a href="/noticias/">Todas las noticias →</a></div>
-        <ul class="g-rec">{noticias.map(p => <Tarjeta post={p} />)}</ul>
-      </section>
+      <Carrusel titulo="Noticias de NL" enlace="/noticias/" textoEnlace="Todas las noticias →">
+        {noticias.map(p => <Tarjeta post={p} />)}
+      </Carrusel>
     )}
 
     <div class="max-w-sitio ad-wrap"><Anuncio slot="lista" /></div>
 
-    <section class="sec max-w-sitio">
-      <div class="sec-cab"><h2>Lo más nuevo</h2><a href="/posts/">Ver todo →</a></div>
-      <ul class="g-rec">{recientes.map(p => <Tarjeta post={p} />)}</ul>
-    </section>
+    <Carrusel titulo="Lo más nuevo" enlace="/posts/">
+      {recientes.map(p => <Tarjeta post={p} />)}
+    </Carrusel>
 
     <!-- Wrapped -->
     <section class="wr topo">
@@ -123,28 +107,18 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
 </Layout>
 
 <style>
-  .portada { position: relative; min-height: min(100svh, 900px); padding-top: 104px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; overflow: hidden; background: var(--noche); }
-  .p-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-  .portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,21,.35), rgba(10,15,21,.15) 30%, rgba(10,15,21,.6) 60%, rgba(10,15,21,.92)); }
-  .nube { position: absolute; z-index: 1; left: -30%; width: 160%; height: 40%; bottom: 8%; pointer-events: none;
-    background: radial-gradient(ellipse 18% 40% at 20% 60%, rgba(255,255,255,.28), transparent 70%), radial-gradient(ellipse 22% 35% at 55% 70%, rgba(255,255,255,.22), transparent 70%), radial-gradient(ellipse 16% 30% at 85% 55%, rgba(255,255,255,.2), transparent 70%);
-    filter: blur(8px); animation: deriva 60s linear infinite alternate; }
-  .n2 { bottom: 20%; opacity: .7; animation-duration: 90s; animation-direction: alternate-reverse; }
-  @keyframes deriva { to { transform: translateX(18%); } }
-  .p-tx, .cifras { position: relative; z-index: 2; width: 100%; margin: 0 auto; padding-inline: max(4vw, 16px); }
   .p-ante { font-weight: 700; color: var(--accent); margin: 0 0 .5rem; font-size: 17px; }
-  h1 { font-size: clamp(44px, min(9vw, 13svh), 112px); margin: 0; max-width: 11ch; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
-  .p-sub { font-size: clamp(18px, 2.2vw, 22px); max-width: 560px; margin: 1rem 0 1.6rem; color: #eef1f4; }
   .p-bs { display: flex; flex-wrap: wrap; gap: .7rem; }
   .b { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 17px; transition: transform .2s; }
   .b:hover { transform: translateY(-2px); }
   .b1 { background: var(--accent); color: #fff; }
   .b2 { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); }
   .b3 { border: 2px solid var(--foreground); }
-  .cifras { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(32px, 6vh, 64px); padding-block: 1.2rem 1.6rem; border-top: 1px solid rgba(255,255,255,.2); }
+  .cifras { list-style: none; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 auto; padding: 1.4rem max(4vw, 16px) .4rem; }
   .cifras li { display: grid; gap: .1rem; }
   .cifras b { font-family: var(--font-titulo); font-size: clamp(30px, 4vw, 44px); line-height: 1; }
-  .cifras span { font-size: 15px; color: #c9cfd6; }
+  .cifras b { color: var(--accent); }
+  .cifras span { font-size: 15px; color: var(--muted-foreground); }
   .temas { margin: 0 auto; display: flex; gap: .6rem; overflow-x: auto; padding: 1.4rem max(4vw, 16px) .4rem; scrollbar-width: none; }
   .temas a { flex: none; padding: .6rem 1.1rem; border-radius: 999px; background: var(--muted); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
   .temas a:hover { background: var(--accent); color: #fff; }
@@ -183,6 +157,5 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
   @media (max-width: 600px) {
     .cifras { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .cifras li:last-child { display: none; }
-    .portada { min-height: 92svh; }
   }
 </style>

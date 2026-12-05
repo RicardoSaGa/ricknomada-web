@@ -184,6 +184,24 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - name: presentacion
+                label: "Presentación (carrusel de arriba)"
+                label_singular: Diapositiva
+                hint: "Lo más importante del momento. Se ven en este orden; arrastra para reordenar. Si pones fecha en 'Mostrar hasta', se quita sola después de ese día."
+                widget: list
+                summary: "{{fields.etiqueta}} · {{fields.titulo}}"
+                fields:
+                  - { name: activo, label: Mostrar, widget: boolean, default: true }
+                  - { name: etiqueta, label: "Etiqueta chiquita (ej. Navidad 2026)", widget: string, required: false }
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: texto, label: Texto corto, widget: text, required: false }
+                  - { name: imagen, label: Foto, widget: image, media_folder: /src/assets/subidas, public_folder: /src/assets/subidas }
+                  - { name: imagenAlt, label: "Qué se ve en la foto", widget: string, required: false }
+                  - { name: boton, label: Texto del botón, widget: string }
+                  - { name: enlace, label: "Link del botón (ej. /posts/mi-articulo/)", widget: string }
+                  - { name: boton2, label: Segundo botón (opcional), widget: string, required: false }
+                  - { name: enlace2, label: Link del segundo botón, widget: string, required: false }
+                  - { name: hasta, label: "Mostrar hasta (opcional)", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
               - { name: antetitulo, label: Texto arriba del título, widget: string }
               - { name: titulo, label: Título grande, widget: string }
               - { name: subtitulo, label: Subtítulo, widget: text }

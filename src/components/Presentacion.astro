@@ -1,0 +1,170 @@
+---
+// Carrusel de portada: lo más importante del momento. Se edita en el admin (Ajustes > Portada > Presentación).
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import sitio from "@/data/sitio.json";
+
+type Dia = { activo?: boolean; etiqueta?: string; titulo: string; texto?: string; imagen: string; imagenAlt?: string; boton: string; enlace: string; boton2?: string; enlace2?: string; hasta?: string };
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.{jpg,jpeg,png,webp,avif,JPG}", { eager: true });
+const hoy = new Date().toISOString().slice(0, 10);
+const dias = ((sitio.inicio as { presentacion?: Dia[] }).presentacion ?? [])
+  .filter(d => d.activo !== false && d.titulo && (!d.hasta || String(d.hasta).slice(0, 10) >= hoy))
+  .map(d => ({ ...d, hasta: d.hasta ? String(d.hasta).slice(0, 10) : "", meta: fotos[d.imagen]?.default }));
+---
+{dias.length > 0 && (
+<section class="pres" aria-roledescription="carrusel" aria-label="Lo más importante">
+  <div class="pista" id="pres-pista">
+    {dias.map((d, i) => (
+      <article class="dia" aria-roledescription="diapositiva" aria-label={`${i + 1} de ${dias.length}`} data-hasta={d.hasta || undefined}>
+        {d.meta
+          ? <Image src={d.meta} alt={d.imagenAlt ?? ""} widths={[640, 1000, 1600]} sizes="100vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} class="foto" />
+          : <img src={d.imagen} alt={d.imagenAlt ?? ""} loading={i === 0 ? "eager" : "lazy"} class="foto" />}
+        <div class="tx max-w-sitio">
+          {d.etiqueta && <p class="eti">{d.etiqueta}</p>}
+          {i === 0 ? <h1>{d.titulo}</h1> : <h2>{d.titulo}</h2>}
+          {d.texto && <p class="sub">{d.texto}</p>}
+          <div class="bs">
+            <a class="b b1" href={d.enlace}>{d.boton}</a>
+            {d.boton2 && d.enlace2 && <a class="b b2" href={d.enlace2}>{d.boton2}</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  {dias.length > 1 && (
+    <div class="ctl max-w-sitio">
+      <div class="puntos" role="tablist" aria-label="Elegir diapositiva">
+        {dias.map((d, i) => <button type="button" role="tab" aria-label={`Ir a: ${d.titulo}`} aria-selected={i === 0 ? "true" : "false"}><i></i></button>)}
+      </div>
+      <div class="fl">
+        <button type="button" class="ant" aria-label="Anterior">‹</button>
+        <button type="button" class="sig" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  )}
+</section>
+)}
+
+<style>
+  .pres { position: relative; height: min(100svh, 860px); min-height: 560px; background: var(--noche); color: #fff; overflow: hidden; }
+  .pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pista::-webkit-scrollbar { display: none; }
+  .dia { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: flex-end; padding-bottom: 92px; box-sizing: border-box; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
+  .dia.ver .foto { transform: scale(1); }
+  .dia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,21,.45), rgba(10,15,21,.1) 30%, rgba(10,15,21,.55) 62%, rgba(10,15,21,.92)); }
+  .tx { position: relative; z-index: 2; width: 100%; margin: 0 auto; padding-inline: max(4vw, 16px); }
+  .tx > * { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
+  .dia.ver .tx > * { opacity: 1; transform: none; }
+  .dia.ver .tx > :nth-child(2) { transition-delay: .08s; }
+  .dia.ver .tx > :nth-child(3) { transition-delay: .16s; }
+  .dia.ver .tx > :nth-child(4) { transition-delay: .24s; }
+  .eti { display: inline-block; margin: 0 0 .7rem; padding: .3rem .8rem; border-radius: 999px; background: var(--accent); font-weight: 700; font-size: 15px; }
+  h1, h2 { font-size: clamp(40px, min(7.5vw, 11svh), 96px); line-height: 1.02; margin: 0; max-width: 14ch; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+  .sub { font-size: clamp(17px, 2vw, 21px); max-width: 580px; margin: 1rem 0 1.5rem; color: #eef1f4; }
+  .bs { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .b { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 17px; transition: transform .2s; }
+  .b:hover { transform: translateY(-2px); }
+  .b1 { background: var(--accent); color: #fff; }
+  .b2 { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); }
+  .ctl { position: absolute; z-index: 3; left: 0; right: 0; bottom: 28px; margin: 0 auto; padding-inline: max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .puntos { display: flex; gap: .45rem; flex: 1; max-width: 420px; }
+  .puntos button { flex: 1; height: 28px; padding: 0; background: none; display: flex; align-items: center; cursor: pointer; }
+  .puntos i { display: block; width: 100%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); overflow: hidden; position: relative; }
+  .puntos i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .puntos [aria-selected="true"] i::after { animation: llena var(--dur, 7s) linear forwards; }
+  .pres.pausa .puntos [aria-selected="true"] i::after { animation-play-state: paused; }
+  .pres.quieto .puntos [aria-selected="true"] i::after { animation: none; transform: scaleX(1); }
+  @keyframes llena { to { transform: scaleX(1); } }
+  .fl { display: flex; gap: .5rem; }
+  .fl button { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.5); color: #fff; font-size: 28px; line-height: 1; backdrop-filter: blur(6px); cursor: pointer; transition: background .2s; }
+  .fl button:hover { background: rgba(255,255,255,.3); }
+  @media (max-width: 600px) {
+    .pres { height: 88svh; min-height: 520px; }
+    .dia { padding-bottom: 76px; }
+    .ctl { bottom: 20px; }
+    .fl { display: none; }
+    .puntos { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foto, .tx > * { transition: none; transform: none; }
+    .pista { scroll-behavior: auto; }
+  }
+</style>
+
+<script>
+  function iniciarPresentacion() {
+    const sec = document.querySelector<HTMLElement>(".pres");
+    const pista = document.querySelector<HTMLElement>("#pres-pista");
+    if (!sec || !pista || sec.dataset.listo) return;
+    sec.dataset.listo = "1";
+    // quita las diapositivas que ya vencieron (por si la página no se ha vuelto a publicar)
+    const hoy = new Date().toISOString().slice(0, 10);
+    const puntosTodos = [...sec.querySelectorAll<HTMLButtonElement>(".puntos button")];
+    [...pista.children].forEach((d, i) => {
+      const h = (d as HTMLElement).dataset.hasta;
+      if (h && h < hoy) { d.remove(); puntosTodos[i]?.remove(); }
+    });
+    const dias = [...pista.children] as HTMLElement[];
+    const puntos = [...sec.querySelectorAll<HTMLButtonElement>(".puntos button")];
+    if (dias.length < 2) { sec.querySelector(".ctl")?.remove(); }
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (quieto) sec.classList.add("quieto");
+    const DUR = 7000;
+    sec.style.setProperty("--dur", DUR + "ms");
+    let actual = 0, t: number | undefined, inicio = Date.now(), resta = DUR;
+
+    const marcar = (i: number) => {
+      actual = i;
+      dias.forEach((d, j) => d.classList.toggle("ver", j === i));
+      puntos.forEach((p, j) => {
+        p.setAttribute("aria-selected", String(j === i));
+        // reinicia la barrita
+        const b = p.querySelector("i"); if (b) { b.style.display = "none"; void b.offsetWidth; b.style.display = ""; }
+      });
+      programar(DUR);
+    };
+    const ir = (i: number) => {
+      const n = (i + dias.length) % dias.length;
+      pista.scrollTo({ left: n * pista.clientWidth });
+    };
+    const programar = (ms: number) => {
+      clearTimeout(t);
+      if (quieto || dias.length < 2 || sec.classList.contains("pausa")) return;
+      inicio = Date.now(); resta = ms;
+      t = window.setTimeout(() => ir(actual + 1), ms);
+    };
+    const pausar = () => { if (sec.classList.contains("pausa")) return; sec.classList.add("pausa"); clearTimeout(t); resta -= Date.now() - inicio; };
+    const seguir = () => { if (!sec.classList.contains("pausa")) return; sec.classList.remove("pausa"); programar(Math.max(800, resta)); };
+
+    // detecta en qué diapositiva quedó (al deslizar con el dedo o con los botones)
+    let rq = 0;
+    pista.addEventListener("scroll", () => {
+      cancelAnimationFrame(rq);
+      rq = requestAnimationFrame(() => {
+        const i = Math.round(pista.scrollLeft / pista.clientWidth);
+        if (i !== actual && dias[i]) marcar(i);
+      });
+    }, { passive: true });
+
+    puntos.forEach((p, i) => p.addEventListener("click", () => ir(i)));
+    sec.querySelector(".ant")?.addEventListener("click", () => ir(actual - 1));
+    sec.querySelector(".sig")?.addEventListener("click", () => ir(actual + 1));
+    sec.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pausar(); });
+    sec.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") seguir(); });
+    sec.addEventListener("focusin", pausar);
+    sec.addEventListener("focusout", seguir);
+    pista.addEventListener("touchstart", pausar, { passive: true });
+    pista.addEventListener("touchend", () => setTimeout(seguir, 1500), { passive: true });
+    document.addEventListener("visibilitychange", () => (document.hidden ? pausar() : seguir()));
+    sec.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); ir(actual + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual - 1); }
+    });
+    addEventListener("resize", () => pista.scrollTo({ left: actual * pista.clientWidth, behavior: "instant" as ScrollBehavior }));
+    marcar(0);
+  }
+  iniciarPresentacion();
+  document.addEventListener("astro:page-load", iniciarPresentacion);
+</script>
