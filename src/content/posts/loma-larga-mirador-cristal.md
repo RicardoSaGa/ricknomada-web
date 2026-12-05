@@ -2,7 +2,7 @@
 title: "Loma Larga: el mirador con piso de cristal junto a la cruz más alta del mundo"
 description: "Cómo subir a la Virgen de la Loma Larga desde la colonia Independencia, dónde estacionarte, cuánto se tarda y por qué es gratis."
 pubDatetime: 2026-11-13T19:00:00-06:00
-featured: true
+featured: false
 tags: ["miradores", "gratis", "monterrey", "dron"]
 portada: ../../assets/rutas/loma-larga-mirador-cristal/01.jpg
 portadaAlt: "La Virgen de la Loma Larga y el mirador sobre Monterrey"

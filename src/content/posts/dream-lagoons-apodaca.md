@@ -2,7 +2,7 @@
 title: "Dream Lagoons: la playa de Apodaca y cómo se puede entrar"
 description: "La laguna de arena blanca y agua cristalina dentro de un fraccionamiento de Apodaca. Quién puede entrar, horarios para huéspedes y cuánto cuestan los departamentos."
 pubDatetime: 2026-11-28T18:00:00-06:00
-featured: true
+featured: false
 tags: ["apodaca", "dron", "planes"]
 portada: ../../assets/rutas/dream-lagoons-apodaca/01.jpg
 portadaAlt: "La laguna de Dream Lagoons en Apodaca vista desde el dron"
