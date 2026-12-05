@@ -13,7 +13,9 @@
   #nieve-btn { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50;
     display: inline-flex; align-items: center; gap: .5rem; min-height: 52px; padding: .7rem 1.2rem .7rem .9rem; border-radius: 999px;
     background: linear-gradient(135deg, #d9302f, #8e1a24); color: #fff; font-weight: 800; font-size: 17px; letter-spacing: .01em;
-    box-shadow: 0 12px 30px -10px rgba(142, 26, 36, .7), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .2s; }
+    box-shadow: 0 12px 30px -10px rgba(142, 26, 36, .7), inset 0 1px 0 rgba(255,255,255,.3); }
+  #nieve-btn.oculto { opacity: 0; pointer-events: none; transform: translateY(24px); }
+  #nieve-btn { transition: transform .25s, opacity .3s; }
   #nieve-btn:hover { transform: translateY(-2px) scale(1.03); }
   #nieve-btn .copo { font-size: 24px; display: inline-block; animation: girar 6s linear infinite; }
   #nieve-btn[aria-pressed="true"] { background: linear-gradient(135deg, #2b5c8a, #121a24); }
@@ -120,8 +122,15 @@
     };
     const arrancar = () => { if (!raf) raf = requestAnimationFrame(dibujar); };
 
+    // El botón solo se ve arriba de la página. Mientras nieva, acompaña al usuario;
+    // cuando se para la nieve y el usuario está más abajo, se esconde.
+    const arriba = () => scrollY < Math.max(240, innerHeight * 0.6);
+    const verBoton = () => btn.classList.toggle("oculto", !activo && !arriba());
+    addEventListener("scroll", verBoton, { passive: true });
+
     const cambiar = (on: boolean) => {
       activo = on;
+      verBoton();
       btn.setAttribute("aria-pressed", String(on));
       btn.querySelector(".tx")!.textContent = on ? "Parar la nieve" : "Haz nevar";
       document.querySelectorAll<HTMLElement>("[data-hacer-nevar]").forEach(b => (b.textContent = on ? "❄ ¡Está nevando! Toca la pantalla" : "❄ Toca aquí para hacer nevar"));
@@ -148,6 +157,7 @@
     document.addEventListener("pointermove", e => { vientoMeta = ((e.clientX / W) - 0.5) * 2.2; });
     addEventListener("resize", tam);
     tam();
+    verBoton();
   }
   iniciarNieve();
   document.addEventListener("astro:page-load", iniciarNieve);

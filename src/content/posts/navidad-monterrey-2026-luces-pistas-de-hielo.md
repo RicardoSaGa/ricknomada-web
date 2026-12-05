@@ -7,7 +7,7 @@ featured: true
 nieve: true
 tags: ["navidad", "noticias", "gratis", "planes", "monterrey", "apodaca"]
 portada: ../../assets/rutas/navidad-contigo-apodaca/pino.jpg
-portadaAlt: "Pino navideño gigante iluminado en el centro de Apodaca"
+portadaAlt: "Pino navideño gigante iluminado en la plaza principal de Apodaca"
 municipio: "Área metropolitana de Monterrey"
 costo: "Casi todo gratis; Luztopía cuesta de $160 a $250"
 horario: "En la tarde-noche; cada evento tiene su horario (abajo)"
@@ -36,7 +36,7 @@ Las fotos son del show sobre hielo de Apodaca, que fui a grabar yo.
 | Macro Navidad | Explanada de los Héroes (Macroplaza) | Gratis | Lun–jue 4–9 p.m.; vie–dom 4–10 p.m. |
 | Regia Navidad | Plaza Zaragoza, centro de Monterrey | Gratis | Tarde-noche |
 | Luztopía "Navidad Retro" | Parque Fundidora | $160–$250 | 5–11 p.m. (luces a las 6) |
-| Navidad Contigo | Centro de Apodaca | Gratis con registro | Shows a las 6 y 8 p.m. |
+| Navidad Contigo | Morelos y Juárez, Centro de Apodaca | Gratis con registro | Shows a las 6 y 8 p.m. |
 
 ## Macro Navidad (Macroplaza)
 
@@ -66,7 +66,7 @@ Calcula unas **dos horas y media** para recorrerlo con calma.
 
 ## Navidad Contigo (Apodaca)
 
-Fui a grabarlo y me sorprendió: un **show sobre hielo con patinadores, acróbatas y Santa haciendo nevar** sobre la pista, junto a la plaza principal de Apodaca. Es gratis con registro y hay funciones a las 6 y a las 8 de la noche hasta el 6 de enero.
+Fui a grabarlo y me sorprendió: un **show sobre hielo con patinadores, acróbatas y Santa haciendo nevar** sobre la pista. Es en la esquina de **Morelos y Benito Juárez**, a contra esquina de la plaza principal de Apodaca (no en la plaza del pino). Es gratis con registro y hay funciones a las 6 y a las 8 de la noche hasta el 6 de enero.
 
 Te dejo [toda la info del show de Apodaca y cómo registrarte](/posts/navidad-contigo-apodaca-show-sobre-hielo/).
 

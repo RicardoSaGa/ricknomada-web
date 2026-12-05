@@ -1,6 +1,6 @@
 ---
 title: "Navidad Contigo en Apodaca: el show sobre hielo donde Santa hace nevar"
-description: "Patinadores disfrazados, una acróbata volando, un aro de fuego y Santa llenando todo de nieve. Cómo registrarte gratis, horarios y qué más hay en la plaza."
+description: "Patinadores disfrazados, una acróbata volando, un aro de fuego y Santa llenando todo de nieve. Cómo registrarte gratis, horarios y qué más hay alrededor."
 pubDatetime: 2026-12-05T01:00:00-06:00
 featured: true
 nieve: true
@@ -8,11 +8,11 @@ tags: ["navidad", "gratis", "apodaca", "planes"]
 portada: ../../assets/rutas/navidad-contigo-apodaca/portada.jpg
 portadaAlt: "Santa con los brazos abiertos mientras cae nieve en el show sobre hielo de Apodaca"
 municipio: "Centro de Apodaca, N.L."
-comoLlegar: "Junto a la plaza principal, en Zaragoza, entre Juárez e Hidalgo (donde están las letras de APODACA y el pino gigante)"
+comoLlegar: "Esquina de José María Morelos y Benito Juárez, Centro de Apodaca: a contra esquina de la plaza principal (la del pino y las letras)"
 costo: "Gratis, con registro previo"
 horario: "Show a las 6:00 y 8:00 p.m., de lunes a domingo, hasta el 6 de enero"
 tiempo: "Patinaje libre: 11 a.m.–4 p.m. y 9–10 p.m."
-mapa: "https://www.google.com/maps/search/?api=1&query=Plaza+principal+Apodaca+Nuevo+Leon"
+mapa: "https://www.google.com/maps/search/?api=1&query=25.782409,-100.188464"
 galeria:
   - { src: ../../assets/rutas/navidad-contigo-apodaca/santa-y-duende.jpg, alt: "Santa y su duende bajo la nevada" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/santa-saluda.jpg, alt: "Santa saluda al público mientras cae la nieve" }
@@ -27,7 +27,7 @@ galeria:
   - { src: ../../assets/rutas/navidad-contigo-apodaca/final-patinadores.jpg, alt: "Patinadores en el cierre del show" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/nieve-sobre-la-pista.jpg, alt: "Santa haciendo nevar en la pista" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/publico-lleno.jpg, alt: "Las gradas llenas antes de empezar" }
-  - { src: ../../assets/rutas/navidad-contigo-apodaca/letras-apodaca.jpg, alt: "Las letras de APODACA en la plaza principal" }
+  - { src: ../../assets/rutas/navidad-contigo-apodaca/letras-apodaca.jpg, alt: "Las letras de APODACA en la plaza principal, cruzando la calle del show" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/pino.jpg, alt: "El pino gigante de la plaza" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/cascanueces-rueda.jpg, alt: "Cascanueces y la rueda de la fortuna" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/arco.jpg, alt: "El arco de Navidad Contigo" }
@@ -45,6 +45,10 @@ galeria:
 - **Patinadoras solistas y duetos** con cargadas. Varias saludan al público y a las cámaras, así que ten el celular listo.
 - **El final con Santa:** sale al pasto junto a la pista, abre los brazos y empieza a nevar sobre todos. Es el momento que todos graban.
 
+## Dónde es exactamente
+
+Ojo, que aquí se confunde mucha gente: **el show no es en la plaza principal**, donde están el pino gigante y las letras de APODACA. Es **a contra esquina**, en la esquina de **José María Morelos y Benito Juárez**, en el Centro de Apodaca. Te dejo el punto exacto en el mapa de la ficha.
+
 ## Cómo registrarte (es gratis)
 
 El show no cuesta, pero **sí pide registro** en la página oficial del Gobierno de Apodaca: [navidadcontigo.apodaca.gob.mx](https://navidadcontigo.apodaca.gob.mx).
@@ -56,13 +60,13 @@ El show no cuesta, pero **sí pide registro** en la página oficial del Gobierno
 
 **Ojo:** las funciones se llenan. Cuando revisé el registro el 4 de diciembre en la noche, los lugares disponibles empezaban hasta el lunes 7. Sácalo con días de anticipación.
 
-## Qué más hay en la plaza
+## Qué más hay alrededor
 
 Aunque no alcances lugar para el show, vale la pena ir:
 
 - **Patinaje libre** en la pista: de 11 a.m. a 4 p.m. y de 9 a 10 p.m.
 - **Rueda de la fortuna**, figuras gigantes y el caminito de luces.
-- **Las letras de APODACA** y el **pino gigante**, para la foto del año.
+- Cruzando la calle, en la plaza principal: **las letras de APODACA** y el **pino gigante**, para la foto del año.
 
 ## Consejos
 
