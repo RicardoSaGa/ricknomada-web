@@ -50,7 +50,7 @@ const dias = ((sitio.inicio as { presentacion?: Dia[] }).presentacion ?? [])
   .pres { position: relative; height: min(100svh, 860px); min-height: 560px; background: var(--noche); color: #fff; overflow: hidden; }
   .pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
   .pista::-webkit-scrollbar { display: none; }
-  .dia { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: flex-end; padding-bottom: 92px; box-sizing: border-box; }
+  .dia { position: relative; overflow: hidden; flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: flex-end; padding-bottom: 92px; box-sizing: border-box; }
   .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s ease-out; }
   .dia.ver .foto { transform: scale(1); }
   .dia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,21,.45), rgba(10,15,21,.1) 30%, rgba(10,15,21,.55) 62%, rgba(10,15,21,.92)); }
