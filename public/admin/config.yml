@@ -16,8 +16,8 @@ display_url: https://ricknomada.com
 logo_url: /favicon.svg
 locale: es
 
-media_folder: /src/assets/subidas
-public_folder: ../../assets/subidas
+media_folder: public/subidas
+public_folder: /subidas
 
 media_libraries:
   default:
@@ -40,6 +40,8 @@ collections:
     label: Artículos y noticias
     label_singular: Artículo
     folder: src/content/posts
+    media_folder: /src/assets/subidas
+    public_folder: ../../assets/subidas
     create: true
     slug: "{{slug}}"
     extension: md
