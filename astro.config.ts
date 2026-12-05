@@ -31,7 +31,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+        !/\/(panel|search|archives)\/?$/.test(page),
     }),
     inlineTocDeprecation(),
   ],
