@@ -202,9 +202,9 @@ collections:
                   - { name: boton2, label: Segundo botón (opcional), widget: string, required: false }
                   - { name: enlace2, label: Link del segundo botón, widget: string, required: false }
                   - { name: hasta, label: "Mostrar hasta (opcional)", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
-              - { name: antetitulo, label: Texto arriba del título, widget: string }
-              - { name: titulo, label: Título grande, widget: string }
-              - { name: subtitulo, label: Subtítulo, widget: text }
+              - { name: antetitulo, label: "(Ya no se usa: ahora va en Presentación)", widget: hidden, required: false }
+              - { name: titulo, label: "(Ya no se usa)", widget: hidden, required: false }
+              - { name: subtitulo, label: "(Ya no se usa)", widget: hidden, required: false }
               - name: cifras
                 label: Cifras de la portada
                 widget: list
