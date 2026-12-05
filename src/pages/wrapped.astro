@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Anuncio from "@/components/Anuncio.astro";
+import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
+---
+
+<Layout title="Senderismo Wrapped 2026 · RickNómada" description="¿Cuántos cerros subiste en 2026? Márcalos, cuenta tus camas de nubes y saca tu tarjeta para historias con tu apodo de senderista y tu ranking." ogImage={fondo.src}>
+  <Header />
+  <main id="main-content" class="w">
+    <section id="inicio" class="pantalla activa">
+      <div class="ini">
+        <Image src={fondo} alt="" widths={[640, 1200]} sizes="100vw" loading="eager" class="ini-f" />
+        <div class="ini-tx">
+          <p class="ante">RickNómada presenta</p>
+          <h1>Senderismo Wrapped 2026</h1>
+          <p class="sub">Marca los cerros que subiste este año, cuántas camas de nubes te tocaron y descubre qué tipo de senderista eres. Te sale tu tarjeta para historias.</p>
+          <p id="contador" class="chico"></p>
+          <button class="btn" data-ir="elegir">Armar mi Wrapped</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="elegir" class="pantalla">
+      <h2>¿Qué cerros subiste en 2026?</h2>
+      <div class="barra">
+        <select id="pais" aria-label="País"><option>México</option></select>
+        <select id="estado" aria-label="Estado"><option>Nuevo León</option></select>
+      </div>
+      <input id="buscar" type="search" placeholder="Buscar cerro…" aria-label="Buscar cerro" />
+      <p class="ayuda">Marca los que subiste. ☁️ = te tocó cama de nubes. 📷 = pon tu foto (se queda en tu celular, no se sube).</p>
+      <ul id="lista"></ul>
+      <div class="pie">
+        <span id="elegidos">0 cerros</span>
+        <button class="btn" id="verWrapped" disabled data-evento="wrapped-ver">Ver mi Wrapped</button>
+      </div>
+    </section>
+
+    <section id="resultado" class="pantalla">
+      <div class="res">
+        <canvas id="tarjeta" width="1080" height="1920"></canvas>
+        <div>
+          <div class="acciones">
+            <button class="btn" id="compartir" data-evento="wrapped-compartir">Compartir en historias</button>
+            <button class="btn sec" id="descargar" data-evento="wrapped-descargar">Descargar imagen</button>
+            <button class="btn sec" data-ir="elegir">Editar cerros</button>
+          </div>
+          <h2>Te faltan estos cerros</h2>
+          <ul id="faltan"></ul>
+          <div class="caja">
+            <h3>Rutas exclusivas — próximamente</h3>
+            <p>Rutas GPX descargables, videos antes que en YouTube y tomas completas.</p>
+            <a class="btn sec" id="avisame" target="_blank" rel="noopener">Avísame por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <Anuncio slot="lista" />
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script is:inline src="/wrapped/app.js"></script>
+
+<style>
+  .w { width: 100%; }
+  .pantalla { display: none; max-width: 1100px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 120px; }
+  .pantalla.activa { display: block; }
+  #inicio { max-width: none; padding: 0; }
+  .ini { position: relative; min-height: calc(100svh - 64px); display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
+  .ini-f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.2), rgba(10,15,21,.9)); }
+  .ini-tx { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) clamp(40px, 8vh, 80px); }
+  .ante { color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: clamp(52px, 10vw, 120px); margin: 0; max-width: 9ch; }
+  .sub { font-size: clamp(18px, 2vw, 21px); max-width: 560px; color: #e6e9ec; margin: 1rem 0; }
+  .chico { color: #c9cfd6; margin: 0 0 1.2rem; }
+  h2 { font-size: clamp(32px, 4.5vw, 48px); margin: .5rem 0 1rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--accent); color: #fff; border-radius: 999px; padding: .7rem 1.5rem; font-size: 17px; font-weight: 700; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn.sec { background: transparent; color: var(--foreground); border: 2px solid var(--border); }
+  .barra { display: flex; gap: .6rem; margin-bottom: .6rem; }
+  select, input[type="search"] { width: 100%; min-height: 48px; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; font-size: 16px; }
+  .ayuda { color: var(--muted-foreground); font-size: 15px; }
+  #lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: .4rem; }
+  #lista :global(li) { display: flex; align-items: center; gap: .5rem; padding: .7rem; border-radius: 12px; border: 1px solid var(--border); }
+  #lista :global(li.sel) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  #lista :global(label) { flex: 1; display: flex; gap: .7rem; align-items: center; cursor: pointer; min-width: 0; }
+  #lista :global(input[type="checkbox"]) { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+  #lista :global(.alt) { display: block; color: var(--muted-foreground); font-size: 14px; }
+  #lista :global(.ico) { font-size: 12px; color: var(--accent); font-weight: 700; }
+  #lista :global(.mini) { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 10px; font-size: 18px; opacity: .35; flex: none; }
+  #lista :global(.mini.on) { opacity: 1; border-color: var(--accent); }
+  #lista :global(.mini:disabled) { visibility: hidden; }
+  .pie { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem max(4vw, 16px); background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
+  #elegir:not(.activa) .pie { display: none; }
+  .res { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+  #tarjeta { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .acciones { display: grid; gap: .6rem; margin-bottom: 2rem; }
+  #faltan { list-style: none; padding: 0; margin: 0 0 2rem; }
+  #faltan :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+  #faltan :global(a) { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .caja { padding: 1.3rem; border-radius: 16px; background: var(--muted); }
+  .caja h3 { font-size: 26px; margin: 0 0 .3rem; }
+  .caja p { color: var(--muted-foreground); margin: 0 0 1rem; }
+  @media (max-width: 760px) { .res { grid-template-columns: minmax(0, 1fr); } #tarjeta { max-width: 420px; margin: 0 auto; display: block; } }
+</style>

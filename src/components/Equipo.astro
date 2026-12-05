@@ -1,0 +1,27 @@
+---
+import { monetizacion } from "@/monetizacion";
+type Props = { temas: string[] };
+const { temas } = Astro.props;
+const items = monetizacion.equipo.filter(e => e.url && e.temas.some(t => temas.includes(t))).slice(0, 4);
+---
+{items.length > 0 && (
+  <section class="eq" data-pagefind-ignore>
+    <h2>Lo que te recomiendo llevar</h2>
+    <ul>
+      {items.map(e => (
+        <li><a href={e.url} target="_blank" rel="sponsored noopener"><b>{e.nombre}</b><span>{e.para}</span><i>Ver precio →</i></a></li>
+      ))}
+    </ul>
+    <p class="nota">Enlaces de afiliado: si compras, gano una pequeña comisión y a ti te cuesta lo mismo.</p>
+  </section>
+)}
+<style>
+  .eq { margin: 2.5rem 0; }
+  h2 { font-size: 32px; margin: 0 0 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .8rem; }
+  a { display: grid; gap: .25rem; height: 100%; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--border); background: var(--background); }
+  a:hover { border-color: var(--accent); }
+  span { color: var(--muted-foreground); font-size: 15px; }
+  i { font-style: normal; color: var(--accent); font-weight: 700; font-size: 15px; margin-top: .3rem; }
+  .nota { font-size: 14px; color: var(--muted-foreground); }
+</style>

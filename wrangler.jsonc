@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ricknomada",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "ricknomada.com", "custom_domain": true },
+    { "pattern": "www.ricknomada.com", "custom_domain": true }
+  ],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ricknomada", "database_id": "6b7b044a-cb12-4233-9e32-e1c3b75a28c6", "migrations_dir": "migrations" }
+  ],
+  "observability": { "enabled": true }
+}

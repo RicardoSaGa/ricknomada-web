@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+@import "rehype-callouts/theme/obsidian";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  * {
+    @apply border-border outline-accent/75;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+  a,
+  button,
+  #main-content {
+    @apply outline-accent outline-offset-1 focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility max-w-app {
+  @apply max-w-5xl;
+}
+
+@utility max-w-sitio {
+  max-width: 1240px;
+}
+
+@utility titulo {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+@utility app-layout {
+  @apply max-w-app mx-auto w-full px-4;
+}
+
+@utility active-nav {
+  @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+:target {
+  scroll-margin-block: 1rem;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-titulo); font-weight: 800; line-height: 1.05; text-wrap: balance; }
+}
+
+/* Curvas de nivel: fondo de bandas oscuras */
+.topo {
+  background-color: var(--noche);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M-20 300c80-40 140-110 230-100s120 90 210 70 120-110 200-120'/%3E%3Cpath d='M-20 330c90-40 150-90 240-80s130 80 220 60 120-90 180-100'/%3E%3Cpath d='M-20 270c70-40 130-130 220-120s110 100 200 80 130-130 220-140'/%3E%3Cpath d='M-20 240c60-50 120-150 210-140s100 110 190 90 140-150 240-160'/%3E%3Cpath d='M-20 360c100-30 160-70 250-60s140 60 230 50 110-70 160-80'/%3E%3Cpath d='M220 160c30-30 70-40 100-20s20 60-20 70-110-20-80-50z'/%3E%3Cpath d='M240 160c20-15 45-20 65-8s10 35-15 40-70-12-50-32z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 400px;
+  color: #ecebe7;
+}
+
+/* Aparece al hacer scroll (solo si el navegador lo soporta) */
+@supports (animation-timeline: view()) {
+  .aparece {
+    animation: aparece linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  @keyframes aparece {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Listas de tarjetas (lugares, temas, búsqueda) */
+ul:has(> .tj) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; padding: 0; margin: 1.5rem 0; }

@@ -1,0 +1,140 @@
+---
+// Panel privado de estadísticas de ricknomada.com. Entra con la clave (secreto PANEL_CLAVE del Worker).
+import { env } from "cloudflare:workers";
+export const prerender = false;
+
+const E = env as unknown as { DB: D1Database; PANEL_CLAVE?: string };
+const hash = async (s: string) =>
+  [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rn-panel" + s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const esperado = E.PANEL_CLAVE ? await hash(E.PANEL_CLAVE) : null;
+
+let error = "";
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  if (esperado && (await hash(String(f.get("clave") ?? ""))) === esperado) {
+    Astro.cookies.set("rn_panel", esperado, { httpOnly: true, secure: true, sameSite: "lax", path: "/panel", maxAge: 60 * 60 * 24 * 60 });
+    return Astro.redirect("/panel/");
+  }
+  error = "Clave incorrecta";
+}
+const dentro = !!esperado && Astro.cookies.get("rn_panel")?.value === esperado;
+
+const dias = [1, 7, 30, 90].includes(Number(Astro.url.searchParams.get("d"))) ? Number(Astro.url.searchParams.get("d")) : 7;
+const desde = `-${dias} days`;
+type Fila = Record<string, string | number | null>;
+const q = async (sql: string, ...b: unknown[]) => ((await E.DB.prepare(sql).bind(...b).all()).results ?? []) as Fila[];
+
+let datos: Record<string, Fila[]> = {};
+let tot: Fila = {};
+if (dentro) {
+  const W = `ts > datetime('now', ?)`;
+  const [t] = await q(`SELECT SUM(tipo='vista') vistas, COUNT(DISTINCT CASE WHEN tipo='vista' THEN visitante END) visitantes, SUM(tipo='clic') clics FROM eventos WHERE ${W}`, desde);
+  tot = t ?? {};
+  const [w] = await q(`SELECT COUNT(*) n FROM wrapped WHERE creado > datetime('now', ?)`, desde);
+  tot.wrapped = w?.n ?? 0;
+  datos = {
+    dia: await q(`SELECT date(ts,'-6 hours') k, SUM(tipo='vista') n, COUNT(DISTINCT CASE WHEN tipo='vista' THEN visitante END) u FROM eventos WHERE ${W} GROUP BY k ORDER BY k`, desde),
+    paginas: await q(`SELECT ruta k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 15`, desde),
+    origen: await q(`SELECT COALESCE(utm_source, ref, 'directo / app') k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 12`, desde),
+    campanas: await q(`SELECT utm_campaign k, COUNT(*) n FROM eventos WHERE tipo='vista' AND utm_campaign IS NOT NULL AND ${W} GROUP BY k ORDER BY n DESC LIMIT 12`, desde),
+    ciudades: await q(`SELECT COALESCE(ciudad,'?') || ', ' || COALESCE(region,'?') k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 15`, desde),
+    paises: await q(`SELECT COALESCE(pais,'?') k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 8`, desde),
+    disp: await q(`SELECT disp k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC`, desde),
+    clics: await q(`SELECT etiqueta || COALESCE(' → ' || destino, '') k, COUNT(*) n FROM eventos WHERE tipo='clic' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 15`, desde),
+    horas: await q(`SELECT CAST(strftime('%H', ts, '-6 hours') AS INT) k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY k`, desde),
+  };
+}
+const fmt = (n: unknown) => Number(n ?? 0).toLocaleString("es-MX");
+const max = (f: Fila[]) => Math.max(1, ...f.map(r => Number(r.n)));
+const bloques: [string, string, string][] = [
+  ["paginas", "Páginas más vistas", "Qué artículos jalan"],
+  ["origen", "De dónde llegan", "utm_source, sitio que los mandó o directo (app de Facebook suele salir como directo)"],
+  ["campanas", "Campañas (utm_campaign)", "Qué publicación o comentario trajo la visita"],
+  ["clics", "Clics", "WhatsApp, YouTube, afiliados, nieve, Wrapped…"],
+  ["ciudades", "Ciudades", "Según Cloudflare, aproximado"],
+  ["paises", "Países", ""],
+  ["disp", "Dispositivos", ""],
+];
+const horas = Array.from({ length: 24 }, (_, h) => Number(datos.horas?.find(r => Number(r.k) === h)?.n ?? 0));
+const mh = Math.max(1, ...horas);
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel · RickNómada</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { color-scheme: dark; --bg:#0f151c; --tx:#ecebe7; --mu:#9aa3ad; --ac:#ff7a45; --ag:#3cc7bd; --ca:#1b242e; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--bg); color: var(--tx); font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px max(4vw, 14px) 60px; }
+    h1 { font-size: 28px; margin: 0; } h2 { font-size: 18px; margin: 0; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .rangos a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--ca); margin: 2px; color: var(--tx); text-decoration: none; font-weight: 600; }
+    .rangos a.on { background: var(--ac); color: #1a0f08; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .kpi { background: var(--ca); border-radius: 14px; padding: 14px; } .kpi b { display: block; font-size: 32px; line-height: 1.1; color: var(--ac); } .kpi span { color: var(--mu); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+    .card { background: var(--ca); border-radius: 14px; padding: 14px; } .card p { color: var(--mu); font-size: 13px; margin: 2px 0 10px; }
+    .fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-size: 14px; margin-bottom: 7px; }
+    .fila span { overflow-wrap: anywhere; } .fila b { text-align: right; }
+    .barra { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: #2a3542; } .barra i { display: block; height: 100%; border-radius: 3px; background: var(--ag); }
+    .dias { display: flex; align-items: flex-end; gap: 3px; height: 140px; margin-top: 8px; }
+    .dias div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 10px; color: var(--mu); }
+    .dias i { width: 100%; background: var(--ac); border-radius: 3px 3px 0 0; min-height: 2px; }
+    .vacio { color: var(--mu); font-size: 14px; }
+    form { max-width: 360px; margin: 18vh auto 0; display: grid; gap: 10px; }
+    input, button { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid #2a3542; background: var(--ca); color: var(--tx); min-height: 48px; }
+    button { background: var(--ac); color: #1a0f08; font-weight: 800; border: 0; }
+    .err { color: #ff8f8f; }
+  </style>
+</head>
+<body><main>
+{!esperado ? <p>Falta configurar la clave del panel.</p> : !dentro ? (
+  <form method="post">
+    <h1>Panel RickNómada</h1>
+    <input name="clave" type="password" placeholder="Clave" autocomplete="current-password" required />
+    <button>Entrar</button>
+    {error && <p class="err">{error}</p>}
+  </form>
+) : (
+  <>
+    <div class="top">
+      <h1>Panel · ricknomada.com</h1><a href="/admin/" style="color:var(--ac);font-weight:700">Editar contenido →</a>
+      <nav class="rangos">{[1, 7, 30, 90].map(d => <a href={`?d=${d}`} class:list={{ on: d === dias }}>{d === 1 ? "24 h" : `${d} días`}</a>)}</nav>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>{fmt(tot.vistas)}</b><span>vistas</span></div>
+      <div class="kpi"><b>{fmt(tot.visitantes)}</b><span>visitas (sesiones)</span></div>
+      <div class="kpi"><b>{fmt(tot.clics)}</b><span>clics medidos</span></div>
+      <div class="kpi"><b>{fmt(tot.wrapped)}</b><span>Wrapped armados</span></div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <h2>Vistas por día</h2>
+      {datos.dia.length ? (
+        <div class="dias">{datos.dia.map(r => (
+          <div title={`${r.k}: ${r.n} vistas`}><span>{fmt(r.n)}</span><i style={`height:${(Number(r.n) / max(datos.dia)) * 100}%`}></i><span>{String(r.k).slice(5)}</span></div>
+        ))}</div>
+      ) : <p class="vacio">Todavía no hay datos en este rango.</p>}
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <h2>Hora del día (Monterrey)</h2><p>Cuándo entra más gente: publica un poco antes de la hora pico.</p>
+      <div class="dias" style="height:90px">{horas.map((n, h) => <div title={`${h}:00 · ${n}`}><i style={`height:${(n / mh) * 100}%`}></i><span>{h % 3 === 0 ? h : ""}</span></div>)}</div>
+    </div>
+    <div class="grid">
+      {bloques.map(([k, t, d]) => (
+        <section class="card">
+          <h2>{t}</h2>{d && <p>{d}</p>}
+          {(datos[k] ?? []).length ? (datos[k] ?? []).map(r => (
+            <div class="fila"><span>{String(r.k ?? "?")}</span><b>{fmt(r.n)}</b><div class="barra"><i style={`width:${(Number(r.n) / max(datos[k])) * 100}%`}></i></div></div>
+          )) : <p class="vacio">Sin datos todavía.</p>}
+        </section>
+      ))}
+    </div>
+    <p class="vacio" style="margin-top:20px">Visitantes, países y velocidad de carga también en Cloudflare → Analytics &amp; Logs → Web Analytics. Búsquedas de Google: Search Console.</p>
+  </>
+)}
+</main></body>
+</html>

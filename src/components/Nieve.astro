@@ -1,0 +1,154 @@
+---
+// Efecto de nieve: se activa con el botón (o el botón de la portada) y cada toque en la pantalla avienta copos.
+// La nieve se acumula abajo. Funciona en celular, tablet y escritorio; con "reducir movimiento" cae más despacio.
+---
+<canvas id="nieve-cv" aria-hidden="true"></canvas>
+<button id="nieve-btn" type="button" aria-pressed="false" data-evento="nieve">
+  <span class="copo" aria-hidden="true">❄</span><span class="tx">Haz nevar</span>
+</button>
+<p id="nieve-tip" role="status">Toca cualquier parte de la pantalla ✨</p>
+
+<style>
+  #nieve-cv { position: fixed; inset: 0; width: 100vw; height: 100svh; pointer-events: none; z-index: 45; }
+  #nieve-btn { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50;
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 52px; padding: .7rem 1.2rem .7rem .9rem; border-radius: 999px;
+    background: linear-gradient(135deg, #d9302f, #8e1a24); color: #fff; font-weight: 800; font-size: 17px; letter-spacing: .01em;
+    box-shadow: 0 12px 30px -10px rgba(142, 26, 36, .7), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .2s; }
+  #nieve-btn:hover { transform: translateY(-2px) scale(1.03); }
+  #nieve-btn .copo { font-size: 24px; display: inline-block; animation: girar 6s linear infinite; }
+  #nieve-btn[aria-pressed="true"] { background: linear-gradient(135deg, #2b5c8a, #121a24); }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  #nieve-tip { position: fixed; left: 50%; bottom: 90px; z-index: 50; transform: translate(-50%, 20px); margin: 0; padding: .55rem 1rem;
+    border-radius: 999px; background: rgba(10,15,21,.82); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s; }
+  #nieve-tip.ver { opacity: 1; transform: translate(-50%, 0); }
+</style>
+
+<script>
+  function iniciarNieve() {
+    const cv = document.querySelector<HTMLCanvasElement>("#nieve-cv");
+    const btn = document.querySelector<HTMLButtonElement>("#nieve-btn");
+    const tip = document.querySelector<HTMLElement>("#nieve-tip");
+    if (!cv || !btn || cv.dataset.listo) return;
+    cv.dataset.listo = "1";
+    const ctx = cv.getContext("2d")!;
+    const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, dpr = 1, activo = false, raf = 0, viento = 0, vientoMeta = 0;
+    type Copo = { x: number; y: number; r: number; vy: number; vx: number; fase: number; z: number; rafaga?: boolean; a?: number };
+    let copos: Copo[] = [];
+    let monton: number[] = []; // altura de nieve acumulada por columna
+    const COL = 6;
+
+    const tam = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.ceil(W / COL) + 1;
+      monton = Array.from({ length: n }, (_, i) => monton[i] ?? 0);
+    };
+    const meta = () => Math.min(320, Math.round((W * H) / (lento ? 22000 : 7000)));
+    const nuevo = (y = -10): Copo => {
+      const z = Math.random();
+      return { x: Math.random() * W, y, r: 1 + z * 3.4, vy: (0.4 + z * 1.3) * (lento ? 0.4 : 1), vx: 0, fase: Math.random() * 6.28, z };
+    };
+
+    const rafaga = (x: number, y: number, n = 46) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 4.5, z = Math.random();
+        copos.push({ x, y, r: 1.2 + z * 3.6, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, fase: Math.random() * 6.28, z, rafaga: true });
+      }
+    };
+
+    const dibujar = () => {
+      ctx.clearRect(0, 0, W, H);
+      viento += (vientoMeta - viento) * 0.02;
+      const objetivo = activo ? meta() : 0;
+      let normales = 0;
+      for (const c of copos) if (!c.rafaga) normales++;
+      if (normales < objetivo && Math.random() < 0.9) copos.push(nuevo(-10 - Math.random() * 40));
+
+      for (let i = copos.length - 1; i >= 0; i--) {
+        const c = copos[i];
+        c.fase += 0.01 + c.z * 0.02;
+        if (c.rafaga) { c.vx *= 0.97; c.vy = c.vy * 0.97 + 0.06; }
+        if (!activo) { c.vy += 0.12; c.a = (c.a ?? 1) - 0.022; if (c.a <= 0) { copos.splice(i, 1); continue; } }
+        c.x += c.vx + Math.sin(c.fase) * (0.3 + c.z * 0.5) + viento * (0.5 + c.z);
+        c.y += c.rafaga ? c.vy : c.vy;
+        if (c.x < -20) c.x = W + 20; else if (c.x > W + 20) c.x = -20;
+        const col = Math.max(0, Math.min(monton.length - 1, Math.round(c.x / COL)));
+        const suelo = H - monton[col];
+        if (c.y >= suelo) {
+          if (activo && monton[col] < Math.min(70, H * 0.09)) {
+            monton[col] += c.r * 0.55;
+            if (col > 0) monton[col - 1] += c.r * 0.2;
+            if (col < monton.length - 1) monton[col + 1] += c.r * 0.2;
+          }
+          copos.splice(i, 1);
+          continue;
+        }
+        if (!activo && c.y < -50) { copos.splice(i, 1); continue; }
+        const alfa = (0.55 + c.z * 0.45) * (c.a ?? 1);
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${alfa})`;
+        ctx.shadowColor = "rgba(180,210,255,.8)";
+        ctx.shadowBlur = c.z > 0.7 ? 6 : 0;
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      // montón de nieve abajo (se derrite poco a poco cuando se apaga)
+      let hay = false;
+      for (let i = 1; i < monton.length - 1; i++) {
+        monton[i] = (monton[i - 1] + monton[i] * 2 + monton[i + 1]) / 4;
+        if (!activo) monton[i] = monton[i] * 0.95 - 0.15;
+        if (monton[i] < 0) monton[i] = 0;
+        if (monton[i] > 0.3) hay = true;
+      }
+      if (hay) {
+        const g = ctx.createLinearGradient(0, H - 80, 0, H);
+        g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(220,233,250,.95)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(0, H);
+        for (let i = 0; i < monton.length; i++) ctx.lineTo(i * COL, H - monton[i]);
+        ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      }
+
+      if (activo || copos.length || hay) raf = requestAnimationFrame(dibujar);
+      else { raf = 0; ctx.clearRect(0, 0, W, H); }
+    };
+    const arrancar = () => { if (!raf) raf = requestAnimationFrame(dibujar); };
+
+    const cambiar = (on: boolean) => {
+      activo = on;
+      btn.setAttribute("aria-pressed", String(on));
+      btn.querySelector(".tx")!.textContent = on ? "Parar la nieve" : "Haz nevar";
+      document.querySelectorAll<HTMLElement>("[data-hacer-nevar]").forEach(b => (b.textContent = on ? "❄ ¡Está nevando! Toca la pantalla" : "❄ Toca aquí para hacer nevar"));
+      if (on) {
+        rafaga(W / 2, H * 0.35, 90);
+        tip?.classList.add("ver");
+        setTimeout(() => tip?.classList.remove("ver"), 3200);
+      }
+      arrancar();
+    };
+
+    btn.addEventListener("click", e => { e.stopPropagation(); cambiar(!activo); });
+    document.querySelectorAll<HTMLElement>("[data-hacer-nevar]").forEach(b =>
+      b.addEventListener("click", e => { e.stopPropagation(); if (!activo) cambiar(true); else rafaga(e.clientX, e.clientY, 60); })
+    );
+    // cada toque (fuera de links y botones) avienta copos donde tocaste
+    document.addEventListener("pointerdown", e => {
+      if (!activo) return;
+      if ((e.target as HTMLElement).closest("a,button,input,select,textarea,iframe")) return;
+      rafaga(e.clientX, e.clientY);
+      arrancar();
+    });
+    // el viento sigue al mouse o al dedo
+    document.addEventListener("pointermove", e => { vientoMeta = ((e.clientX / W) - 0.5) * 2.2; });
+    addEventListener("resize", tam);
+    tam();
+  }
+  iniciarNieve();
+  document.addEventListener("astro:page-load", iniciarNieve);
+</script>

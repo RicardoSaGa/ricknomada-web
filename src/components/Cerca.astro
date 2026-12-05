@@ -1,0 +1,39 @@
+---
+// "Dónde comer y dormir cerca": espacio que se vende a negocios (patrocinado: true).
+import { monetizacion } from "@/monetizacion";
+type Lugar = { nombre: string; tipo: string; nota?: string; url?: string; patrocinado?: boolean };
+type Props = { lugares?: Lugar[]; zona: string };
+const { lugares = [], zona } = Astro.props;
+const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent(`Hola Rick, quiero aparecer en tu página en "${zona}"`)}`;
+---
+<section class="cerca" data-pagefind-ignore>
+  <h2>Dónde comer y dormir cerca</h2>
+  {lugares.length > 0 && (
+    <ul>
+      {lugares.map(l => (
+        <li>
+          <p class="tipo">{l.tipo}{l.patrocinado && <em> · Patrocinado</em>}</p>
+          <p class="n">{l.url ? <a href={l.url} target="_blank" rel={l.patrocinado ? "sponsored noopener" : "noopener"}>{l.nombre}</a> : l.nombre}</p>
+          {l.nota && <p class="nota">{l.nota}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
+  <a class="cta" href={wa} target="_blank" rel="noopener">
+    <b>¿Tienes una cabaña, restaurante o tour cerca de {zona}?</b>
+    <span>Aparece aquí y en mis videos. Escríbeme por WhatsApp →</span>
+  </a>
+</section>
+<style>
+  .cerca { margin: 2.5rem 0; }
+  h2 { font-size: 32px; margin: 0 0 1rem; }
+  ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+  li { padding: 1rem; border-radius: 14px; background: var(--muted); }
+  p { margin: 0; }
+  .tipo { font-size: 14px; color: var(--muted-foreground); }
+  .tipo em { color: var(--accent); font-style: normal; }
+  .n { font-weight: 700; font-size: 18px; }
+  .nota { font-size: 15px; margin-top: .2rem; }
+  .cta { display: grid; gap: .2rem; padding: 1.1rem 1.2rem; border-radius: 14px; border: 2px dashed var(--accent); }
+  .cta span { color: var(--accent); font-weight: 600; }
+</style>

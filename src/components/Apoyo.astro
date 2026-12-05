@@ -1,0 +1,29 @@
+---
+import { monetizacion } from "@/monetizacion";
+type Props = { compacto?: boolean };
+const { compacto = false } = Astro.props;
+const { apoyo, whatsapp } = monetizacion;
+---
+<div class:list={["apoyo", { compacto }]}>
+  <p class="t">¿Te sirvió?</p>
+  <p>{apoyo.nota}</p>
+  <div class="bs">
+    {apoyo.url && <a class="b cafe" href={apoyo.url} target="_blank" rel="noopener">☕ {apoyo.texto}</a>}
+    <a class="b yt" href="https://www.youtube.com/@ricknomada?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete en YouTube</a>
+    {!compacto && whatsapp && <a class="b neg" href="/anunciate/">¿Tienes un negocio? Te grabo</a>}
+  </div>
+</div>
+<style>
+  .apoyo { border-radius: 18px; padding: 1.4rem; background: var(--muted); }
+  .compacto { background: rgba(255,255,255,.06); }
+  .t { font-family: var(--font-titulo); font-weight: 800; font-size: 28px; margin: 0 0 .3rem; }
+  p { margin: 0 0 1rem; }
+  .compacto p { color: #c9cfd6; }
+  .compacto .t { color: #fff; }
+  .bs { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .b { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; font-weight: 700; }
+  .cafe { background: var(--accent); color: var(--accent-foreground); }
+  .yt { background: var(--foreground); color: var(--background); }
+  .compacto .yt { background: #fff; color: #111; }
+  .neg { border: 2px solid currentColor; }
+</style>

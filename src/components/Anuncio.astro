@@ -1,0 +1,24 @@
+---
+// Bloque de AdSense. Sin ID configurado no muestra nada (en local se ve un recuadro de prueba).
+import { monetizacion } from "@/monetizacion";
+import { PUBLIC_ADSENSE_CLIENT } from "astro:env/client";
+type Props = { slot?: keyof typeof monetizacion.slots };
+const { slot = "enArticulo" } = Astro.props;
+const client = monetizacion.adsenseClient || PUBLIC_ADSENSE_CLIENT || "";
+const id = monetizacion.slots[slot];
+const dev = import.meta.env.DEV;
+---
+{client && id ? (
+  <aside class="ad" aria-label="Publicidad" data-pagefind-ignore>
+    <span>Publicidad</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={id} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+) : dev ? (
+  <aside class="ad prueba" data-pagefind-ignore><span>Aquí va un anuncio ({slot})</span></aside>
+) : null}
+<style>
+  .ad { margin: 2.2rem 0; text-align: center; min-height: 120px; }
+  .ad span { display: block; font-size: 13px; color: var(--muted-foreground); margin-bottom: .3rem; }
+  .prueba { border: 2px dashed var(--border); border-radius: 12px; display: grid; place-items: center; }
+</style>

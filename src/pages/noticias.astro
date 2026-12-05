@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Tarjeta from "@/components/Tarjeta.astro";
+import Anuncio from "@/components/Anuncio.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+
+const noticias = getSortedPosts(await getCollection("posts")).filter(p => p.data.tipo === "noticia");
+---
+<Layout title="Noticias de lugares de Nuevo León · RickNómada" description="Cómo están hoy los parques, cerros, presas y eventos de Nuevo León: aperturas, cierres, agua, clima y planes de temporada.">
+  <Header />
+  <main id="main-content" class="nt max-w-sitio">
+    <h1>Noticias</h1>
+    <p class="sub">Cómo están hoy los lugares de Nuevo León: aperturas y cierres, agua en ríos y presas, frentes fríos, eventos y planes de temporada. Cada nota trae sus fuentes.</p>
+    {noticias.length ? (
+      <ul class="g">{noticias.map((p, i) => <Tarjeta post={p} grande={i === 0} prioridad={i === 0} />)}</ul>
+    ) : (
+      <p class="vacio">Muy pronto las primeras noticias. Mientras, mira los <a href="/posts/">lugares</a>.</p>
+    )}
+    <Anuncio slot="lista" />
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .nt { margin: 0 auto; padding: clamp(24px, 4vw, 48px) max(4vw, 16px); width: 100%; }
+  h1 { font-size: clamp(42px, 6vw, 68px); margin: 0; }
+  .sub { font-size: 18px; color: var(--muted-foreground); max-width: 680px; margin: .6rem 0 1.6rem; }
+  .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; padding: 0; margin: 0; }
+  .g :global(.grande) { grid-column: 1 / -1; }
+  .vacio { font-size: 18px; } .vacio a { color: var(--accent); text-decoration: underline; }
+</style>

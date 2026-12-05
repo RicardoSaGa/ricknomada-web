@@ -1,0 +1,137 @@
+{
+  "_nota": "Alturas con verificar:true son aproximadas; corre `npm run cerros` para traerlas de OpenStreetMap. 'video' = link a la ruta (artículo de la página o video de YouTube). 'foto' = archivo en public/wrapped/fotos/.",
+  "cerros": [
+    {
+      "id": "silla",
+      "nombre": "Cerro de la Silla",
+      "municipio": "Guadalupe / Monterrey",
+      "altura": 1820,
+      "icono": true,
+      "verificar": true,
+      "video": "/posts/cerro-de-la-silla-pico-antenas/",
+      "foto": "silla.jpg",
+      "credito": ""
+    },
+    {
+      "id": "mitras",
+      "nombre": "Cerro de las Mitras",
+      "municipio": "Monterrey / San Pedro",
+      "altura": 2130,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "copete",
+      "nombre": "Copete de las Águilas (Chipinque)",
+      "municipio": "San Pedro",
+      "altura": 2200,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "topochico",
+      "nombre": "Cerro del Topo Chico",
+      "municipio": "San Nicolás / Escobedo",
+      "altura": 1040,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "potosi",
+      "nombre": "Cerro del Potosí",
+      "municipio": "Galeana",
+      "altura": 3710,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "perico",
+      "nombre": "Pico Perico (La Huasteca)",
+      "municipio": "Santa Catarina",
+      "altura": 1300,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "lomalarga",
+      "nombre": "Loma Larga",
+      "municipio": "Monterrey / San Pedro",
+      "altura": 750,
+      "icono": true,
+      "verificar": true,
+      "video": "/posts/loma-larga-mirador-cristal/",
+      "foto": "lomalarga.jpg",
+      "credito": ""
+    },
+    {
+      "id": "obispado",
+      "nombre": "Cerro del Obispado",
+      "municipio": "Monterrey",
+      "altura": 775,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "fraile",
+      "nombre": "Cerro El Fraile",
+      "municipio": "García",
+      "altura": 2000,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "piramide",
+      "nombre": "La Pirámide (Chipinque)",
+      "municipio": "San Pedro",
+      "altura": 2100,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "antenas",
+      "nombre": "Cerro de las Antenas (La Silla)",
+      "municipio": "Guadalupe",
+      "altura": 1750,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    },
+    {
+      "id": "pinos",
+      "nombre": "Cerro El Pino / La Ciénega",
+      "municipio": "Santiago",
+      "altura": 2400,
+      "icono": true,
+      "verificar": true,
+      "video": "",
+      "foto": "",
+      "credito": ""
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+---
+import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+type Props = { sobreFoto?: boolean };
+const { sobreFoto = false } = Astro.props;
+const t = useTranslations(Astro.currentLocale ?? config.site.lang);
+const ruta = Astro.url.pathname;
+
+const links = [
+  { href: "/posts/", label: "Lugares" },
+  { href: "/noticias/", label: "Noticias" },
+  { href: "/wrapped/", label: "Senderismo Wrapped" },
+  { href: "/anunciate/", label: "Anúnciate" },
+  { href: "/about/", label: "Quién soy" },
+];
+const activo = (h: string) => ruta.startsWith(h);
+---
+
+<a id="skip-to-content" href="#main-content" class="saltar">{t.a11y.skipToContent}</a>
+
+<header class:list={["cab", { sobre: sobreFoto }]}>
+  <div class="cab-in max-w-sitio">
+    <a href="/" class="marca" aria-label="RickNómada, inicio">
+      <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true">
+        <path d="M1 27 L14 8 L20 16 L27 4 L39 27 Z" fill="currentColor" opacity=".9" />
+        <path d="M27 4 L23 11 L27 9 L30 12 Z" fill="var(--accent)" />
+        <circle cx="33" cy="7" r="3" fill="var(--accent)" />
+      </svg>
+      <span>RickNómada</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul id="menu-items" class="menu">
+        {links.map(l => (
+          <li><a href={l.href} class:list={{ on: activo(l.href) }}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="acc">
+      <a href="/search/" class="ico" aria-label={t.nav.search} title={t.nav.search}><IconSearch /></a>
+      <button id="theme-btn" class="ico" title={t.a11y.toggleTheme} aria-label="auto" aria-live="polite">
+        <IconMoon class="luna" /><IconSunHigh class="sol" />
+      </button>
+      <button id="menu-btn" class="ico movil" aria-label={t.a11y.openMenu} aria-expanded="false" aria-controls="menu-items"
+        data-label-open={t.a11y.openMenu} data-label-close={t.a11y.closeMenu}>
+        <IconX id="close-icon" class="hidden" /><IconMenuDeep id="menu-icon" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .saltar { position: absolute; left: 1rem; top: -100px; z-index: 60; background: var(--background); color: var(--accent); padding: .5rem .8rem; }
+  .saltar:focus { top: 1rem; }
+  .cab { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .cab.sobre { position: absolute; inset-inline: 0; background: linear-gradient(rgba(10,15,21,.55), transparent); border: 0; color: #fff; backdrop-filter: none; }
+  .cab-in { margin: 0 auto; display: flex; align-items: center; gap: 1rem; padding: .7rem max(4vw, 16px); }
+  .marca { display: flex; align-items: center; gap: .55rem; font-family: var(--font-titulo); font-weight: 900; font-size: 27px; letter-spacing: .01em; white-space: nowrap; }
+  nav { margin-inline-start: auto; }
+  .menu { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+  .menu a { display: block; padding: .55rem .75rem; border-radius: 999px; font-weight: 600; font-size: 16px; white-space: nowrap; }
+  .menu a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .menu a.on { color: var(--accent); }
+  .sobre .menu a.on { color: #fff; background: rgba(255,255,255,.16); }
+  .acc { display: flex; gap: .15rem; }
+  .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; }
+  .ico:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .ico :global(svg) { width: 22px; height: 22px; }
+  :global([data-theme="light"]) .sol, :global([data-theme="dark"]) .luna { display: none; }
+  .movil { display: none; }
+  @media (max-width: 900px) {
+    nav { margin: 0; }
+    .acc { margin-inline-start: auto; }
+    .movil { display: grid; }
+    .menu { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; padding: .6rem max(4vw, 16px) 1.2rem; background: var(--noche); color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+    .menu.abierto { display: flex; }
+    .menu a { font-size: 20px; padding: .8rem .4rem; border-radius: 10px; font-family: var(--font-titulo); font-weight: 800; }
+    .marca { font-size: 24px; }
+  }
+  @media (max-width: 380px) {
+    .cab-in { gap: .4rem; padding-inline: 12px; }
+    .marca { font-size: 21px; gap: .35rem; }
+    .marca svg { width: 30px; height: 21px; }
+    .ico { width: 40px; height: 44px; }
+  }
+</style>
+
+<script>
+  function menu() {
+    const b = document.querySelector<HTMLButtonElement>("#menu-btn");
+    const m = document.querySelector("#menu-items");
+    if (!b || !m) return;
+    b.addEventListener("click", () => {
+      const abierto = m.classList.toggle("abierto");
+      b.setAttribute("aria-expanded", String(abierto));
+      b.setAttribute("aria-label", (abierto ? b.dataset.labelClose : b.dataset.labelOpen) ?? "");
+      document.querySelector("#menu-icon")?.classList.toggle("hidden", abierto);
+      document.querySelector("#close-icon")?.classList.toggle("hidden", !abierto);
+    });
+  }
+  menu();
+  document.addEventListener("astro:after-swap", menu);
+</script>

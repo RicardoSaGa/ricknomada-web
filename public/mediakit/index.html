@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RickNómada · Media kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Sierra al atardecer: noche de cañón + naranja de atardecer + río */
+  --ink:#0d1416;          /* fondo */
+  --panel:#152126;        /* tarjetas */
+  --line:#24353b;         /* bordes */
+  --stone:#eae4d8;        /* texto principal */
+  --mute:#9fb0b2;         /* texto secundario */
+  --sun:#f07a3a;          /* acento */
+  --river:#4fb3b0;        /* acento 2 */
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--stone);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.02}
+h2{font-size:clamp(34px,5vw,56px);text-transform:uppercase}
+h3{font-size:26px;text-transform:uppercase}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.num{font-variant-numeric:tabular-nums}
+section{padding:72px 0}
+section+section{border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:62ch;font-size:18px}
+
+/* HERO */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:0 0 44px;border-top:0}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 60%/cover no-repeat}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,22,.15) 0%,rgba(13,20,22,.35) 45%,var(--ink) 98%)}
+.hero .wrap{position:relative}
+.brand{font-family:var(--display);font-size:clamp(48px,13vw,150px);line-height:.9;text-transform:uppercase;letter-spacing:.005em}
+.brand span{color:var(--sun)}
+.tag{font-size:clamp(19px,2.4vw,24px);font-weight:600;margin:14px 0 22px;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid rgba(234,228,216,.35);background:rgba(13,20,22,.45);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none}
+.chip:hover,.chip:focus-visible{border-color:var(--sun);outline:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#1a0d05;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 22px;font-size:17px}
+.btn:hover,.btn:focus-visible{background:#ff8b4b;outline:2px solid var(--stone);outline-offset:2px}
+.btn small{font-weight:600;opacity:.75}
+.stamp{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* DESTACADO */
+.feat{background:linear-gradient(160deg,#0f2a2c 0%,var(--ink) 70%);border-top:0}
+.featgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:30px}
+.feat .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dlstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.dlstrip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.feat .photo .tagnew{position:absolute;left:12px;top:12px;background:var(--sun);color:#1a0d05;font-weight:800;font-size:13px;border-radius:8px;padding:4px 10px}
+.bignums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bignums div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.bignums b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;color:var(--river)}
+.bignums div:first-child{grid-column:1/-1;border-color:var(--sun)}
+.bignums div:first-child b{color:var(--sun);font-size:clamp(56px,9vw,104px)}
+.bignums span{display:block;color:var(--mute);font-size:14.5px;margin-top:6px}
+.feat .ask{margin-top:16px;background:#0f1a1d;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;padding:14px 16px;color:var(--stone);font-size:16px}
+.feat .ask b{color:var(--sun)}
+@media (max-width:900px){.featgrid{grid-template-columns:1fr}.feat .photo img{aspect-ratio:4/3}}
+
+/* NÚMEROS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(38px,5vw,54px);line-height:1;color:var(--stone)}
+.stat b em{font-style:normal;color:var(--sun)}
+.stat span{display:block;color:var(--mute);font-size:14.5px;margin-top:8px}
+.stat .up{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#0d1416;background:var(--river);border-radius:6px;padding:2px 8px}
+
+/* GRÁFICA */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start;margin-top:34px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.chart h4{margin:0 0 4px;font-size:15px;font-weight:700}
+.chart p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:10px;margin:11px 0;font-size:14.5px}
+.bar .track{height:14px;background:#0f1a1d;border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--sun),#f7a76f)}
+.bar.alt .fill{background:linear-gradient(90deg,var(--river),#86d3cf)}
+.bar .v{text-align:right;font-weight:700}
+.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
+.photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,20,22,.78);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+
+/* CASOS */
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.case img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.case .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case .kind{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--river)}
+.case .kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mute)}
+.case .kpis strong{color:var(--stone)}
+.case a.more{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--sun);text-decoration:none}
+.case a.more:hover,.case a.more:focus-visible{text-decoration:underline;outline:none}
+.loma{aspect-ratio:16/9;background:
+  radial-gradient(120% 90% at 70% 110%,#f07a3a 0%,#9b3f1f 30%,#2a1c22 60%,#0d1416 100%);display:flex;align-items:flex-end;padding:16px;position:relative}
+.loma .big{font-family:var(--display);font-size:64px;line-height:.9}
+.loma .big small{display:block;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);opacity:.85;margin-top:6px}
+.loma.rancho{background:radial-gradient(120% 90% at 30% 110%,#4fb3b0 0%,#1f5f5d 35%,#13262a 70%,#0d1416 100%)}
+.loma svg{position:absolute;right:18px;top:14px;opacity:.9}
+
+/* AUDIENCIA */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.card .val{font-family:var(--display);font-size:42px;line-height:1.05;margin:8px 0 6px}
+.q{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q span{font-size:13.5px;background:#0f1a1d;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+
+/* QUÉ HAGO */
+.do{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.do .card h3{font-size:22px;margin:10px 0 8px}
+.do .card p{margin:0;color:var(--mute);font-size:15px}
+.ico{width:40px;height:40px;border-radius:10px;background:#0f1a1d;border:1px solid var(--line);display:grid;place-items:center}
+
+/* PAQUETES */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;align-items:stretch}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.pack.star{border:2px solid var(--sun);background:linear-gradient(180deg,#1d2a2f,#152126)}
+.pack .badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--sun);color:#1a0d05;border-radius:6px;padding:3px 8px;margin-bottom:12px}
+.pack .price{font-family:var(--display);font-size:52px;line-height:1;margin:12px 0 2px}
+.pack .price small{font-family:var(--body);font-size:15px;color:var(--mute);font-weight:600}
+.pack ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:15.5px}
+.pack li{padding-left:24px;position:relative}
+.pack li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:6px;border-left:2px solid var(--river);border-bottom:2px solid var(--river);transform:rotate(-45deg)}
+.pack .btn{margin-top:auto;justify-content:center}
+.pack .ghost{background:transparent;color:var(--stone);border:1px solid var(--line)}
+.pack .ghost:hover,.pack .ghost:focus-visible{border-color:var(--sun);background:transparent}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+
+/* PROCESO */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;counter-reset:s}
+.step{border-top:3px solid var(--sun);padding-top:14px}
+.step .n{font-family:var(--display);font-size:34px;color:var(--sun);line-height:1}
+.step h3{font-size:21px;margin:8px 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+
+/* CONTACTO */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.contact .photo img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.phone{font-family:var(--display);font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
+
+
+.biz{background:linear-gradient(180deg,#10201f,var(--ink))}
+.bizgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.bizcard{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--river);border-radius:16px;padding:22px}
+.bizcard .bignum{font-family:var(--display);font-size:64px;line-height:.9;color:var(--river)}
+.bizcard h3{margin:6px 0 10px}
+.bizcard .kind{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--river)}
+.bizcard .kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mute)}
+.bizcard .kpis strong{color:var(--stone)}
+.bizcard .mini{color:var(--mute);font-size:14.5px;margin:10px 0}
+.bizcard a.more{font-weight:700;font-size:14.5px;color:var(--sun);text-decoration:none}
+@media (max-width:900px){.bizgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.bizcard{grid-template-columns:1fr}.bizcard .bignum{font-size:52px}}
+
+.soon{background:radial-gradient(90% 70% at 85% 0%,#1d2a2f 0%,var(--ink) 70%)}
+.soongrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:30px;align-items:start}
+.tourmock{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0f1a1d}
+.tourmock .pano{position:absolute;inset:0;background:url(img/cabana.jpg) center/cover;filter:saturate(1.05)}
+.tourmock .pano::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(13,20,22,.75) 100%)}
+.tourmock .hs{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(13,20,22,.82);border:1px solid rgba(234,228,216,.4);border-radius:999px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:700}
+.tourmock .hs span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sun);color:#1a0d05;font-size:15px;line-height:1}
+.tourmock .h1{left:12%;top:40%}.tourmock .h2{right:12%;top:30%}
+.tourmock .scenes{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow:hidden}
+.tourmock .scenes i{font-style:normal;font-size:12.5px;font-weight:600;background:rgba(13,20,22,.78);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.tourmock .scenes i.on{border-color:var(--sun);color:var(--sun)}
+.tourmock .deg{position:absolute;right:12px;top:12px;font-family:var(--display);font-size:22px;background:rgba(13,20,22,.7);border-radius:8px;padding:2px 10px}
+.tourmock .ej{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;background:rgba(13,20,22,.7);border-radius:6px;padding:3px 8px;color:var(--mute)}
+.soonpacks{display:grid;gap:14px}
+.soonpacks .pack ul{margin:12px 0 4px}
+.soonpacks .price{font-size:40px}
+.badge.soonb{background:var(--river);color:#0d1416}
+@media (max-width:900px){.soongrid{grid-template-columns:1fr}}
+
+.pack .launch{font-size:14px;color:var(--stone);background:rgba(240,122,58,.14);border:1px solid rgba(240,122,58,.45);border-radius:8px;padding:6px 10px;margin-top:6px}
+.pack .launch b{color:var(--sun)}
+.why{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.why .whynum{font-family:var(--display);font-size:46px;color:var(--river);line-height:1}
+.why p{margin:0;color:var(--mute);font-size:15.5px;max-width:75ch}
+.why b{color:var(--stone)}
+@media (max-width:480px){.why{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .split,.contact{grid-template-columns:1fr}
+  .cases,.aud,.packs{grid-template-columns:1fr}
+  .do,.steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  section{padding:54px 0}
+  .do,.steps{grid-template-columns:1fr}
+  .bar{grid-template-columns:110px 1fr 50px;font-size:13.5px}
+  .stat{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip{transition:background .15s,border-color .15s}
+}
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg" role="img" aria-label="Cañón de La Huasteca al atardecer, tomado con dron"></div>
+  <div class="wrap">
+    <div class="eyebrow">Media kit · Nuevo León</div>
+    <div class="brand">Rick<span>Nómada</span></div>
+    <p class="tag">Lugares de Nuevo León que vale la pena visitar, grabados con dron y cámara 360.</p>
+    <div class="chips">
+      <a class="chip" href="https://www.tiktok.com/@ricknomada">TikTok @ricknomada</a>
+      <a class="chip" href="https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw">YouTube RickNómada</a>
+      <a class="chip" href="https://www.facebook.com/ricknomadamx">Facebook RickNómada</a>
+      <a class="chip" href="https://www.instagram.com/ricknomada/">Instagram @ricknomada</a>
+    </div>
+    <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20de%20Rickn%C3%B3mada%20y%20me%20interesa%20un%20video%20para%20mi%20negocio.">Graba mi negocio <small>WhatsApp 81 2443 0038</small></a>
+    <div class="stamp">Datos de TikTok Studio, YouTube Studio y el panel de Facebook al 4 de diciembre de 2026 (últimos 28 días).</div>
+  </div>
+</header>
+
+<main>
+<section class="feat" id="dream-lagoons">
+  <div class="wrap">
+    <div class="eyebrow">Lo más reciente · 28 de noviembre</div>
+    <h2>Dream Lagoons: 440 mil en menos de 3 días</h2>
+    <p class="lead">Una sola foto aérea de la "playa" de Apodaca, tomada desde afuera del fraccionamiento, se volvió viral. La mayoría de las vistas fueron de gente que todavía no me seguía.</p>
+    <div class="featgrid">
+      <figure class="photo" style="margin:0">
+        <img src="img/dream_lagoons.jpg" alt="Vista aérea al atardecer de la laguna de Dream Lagoons, Apodaca, rodeada de edificios">
+        <span class="tagnew">Foto en Facebook</span>
+        <figcaption>Dream Lagoons, Apodaca · dron al atardecer</figcaption>
+      </figure>
+      <div>
+        <div class="bignums">
+          <div><b class="num">440K</b><span>visualizaciones en Facebook en menos de 3 días</span></div>
+          <div><b class="num">62.5K</b><span>interacciones</span></div>
+          <div><b class="num">51×</b><span>más vistas que una publicación normal, según Facebook</span></div>
+        </div>
+        <p class="ask">Lo que más preguntó la gente: <b>"¿cómo se entra?"</b> La respuesta es hospedándose adentro. La parte 2 la grabo con un alojamiento de Dream Lagoons como protagonista.</p>
+      </div>
+    </div>
+    <div class="dlstrip">
+      <img src="img/dl_portada.jpg" alt="Laguna de Dream Lagoons con muelle, playa de arena y palapas" loading="lazy">
+      <img src="img/dl_arriba.jpg" alt="Laguna de Dream Lagoons vista desde arriba con dron" loading="lazy">
+      <img src="img/dl_torres.jpg" alt="Dream Lagoons rodeado de torres y casas de Apodaca" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">El último mes</div>
+    <h2>+3.6 millones de vistas en un mes</h2>
+    <p class="lead">En los últimos 28 días, los lugares de Nuevo León de RickNómada sumaron más de 3.6 millones de vistas en Facebook, TikTok y YouTube, y ya son casi 5 mil seguidores entre las cuatro redes. Instagram, que empecé en noviembre, ya suma 116 mil visualizaciones en 30 días. El 99.6% de las vistas de Facebook fueron de gente que todavía no me seguía. Una sola publicación de Facebook, el mar de nubes desde el Cerro de la Silla, pasó de 1.2 millones y llevó 4,100 vistas en 48 horas a su video de YouTube.</p>
+    <div class="stats">
+      <div class="stat"><b class="num">1.2<em>M</em></b><span>visualizaciones de una sola publicación en Facebook (mar de nubes, Cerro de la Silla)</span><i class="up">570 compartidos · 515 guardados</i></div>
+      <div class="stat"><b class="num">3<em>M</em></b><span>visualizaciones en Facebook en los últimos 28 días</span><i class="up">97% de México · Monterrey, Guadalupe y Apodaca</i></div>
+      <div class="stat"><b class="num">126<em>K</em></b><span>vistas en YouTube en 28 días (2,300 horas)</span><i class="up">+198 suscriptores en el mes</i></div>
+      <div class="stat"><b class="num">580<em>K</em></b><span>vistas en TikTok en los últimos 28 días</span><i class="up">+964% vs. los 28 días anteriores</i></div>
+    </div>
+
+    <div class="split">
+      <div class="chart" role="img" aria-label="Vistas en TikTok por video: Loma Larga 251 mil, La Huasteca 92 mil, Rancho en Apodaca 26 mil, Restaurante La Buena Vista 21 mil, respuesta Indepe 29 mil">
+        <h4>Vistas en TikTok por video</h4>
+        <p>Videos "a dónde ir" · en turquesa, negocios · al 4 dic</p>
+        <div class="bar"><span>Mirador Loma Larga</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v num">251K</span></div>
+        <div class="bar"><span>La Huasteca con agua</span><div class="track"><div class="fill" style="width:36.7%"></div></div><span class="v num">92K</span></div>
+        <div class="bar alt"><span>Rancho en Apodaca <small>(negocio)</small></span><div class="track"><div class="fill" style="width:10.4%"></div></div><span class="v num">26K</span></div>
+        <div class="bar alt"><span>Restaurante La Buena Vista <small>(negocio)</small></span><div class="track"><div class="fill" style="width:8.4%"></div></div><span class="v num">21K</span></div>
+        <div class="bar"><span>Respuesta: subir por la Indepe</span><div class="track"><div class="fill" style="width:11.6%"></div></div><span class="v num">29K</span></div>
+      </div>
+      <figure class="photo" style="margin:0">
+        <img src="img/accion.jpg" alt="Cuatrimoto cruzando el agua en La Huasteca, vista desde dron" loading="lazy">
+        <figcaption>La Huasteca, Santa Catarina · dron 4K</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Videos recientes</div>
+    <h2>Lo que la gente está viendo</h2>
+    <div class="cases">
+      <article class="case">
+        <img src="img/loma_mini.jpg" alt="Miniatura del video de Loma Larga con la cruz en construcción" loading="lazy">
+        <div class="body">
+          <div class="kind">Mirador · Monterrey</div>
+          <h3>Loma Larga: la cruz más alta del mundo</h3>
+          <div class="kpis"><span><strong>251K</strong> vistas en TikTok</span><span><strong>4,141</strong> me gusta</span><span><strong>13.2K</strong> vistas en YouTube</span><span><strong>508 h</strong> vistas</span></div>
+          <a class="more" href="https://youtu.be/EkZ62iupFjk">Ver en YouTube →</a>
+        </div>
+      </article>
+      <article class="case">
+        <img src="img/mini_huasteca.jpg" alt="Miniatura del video de La Huasteca con agua" loading="lazy">
+        <div class="body">
+          <div class="kind">Parque natural · Santa Catarina</div>
+          <h3>La Huasteca tiene agua otra vez</h3>
+          <div class="kpis"><span><strong>92K</strong> vistas en TikTok</span><span><strong>2,679</strong> me gusta</span><span><strong>17.4K</strong> vistas en YouTube</span><span>CTR <strong>7.2%</strong></span></div>
+          <a class="more" href="https://youtu.be/46kmwQRlATE">Ver en YouTube →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="biz">
+  <div class="wrap">
+    <div class="eyebrow">Negocios que ya grabé</div>
+    <h2>Así le fue a los negocios</h2>
+    <p class="lead">Videos "a dónde ir" de lugares que reciben clientes. Siguen sumando vistas meses después.</p>
+    <div class="bizgrid">
+      <article class="bizcard">
+        <div class="bignum num">26K</div>
+        <div><div class="kind">Rancho · Agua Fría, Apodaca</div><h3>Escuela de monta en un rancho de Apodaca</h3>
+        <div class="kpis"><span><strong>26K</strong> vistas en TikTok</span><span><strong>517</strong> me gusta</span><span>Video largo en YouTube</span></div>
+        <p class="mini">En TikTok la gente llega buscando "escuela de monta apodaca" y "agua fría apodaca".</p>
+        <a class="more" href="https://youtu.be/d9ni2bTp7J8">Ver en YouTube →</a></div>
+      </article>
+      <article class="bizcard">
+        <div class="bignum num">21K</div>
+        <div><div class="kind">Restaurante · Laguna de Sánchez, Santiago</div><h3>Restaurante La Buena Vista</h3>
+        <div class="kpis"><span><strong>21K</strong> vistas en TikTok</span><span><strong>705</strong> me gusta</span></div>
+        <p class="mini">Restaurante con vista a la sierra, a unos minutos del campo de cempasúchil.</p>
+        <a class="more" href="https://www.tiktok.com/@ricknomada">Ver en TikTok →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Audiencia</div>
+    <h2>Gente de Monterrey buscando a dónde ir</h2>
+    <div class="aud">
+      <div class="card">
+        <div class="k">De México</div>
+        <div class="val num">92%</div>
+        <p class="lead" style="font-size:15px;margin:0">De las vistas de YouTube del video de Loma Larga. Contenido de lugares de Nuevo León, en español de aquí.</p>
+      </div>
+      <div class="card">
+        <div class="k">Llegan por recomendación</div>
+        <div class="val num">98%</div>
+        <p class="lead" style="font-size:15px;margin:0">De las vistas de TikTok vienen de "Para ti": el video llega a gente que todavía no te conoce.</p>
+      </div>
+      <div class="card">
+        <div class="k">Lo que buscan en TikTok y llegan a mis videos</div>
+        <div class="q">
+          <span>escuela de monta apodaca</span><span>agua fría apodaca</span><span>santa isabel monterrey lago</span><span>cuando cae la nieve en chipinque</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Qué hago por tu negocio</div>
+    <h2>Tu lugar, contado como un plan</h2>
+    <p class="lead">No es un anuncio. Es un video "a dónde ir": cómo llegar, qué hay, cuánto cuesta y cómo se vive, con tomas que hacen que la gente quiera ir ese fin de semana.</p>
+    <div class="do">
+      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z" fill="#f07a3a"/></svg></div><h3>TikTok "a dónde ir"</h3><p>De 1 minuto o más, con voz, subtítulos, efectos y la ubicación de tu lugar.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><h3>Tomas de dron 4K</h3><p>Tu lugar visto desde arriba, el tipo de toma que más detiene a la gente.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#f07a3a"/></svg></div><h3>Video largo</h3><p>Un episodio de YouTube con tu lugar como protagonista, que se sigue viendo meses después.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reporte a 7 días</h3><p>Te mando las capturas reales de vistas, me gusta y comentarios de tu video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paquetes">
+  <div class="wrap">
+    <div class="eyebrow">Paquetes</div>
+    <h2>Cómo podemos colaborar</h2>
+    <p class="lead">Empezamos con un <b>canje</b>: me invitas la experiencia, la entrada o el producto, y yo lo convierto en un video para mi público. Si después quieres más alcance o más videos, lo platicamos.</p>
+    <div class="packs">
+      <div class="pack">
+        <h3>A dónde ir</h3>
+        <div class="price" style="font-size:30px">Canje</div>
+        <ul>
+          <li>Visita y grabación en tu lugar</li>
+          <li>TikTok de 1 minuto o más con voz, subtítulos y ubicación</li>
+          <li>El mismo video como Reel en Facebook e Instagram</li>
+          <li>Reporte de resultados a 7 días</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20el%20paquete%20A%20d%C3%B3nde%20ir.">Lo quiero</a>
+      </div>
+      <div class="pack star">
+        <span class="badge">Recomendado</span>
+        <h3>Protagonista</h3>
+        <div class="price" style="font-size:30px">Canje</div>
+        <div class="launch">Ideal para lugares con experiencia: cabañas, kayaks, ranchos, eventos</div>
+        <ul>
+          <li><b>Video largo de YouTube</b> de 10 a 15 min donde tu lugar es la aventura principal</li>
+          <li>TikTok "a dónde ir" de 1 minuto o más</li>
+          <li>3 Shorts y Reels en YouTube, Facebook e Instagram</li>
+          <li>Tomas de dron de tu lugar para tus propias redes</li>
+          <li>Reporte de resultados a 7 y a 30 días</li>
+        </ul>
+        <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20el%20paquete%20Protagonista.">Lo quiero</a>
+      </div>
+      <div class="pack">
+        <h3>A tu medida</h3>
+        <div class="price" style="font-size:30px">Platiquemos</div>
+        <ul>
+          <li>Directo en vivo desde tu lugar</li>
+          <li>Fotos y video de dron para tu página o anuncios</li>
+          <li>Varias visitas o temporadas (Navidad, verano)</li>
+        </ul>
+        <a class="btn ghost" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20platicar%20un%20video%20a%20mi%20medida.">Platiquemos</a>
+      </div>
+    </div>
+    <div class="why">
+      <div class="whynum num">508 h</div>
+      <p><b>Por qué un video largo.</b> Un TikTok se mueve unos días; un video de YouTube se sigue encontrando en búsquedas y recomendaciones por meses. El de Loma Larga sumó 508 horas vistas en sus primeros 5 días.</p>
+    </div>
+    <p class="note">Las colaboraciones se publican marcadas como colaboración, como piden TikTok, YouTube y Facebook. Fuera del área metropolitana de Monterrey, el traslado se platica aparte.</p>
+  </div>
+</section>
+
+
+<section id="cabana-en-linea" class="soon">
+  <div class="wrap">
+    <div class="eyebrow">Próximamente · Para cabañas y quintas</div>
+    <h2>Tu cabaña en línea, con recorrido 360</h2>
+    <p class="lead">Que tus clientes recorran tu cabaña desde el celular antes de reservar: entran a la sala, pasan a las recámaras, salen a la terraza. Y que aparten fecha en tu propia página, sin intermediarios.</p>
+    <div class="soongrid">
+      <div class="tourmock" aria-hidden="true">
+        <div class="pano"></div>
+        <div class="hs h1"><span>›</span> Terraza</div>
+        <div class="hs h2"><span>›</span> Recámara</div>
+        <div class="scenes"><i class="on">Sala</i><i>Cocina</i><i>Recámara</i><i>Terraza</i><i>Alberca</i></div>
+        <div class="deg">360°</div>
+        <div class="ej">Vista de ejemplo</div>
+      </div>
+      <div class="soonpacks">
+        <div class="pack">
+          <span class="badge soonb">Próximamente</span>
+          <h3>Recorrido 360</h3>
+          
+          <ul>
+            <li>Fotos 360 de cada espacio, unidas con flechas para moverse</li>
+            <li>Un link para tu WhatsApp, Facebook, Instagram o página web</li>
+            <li>Incluido si haces el paquete Protagonista</li>
+          </ul>
+        </div>
+        <div class="pack">
+          <span class="badge soonb">Próximamente</span>
+          <h3>Página con agenda</h3>
+          
+          <ul>
+            <li>Tu propia página con tu dominio, fotos, mapa y precios</li>
+            <li>Recorrido 360 incluido</li>
+            <li>Calendario de fechas disponibles y solicitudes de reserva</li>
+            <li>Servidor, dominio y cambios incluidos en la mensualidad</li>
+          </ul>
+        </div>
+        <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20el%20recorrido%20360%20para%20mi%20caba%C3%B1a.">Quiero apartar mi lugar</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Cómo trabajamos</div>
+    <h2>De un mensaje a tu video publicado</h2>
+    <div class="steps">
+      <div class="step"><div class="n num">01</div><h3>Platicamos</h3><p>Me cuentas qué ofrece tu lugar y qué quieres que la gente sepa.</p></div>
+      <div class="step"><div class="n num">02</div><h3>Grabamos</h3><p>Voy a tu lugar con dron y cámara 360, en el horario con mejor luz.</p></div>
+      <div class="step"><div class="n num">03</div><h3>Revisas</h3><p>Te enseño el video antes de publicarlo para corregir datos y precios.</p></div>
+      <div class="step"><div class="n num">04</div><h3>Publicamos</h3><p>Sale en mis cuentas y a los 7 días te mando los resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h2>Hablemos de tu lugar</h2>
+      <div class="phone num">81 2443 0038</div>
+      <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20de%20Rickn%C3%B3mada%20y%20me%20interesa%20un%20video%20para%20mi%20negocio.">Escribir por WhatsApp</a>
+      <div class="socials">
+        <a class="chip" href="https://www.tiktok.com/@ricknomada">TikTok</a>
+        <a class="chip" href="https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw">YouTube</a>
+        <a class="chip" href="https://www.facebook.com/ricknomadamx">Facebook</a>
+        <a class="chip" href="https://www.instagram.com/ricknomada/">Instagram</a>
+      </div>
+    </div>
+    <figure class="photo" style="margin:0">
+      <img src="img/ricardo.jpg" alt="Ricardo, de RickNómada, grabando en Doctor González, Nuevo León" loading="lazy">
+      <figcaption>Ricardo · Doctor González, N.L.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">RickNómada · Monterrey, Nuevo León · Cifras de TikTok Studio, YouTube Studio y Meta Business Suite, 26 nov 2026.</div>
+</footer>
+</body>
+</html>

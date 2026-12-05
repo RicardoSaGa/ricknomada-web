@@ -1,0 +1,29 @@
+---
+// Medición: Cloudflare Web Analytics (sin cookies) + eventos propios (vistas y clics) hacia /api/e.
+const CF_TOKEN = "ece778a03a2c4da2a54690fed819d7d8";
+---
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_TOKEN })}></script>
+<script is:inline>
+(() => {
+  if (window.__rnMedicion) return; window.__rnMedicion = 1;
+  let v; try { v = sessionStorage.getItem("rn_v") || Math.random().toString(36).slice(2, 10); sessionStorage.setItem("rn_v", v); } catch (_) { v = "x"; }
+  const q = new URLSearchParams(location.search);
+  let us = q.get("utm_source"), uc = q.get("utm_campaign");
+  try { if (us) sessionStorage.setItem("rn_u", JSON.stringify([us, uc])); else [us, uc] = JSON.parse(sessionStorage.getItem("rn_u") || "[null,null]"); } catch (_) {}
+  const enviar = (o) => { const d = JSON.stringify({ ...o, v, us, uc, p: location.pathname }); try { navigator.sendBeacon ? navigator.sendBeacon("/api/e", d) : fetch("/api/e", { method: "POST", body: d, keepalive: true }); } catch (_) {} };
+  let ultima = "";
+  const vista = () => { if (ultima === location.pathname) return; ultima = location.pathname; enviar({ t: "vista", r: document.referrer }); };
+  vista();
+  document.addEventListener("astro:page-load", vista);
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a[href], [data-evento]"); if (!el) return;
+    let l = el.dataset.evento, d = null;
+    if (el.tagName === "A") {
+      const u = new URL(el.href, location.href);
+      if (u.host !== location.host) { d = u.host.replace(/^www\./, ""); l = l || (d.includes("wa.me") ? "whatsapp" : d.includes("youtu") ? "youtube" : /amazon|mercadoli/.test(d) ? "afiliado" : "externo"); }
+      else if (!l) return;
+    }
+    if (l) enviar({ t: "clic", l, d });
+  }, true);
+})();
+</script>

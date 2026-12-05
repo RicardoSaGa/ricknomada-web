@@ -1,0 +1,159 @@
+{
+  "monetizacion": {
+    "adsenseClient": "",
+    "slots": {
+      "enArticulo": "",
+      "finArticulo": "",
+      "lista": ""
+    },
+    "apoyo": {
+      "url": "",
+      "texto": "Invítame un café",
+      "nota": "Cada café ayuda a pagar gasolina, baterías y el dron para seguir grabando lugares."
+    },
+    "whatsapp": "528124430038",
+    "mediaKit": "/mediakit/",
+    "equipo": [
+      {
+        "nombre": "Lámpara frontal recargable",
+        "para": "Para subir de madrugada",
+        "url": "",
+        "temas": [
+          "cerros",
+          "madrugada"
+        ]
+      },
+      {
+        "nombre": "Bastones de senderismo",
+        "para": "Bajadas empinadas sin matarte las rodillas",
+        "url": "",
+        "temas": [
+          "cerros"
+        ]
+      },
+      {
+        "nombre": "Mochila de hidratación 2 L",
+        "para": "Agua sin sacar la botella",
+        "url": "",
+        "temas": [
+          "cerros",
+          "cascadas"
+        ]
+      },
+      {
+        "nombre": "Zapatos para agua",
+        "para": "Ríos y cascadas con piedra resbalosa",
+        "url": "",
+        "temas": [
+          "cascadas"
+        ]
+      },
+      {
+        "nombre": "Termo de acero 1 L",
+        "para": "Café caliente en la cumbre",
+        "url": "",
+        "temas": [
+          "madrugada",
+          "cerros"
+        ]
+      },
+      {
+        "nombre": "Dron DJI Flip",
+        "para": "El que uso para las tomas aéreas",
+        "url": "",
+        "temas": [
+          "dron",
+          "cerros",
+          "cascadas",
+          "miradores"
+        ]
+      }
+    ]
+  },
+  "inicio": {
+    "antetitulo": "Nuevo León, a pie, en moto y con dron",
+    "titulo": "Lugares que sí vale la pena visitar",
+    "subtitulo": "Te cuento cómo llegar, cuánto cuesta y qué hay, de cada cerro, cascada y mirador al que he ido.",
+    "cifras": [
+      {
+        "valor": "3.6 M",
+        "texto": "vistas en el último mes"
+      },
+      {
+        "valor": "4",
+        "texto": "redes: YouTube, TikTok, Facebook e Instagram"
+      },
+      {
+        "valor": "100%",
+        "texto": "lugares que visité yo"
+      }
+    ],
+    "negocios": [
+      {
+        "valor": "440 mil",
+        "texto": "vistas en 3 días de una foto de Dream Lagoons, Apodaca"
+      },
+      {
+        "valor": "1.2 M",
+        "texto": "vistas de una publicación: mar de nubes en el Cerro de la Silla"
+      },
+      {
+        "valor": "97%",
+        "texto": "del público de Facebook es de México: Monterrey, Guadalupe y Apodaca"
+      }
+    ]
+  },
+  "anunciate": {
+    "paquetes": [
+      {
+        "nombre": "A dónde ir",
+        "precio": "$1,500",
+        "descripcion": "Un TikTok de 1 minuto o más con tu lugar como plan: cómo llegar, qué hay y cuánto cuesta, con voz, subtítulos y tomas de dron.",
+        "incluye": [
+          "TikTok “a dónde ir”",
+          "El mismo video como Reel en Facebook e Instagram",
+          "Tu lugar en “Dónde comer y dormir cerca” en la página",
+          "Reporte con capturas a 7 días"
+        ],
+        "destacado": false
+      },
+      {
+        "nombre": "Protagonista",
+        "precio": "$3,500",
+        "descripcion": "Un episodio de YouTube con tu lugar como protagonista, más los cortos para redes.",
+        "incluye": [
+          "Video largo en YouTube",
+          "3 Shorts y Reels",
+          "TikTok “a dónde ir”",
+          "Artículo propio en la página con tu link",
+          "Reporte a 7 y 30 días"
+        ],
+        "destacado": true
+      },
+      {
+        "nombre": "A tu medida",
+        "precio": "Cotiza",
+        "descripcion": "Temporadas, eventos o varios lugares. Me cuentas qué necesitas y lo armamos.",
+        "incluye": [
+          "Lo que necesites",
+          "Se puede empezar con un canje"
+        ],
+        "destacado": false
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "3.6 M",
+        "texto": "vistas en el último mes entre Facebook, TikTok y YouTube"
+      },
+      {
+        "valor": "99.6%",
+        "texto": "de las vistas de Facebook son de gente que todavía no me seguía"
+      },
+      {
+        "valor": "97%",
+        "texto": "de México, sobre todo Monterrey, Guadalupe, Apodaca, García y Santa Catarina"
+      }
+    ]
+  }
+}

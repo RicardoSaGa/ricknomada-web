@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Tarjeta from "./Tarjeta.astro";
+type Props = { variant?: "h2" | "h3" } & CollectionEntry<"posts">;
+const { variant: _v, ...post } = Astro.props;
+---
+<Tarjeta post={post as CollectionEntry<"posts">} />

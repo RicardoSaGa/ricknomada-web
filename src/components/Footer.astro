@@ -1,0 +1,48 @@
+---
+import Socials from "./Socials.astro";
+import Apoyo from "./Apoyo.astro";
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie topo">
+  <div class="pie-in max-w-sitio">
+    <div class="col">
+      <p class="marca">RickNómada</p>
+      <p>Lugares de Nuevo León que vale la pena visitar, contados por alguien que ya fue: cómo llegar, cuánto cuesta y qué hay.</p>
+      <Socials />
+    </div>
+    <div class="col">
+      <p class="tit">Explora</p>
+      <ul>
+        <li><a href="/posts/">Todos los lugares</a></li>
+        <li><a href="/noticias/">Noticias</a></li>
+        <li><a href="/tags/cerros/">Cerros</a></li>
+        <li><a href="/tags/cascadas/">Cascadas y agua</a></li>
+        <li><a href="/wrapped/">Senderismo Wrapped</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="tit">RickNómada</p>
+      <ul>
+        <li><a href="/about/">Quién soy</a></li>
+        <li><a href="/anunciate/">Anuncia tu negocio</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+        <li><a href="/privacidad/">Aviso de privacidad</a></li>
+      </ul>
+    </div>
+    <div class="col"><Apoyo compacto /></div>
+  </div>
+  <p class="legal max-w-sitio">© {anio} RickNómada · Fotos y videos propios. Algunos enlaces son de afiliado: si compras, gano una pequeña comisión sin que te cueste más.</p>
+</footer>
+
+<style>
+  .pie { margin-top: auto; }
+  .pie-in { margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.4fr) repeat(2, minmax(0,1fr)) minmax(0,1.3fr); gap: 2rem; padding: clamp(40px, 6vw, 72px) max(4vw, 16px) 1.5rem; }
+  .marca { font-family: var(--font-titulo); font-weight: 900; font-size: 34px; margin: 0 0 .4rem; }
+  .col p { color: #c9cfd6; margin: 0 0 .8rem; }
+  .tit { font-weight: 700; color: #fff !important; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  a:hover { color: var(--accent); }
+  .legal { margin: 0 auto; padding: 1.2rem max(4vw, 16px) 2rem; font-size: 14px; color: #9aa3ad; border-top: 1px solid rgba(255,255,255,.08); }
+  @media (max-width: 860px) { .pie-in { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .pie-in > :first-child, .pie-in > :last-child { grid-column: 1 / -1; } }
+</style>

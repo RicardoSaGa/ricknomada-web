@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { monetizacion } from "@/monetizacion";
+import sitio from "@/data/sitio.json";
+import foto from "@/assets/rutas/dream-lagoons-apodaca/01.jpg";
+
+const wa = (t: string) => `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent(t)}`;
+const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, d: x.descripcion, i: x.incluye, top: x.destacado }));
+---
+
+<Layout title="Anuncia tu negocio · RickNómada" description="Graba tu cabaña, restaurante, rancho o tour con RickNómada: videos “a dónde ir” en TikTok, YouTube, Facebook e Instagram, y un espacio en ricknomada.com.">
+  <Header sobreFoto />
+  <main id="main-content">
+    <section class="h">
+      <Image src={foto} alt="Laguna de Dream Lagoons en Apodaca vista con dron" widths={[640, 1200, 1600]} sizes="100vw" loading="eager" class="f" />
+      <div class="h-tx max-w-sitio">
+        <p class="ante">Para negocios de Nuevo León</p>
+        <h1>Que la gente quiera ir a tu lugar este fin de semana</h1>
+        <p class="sub">No es un anuncio: es un video “a dónde ir” con tu lugar como plan. La foto de arriba llegó a 440 mil personas en 3 días.</p>
+        <a class="b b1" href={wa("Hola Rick, quiero que grabes mi negocio")} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="c max-w-sitio">
+      <ul class="n">
+        {sitio.anunciate.cifras.map(c => <li><b>{c.valor}</b><span>{c.texto}</span></li>)}
+      </ul>
+
+      <h2>Paquetes</h2>
+      <p class="lead">Podemos empezar con un <b>canje</b>: me invitas la experiencia y yo la convierto en un video para mi público.</p>
+      <div class="pq">
+        {paquetes.map(x => (
+          <article class:list={["p", { top: x.top }]}>
+            {x.top && <span class="tag">El más completo</span>}
+            <h3>{x.n}</h3>
+            <p class="pr">{x.p}</p>
+            <p>{x.d}</p>
+            <ul>{x.i.map(i => <li>{i}</li>)}</ul>
+            <a class="b b2" href={wa(`Hola Rick, me interesa el paquete ${x.n}`)} target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+        ))}
+      </div>
+      <p class="mk">¿Quieres ver casos, números y audiencia completa? <a href={monetizacion.mediaKit} target="_blank" rel="noopener">Abre mi media kit →</a></p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .h { position: relative; min-height: min(80svh, 720px); padding-top: 104px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
+  .f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .h::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.3), rgba(10,15,21,.88)); }
+  .h-tx { position: relative; z-index: 1; width: 100%; margin: 0 auto; padding: 0 max(4vw, 16px) clamp(32px, 6vw, 72px); }
+  .ante { color: var(--accent); font-weight: 700; margin: 0 0 .5rem; }
+  h1 { font-size: clamp(42px, 7vw, 84px); margin: 0; max-width: 14ch; }
+  .sub { font-size: clamp(18px, 2vw, 21px); max-width: 580px; color: #e6e9ec; margin: 1rem 0 1.5rem; }
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; }
+  .b1 { background: var(--accent); color: #fff; }
+  .b2 { border: 2px solid var(--foreground); width: 100%; margin-top: auto; }
+  .top .b2 { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .c { margin: 0 auto; padding: clamp(32px, 5vw, 72px) max(4vw, 16px); }
+  .n { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .n li { display: grid; gap: .2rem; padding: 1.2rem; border-radius: 16px; background: var(--muted); }
+  .n b { font-family: var(--font-titulo); font-size: 46px; line-height: 1; color: var(--accent); }
+  .n span { color: var(--muted-foreground); }
+  h2 { font-size: clamp(36px, 5vw, 56px); margin: 0 0 .4rem; }
+  .lead { font-size: 18px; color: var(--muted-foreground); margin: 0 0 1.5rem; }
+  .pq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+  .p { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border); background: var(--background); }
+  .top { border: 2px solid var(--accent); }
+  .tag { position: absolute; top: -13px; left: 1.4rem; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; }
+  h3 { font-size: 32px; margin: 0; }
+  .pr { font-family: var(--font-titulo); font-size: 44px; font-weight: 800; margin: 0; line-height: 1; }
+  .p p { margin: 0; color: var(--muted-foreground); }
+  .p ul { padding-left: 1.1rem; margin: .4rem 0 1rem; display: grid; gap: .3rem; }
+  .p li::marker { color: var(--accent); }
+  .mk { margin-top: 2rem; font-size: 18px; }
+  .mk a { color: var(--accent); font-weight: 700; }
+  @media (max-width: 860px) { .n, .pq { grid-template-columns: minmax(0, 1fr); } }
+</style>

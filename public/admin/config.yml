@@ -1,0 +1,238 @@
+# Panel admin de ricknomada.com (Sveltia CMS). Cada "Publicar" hace un commit en GitHub
+# y Cloudflare vuelve a armar y subir la página sola (1–3 min).
+backend:
+  name: github
+  repo: RicardoSaGa/ricknomada-web
+  branch: main
+  commit_messages:
+    create: "Nuevo: {{slug}}"
+    update: "Editado: {{slug}}"
+    delete: "Borrado: {{slug}}"
+    uploadMedia: "Foto: {{path}}"
+    deleteMedia: "Foto borrada: {{path}}"
+
+site_url: https://ricknomada.com
+display_url: https://ricknomada.com
+logo_url: /favicon.svg
+locale: es
+
+media_folder: /src/assets/subidas
+public_folder: ../../assets/subidas
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1800
+          height: 1800
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: Artículos y noticias
+    label_singular: Artículo
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{tipo}} · {{title}}"
+    sortable_fields: [pubDatetime, title, tipo]
+    view_filters:
+      - { label: Noticias, field: tipo, pattern: noticia }
+      - { label: Lugares, field: tipo, pattern: lugar }
+      - { label: Borradores, field: draft, pattern: true }
+    preview_path: "posts/{{slug}}/"
+    fields:
+      - { name: title, label: Título, widget: string, hint: "Lo que la gente buscaría en Google. 50–70 caracteres." }
+      - { name: description, label: Descripción corta, widget: text, hint: "Sale en Google y en la tarjeta. 120–160 caracteres." }
+      - { name: tipo, label: Tipo, widget: select, options: [{ label: Lugar / ruta, value: lugar }, { label: Noticia, value: noticia }], default: lugar }
+      - { name: pubDatetime, label: Fecha de publicación, widget: datetime, time_format: "HH:mm" }
+      - { name: modDatetime, label: Fecha de actualización, widget: datetime, required: false, hint: "Llénala cuando cambies datos importantes." }
+      - { name: draft, label: Borrador (no se publica), widget: boolean, default: false }
+      - { name: featured, label: Destacado en portada, widget: boolean, default: false }
+      - { name: nieve, label: Efecto de nieve, widget: boolean, default: false, required: false }
+      - name: tags
+        label: Temas
+        widget: select
+        multiple: true
+        options: [cerros, cascadas, miradores, madrugada, gratis, viajes, navidad, planes, dron, monterrey, apodaca, guadalupe, santa-catarina, santiago, la-huasteca, allende, juarez, tips, noticias]
+      - { name: portada, label: Foto de portada, widget: image, required: false, hint: "Horizontal de preferencia. Se optimiza sola." }
+      - { name: portadaAlt, label: Descripción de la portada, widget: string, required: false }
+      - name: credito
+        label: Crédito de la portada (si no es tuya)
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Solo Wikimedia Commons (CC0/CC BY/CC BY-SA), Unsplash o Pexels."
+        fields:
+          - { name: autor, label: Autor, widget: string }
+          - { name: licencia, label: Licencia, widget: string }
+          - { name: url, label: Link a la foto original, widget: string, required: false }
+      - { name: municipio, label: Dónde (municipio), widget: string, required: false }
+      - { name: comoLlegar, label: Cómo llegar, widget: text, required: false }
+      - { name: costo, label: Cuánto cuesta, widget: string, required: false }
+      - { name: horario, label: Horario, widget: string, required: false }
+      - { name: tiempo, label: Tiempo, widget: string, required: false }
+      - { name: dificultad, label: Dificultad, widget: string, required: false }
+      - { name: mapa, label: Link de Google Maps, widget: string, required: false }
+      - name: video
+        label: Video de YouTube
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: id, label: "ID del video (lo que va después de v=)", widget: string }
+          - { name: titulo, label: Título del video, widget: string }
+      - name: galeria
+        label: Galería de fotos
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.alt}}"
+        fields:
+          - { name: src, label: Foto, widget: image }
+          - { name: alt, label: Descripción (pie de foto), widget: string }
+      - name: fuentes
+        label: Fuentes (noticias)
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.nombre}}"
+        fields:
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: url, label: Link, widget: string }
+      - name: cerca
+        label: Dónde comer y dormir cerca
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.nombre}}"
+        fields:
+          - { name: nombre, label: Nombre, widget: string }
+          - { name: tipo, label: Tipo (cabaña, restaurante…), widget: string }
+          - { name: nota, label: Nota, widget: string, required: false }
+          - { name: url, label: Link, widget: string, required: false }
+          - { name: patrocinado, label: Patrocinado (te pagan), widget: boolean, default: false, required: false }
+      - { name: body, label: Texto, widget: markdown }
+
+  - name: paginas
+    label: Páginas
+    files:
+      - name: about
+        label: Quién soy
+        file: src/content/pages/about.md
+        fields: &pagina
+          - { name: title, label: Título, widget: string }
+          - { name: description, label: Descripción, widget: text }
+          - { name: body, label: Texto, widget: markdown }
+      - { name: contacto, label: Contacto, file: src/content/pages/contacto.md, fields: *pagina }
+      - { name: privacidad, label: Aviso de privacidad, file: src/content/pages/privacidad.md, fields: *pagina }
+
+  - name: ajustes
+    label: Ajustes del sitio
+    files:
+      - name: sitio
+        label: Dinero, portada y paquetes
+        file: src/data/sitio.json
+        format: json
+        fields:
+          - name: monetizacion
+            label: Monetización
+            widget: object
+            fields:
+              - { name: adsenseClient, label: "ID de AdSense (ca-pub-…)", widget: string, required: false }
+              - name: slots
+                label: Bloques de anuncios (IDs)
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: enArticulo, label: Dentro del artículo, widget: string, required: false }
+                  - { name: finArticulo, label: Final del artículo, widget: string, required: false }
+                  - { name: lista, label: Listas y portada, widget: string, required: false }
+              - name: apoyo
+                label: Botón de apoyo / café
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: url, label: Link (Ko-fi, Mercado Pago…), widget: string, required: false }
+                  - { name: texto, label: Texto del botón, widget: string }
+                  - { name: nota, label: Nota, widget: text }
+              - { name: whatsapp, label: "WhatsApp (solo números con 52)", widget: string }
+              - { name: mediaKit, label: Link del media kit, widget: string }
+              - name: equipo
+                label: Productos de afiliado
+                widget: list
+                summary: "{{fields.nombre}}"
+                fields:
+                  - { name: nombre, label: Producto, widget: string }
+                  - { name: para, label: Para qué sirve, widget: string }
+                  - { name: url, label: "Link de afiliado (vacío = no se muestra)", widget: string, required: false }
+                  - { name: temas, label: Temas donde aparece, widget: list }
+          - name: inicio
+            label: Portada (inicio)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: antetitulo, label: Texto arriba del título, widget: string }
+              - { name: titulo, label: Título grande, widget: string }
+              - { name: subtitulo, label: Subtítulo, widget: text }
+              - name: cifras
+                label: Cifras de la portada
+                widget: list
+                summary: "{{fields.valor}} {{fields.texto}}"
+                fields: &cifra
+                  - { name: valor, label: Número, widget: string }
+                  - { name: texto, label: Texto, widget: string }
+              - { name: negocios, label: Cifras para negocios, widget: list, summary: "{{fields.valor}} {{fields.texto}}", fields: *cifra }
+          - name: anunciate
+            label: Anúnciate (paquetes)
+            widget: object
+            collapsed: true
+            fields:
+              - name: paquetes
+                label: Paquetes
+                widget: list
+                summary: "{{fields.nombre}} · {{fields.precio}}"
+                fields:
+                  - { name: nombre, label: Nombre, widget: string }
+                  - { name: precio, label: Precio, widget: string }
+                  - { name: descripcion, label: Descripción, widget: text }
+                  - { name: incluye, label: Qué incluye, widget: list }
+                  - { name: destacado, label: Destacado, widget: boolean, default: false }
+              - { name: cifras, label: Cifras, widget: list, summary: "{{fields.valor}} {{fields.texto}}", fields: *cifra }
+
+  - name: wrapped
+    label: Senderismo Wrapped
+    files:
+      - name: cerros
+        label: Cerros
+        file: public/wrapped/cerros-nl.json
+        format: json
+        fields:
+          - { name: _nota, label: Nota, widget: hidden, required: false }
+          - name: cerros
+            label: Cerros
+            widget: list
+            summary: "{{fields.nombre}} · {{fields.altura}} m"
+            fields:
+              - { name: id, label: "ID (sin espacios)", widget: string }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: municipio, label: Municipio, widget: string, required: false }
+              - { name: altura, label: Altura (m), widget: number, value_type: int, required: false }
+              - { name: icono, label: Icónico de NL, widget: boolean, default: false }
+              - { name: verificar, label: Altura por verificar, widget: boolean, default: false }
+              - { name: video, label: "Link de la ruta (artículo o YouTube)", widget: string, required: false }
+              - { name: foto, label: "Foto (archivo en public/wrapped/fotos)", widget: string, required: false }
+              - { name: credito, label: Crédito de la foto, widget: string, required: false }
+              - { name: lat, label: Latitud, widget: number, value_type: float, required: false }
+              - { name: lon, label: Longitud, widget: number, value_type: float, required: false }
+              - { name: osm, label: ID OpenStreetMap, widget: number, value_type: int, required: false }
