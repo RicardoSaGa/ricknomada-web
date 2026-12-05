@@ -16,7 +16,7 @@ import heroImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/02.jpg";
 import wrappedImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg";
 
 const posts = getSortedPosts(await getCollection("posts"));
-const destacados = posts.filter(p => p.data.featured).slice(0, 8);
+const destacados = posts.filter(p => p.data.featured && p.data.tipo !== "noticia").slice(0, 8);
 const noticias = posts.filter(p => p.data.tipo === "noticia").slice(0, 8);
 const recientes = posts.filter(p => !destacados.includes(p) && p.data.tipo !== "noticia").slice(0, 10);
 
