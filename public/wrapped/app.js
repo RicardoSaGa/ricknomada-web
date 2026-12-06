@@ -103,8 +103,11 @@ function desnivelBase(c, ruta = 0) {
 }
 async function elevaciones(pts) {
   const u = 'https://api.open-meteo.com/v1/elevation?latitude=' + pts.map(p => p[0].toFixed(5)).join(',') + '&longitude=' + pts.map(p => p[1].toFixed(5)).join(',');
-  const r = await fetch(u); if (!r.ok) throw new Error('elevación');
-  return (await r.json()).elevation;
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(u); if (r.ok) return (await r.json()).elevation; } catch (_) { /* reintenta */ }
+    await espera(900 * (i + 1));
+  }
+  throw new Error('elevación');
 }
 function anillo(lat, lon, km = 3) {
   const pts = [[lat, lon]];
