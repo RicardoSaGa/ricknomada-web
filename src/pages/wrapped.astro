@@ -171,7 +171,8 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   <Footer />
 </Layout>
 
-<script is:inline src="/wrapped/app.js"></script>
+<!-- data-astro-rerun: con el ClientRouter el script debe correr cada vez que se entra a la página -->
+<script is:inline data-astro-rerun src="/wrapped/app.js"></script>
 
 <style>
   .w { width: 100%; }

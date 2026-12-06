@@ -777,8 +777,11 @@ $$('.hist-zona').forEach(z => {
   z.addEventListener('pointerdown', () => { pulsado = performance.now(); setTimeout(() => { if (pulsado) pausar(true); }, 250); });
   z.addEventListener('pointerup', () => { const largo = performance.now() - pulsado > 250; pulsado = 0; if (largo) return pausar(false); z.classList.contains('der') ? siguiente() : anterior(); });
 });
-document.addEventListener('keydown', e => { if (!$('#historias').classList.contains('activa')) return; if (e.key === 'ArrowRight') siguiente(); if (e.key === 'ArrowLeft') anterior(); if (e.key === 'Escape') irATarjeta(); });
+if (window.__rnwTeclas) document.removeEventListener('keydown', window.__rnwTeclas);
+window.__rnwTeclas = e => { const h = $('#historias'); if (!h || !h.classList.contains('activa')) return; if (e.key === 'ArrowRight') siguiente(); if (e.key === 'ArrowLeft') anterior(); if (e.key === 'Escape') irATarjeta(); };
+document.addEventListener('keydown', window.__rnwTeclas);
 $('#cerrarHist').onclick = () => irATarjeta();
+document.addEventListener('astro:before-swap', () => { clearTimeout(timer); document.body.style.overflow = ''; }, { once: true });
 $('#slides').addEventListener('click', e => { if (e.target.id === 'irTarjeta') irATarjeta(); });
 
 function abrirHistorias() {
