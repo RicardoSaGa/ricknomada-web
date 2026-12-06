@@ -22,6 +22,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const guardarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* sin almacenamiento */ } };
 const leerLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } };
 const espera = ms => new Promise(r => setTimeout(r, ms));
+const ev = (l, d) => { try { window.rnEvento && window.rnEvento(l, d); } catch (_) { /* sin medición */ } };
 const DISP = leerLS('rnw_disp') || (() => { const d = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); guardarLS('rnw_disp', d); return d; })();
 const params = new URLSearchParams(location.search);
 const rad = d => d * Math.PI / 180;
@@ -338,7 +339,7 @@ $('#nueva').addEventListener('close', () => {
   if (!nombre || !puntoN) { alert('Marca la cima en el mapa y ponle nombre.'); return; }
   const c = { id: 'propia-' + Date.now().toString(36), nombre, cerro: String(f.get('cerro') || '').trim(), lat: puntoN[0], lon: puntoN[1],
     altura: datosN?.altura || 0, des: datosN ? Math.max(0, datosN.altura - datosN.base) : 0, estado: '', aprox: true, propia: true };
-  CAT.set(c.id, c); agregarAlIndice(c); LISTA.push(c);
+  CAT.set(c.id, c); agregarAlIndice(c); LISTA.push(c); ev('wrapped-cumbre-propuesta', nombre);
   guardarLS('rnw_propias', [...(leerLS('rnw_propias') || []), c]);
   anio.items[c.id] = nuevoItem(c.id); guardarAnio(); pintarResultados();
   fetch('/api/sugerencia', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -559,7 +560,7 @@ $('#archivos').addEventListener('change', async e => {
     }
     proc('Listo', 100);
     mostrarDetectadas(D);
-  } catch (err) { proc('No pudimos leer el archivo: ' + err.message); }
+  } catch (err) { proc('No pudimos leer el archivo: ' + err.message); ev('wrapped-archivos-error', err.message); }
   e.target.value = '';
 });
 $('#timeline').addEventListener('change', async e => {
@@ -573,10 +574,11 @@ $('#timeline').addEventListener('change', async e => {
     analizarTimeline(pts, D); D.archivos = 1;
     proc('Listo', 100);
     mostrarDetectadas(D);
-  } catch (err) { proc('No pudimos leer ese archivo. ¿Es el JSON de la Cronología? ' + (err.message || '')); }
+  } catch (err) { proc('No pudimos leer ese archivo. ¿Es el JSON de la Cronología? ' + (err.message || '')); ev('wrapped-timeline-error', err.message); }
   e.target.value = '';
 });
 function mostrarDetectadas(D) {
+  ev(D.fuente === 'gps' ? 'wrapped-archivos-leidos' : 'wrapped-timeline-leida', `${D.cumbres.size} cumbres · ${D.archivos} archivos`);
 
   const box = $('#detectadas'); box.hidden = false;
   const lista = [...D.cumbres.entries()].map(([id, x]) => [CAT.get(id), x]).filter(([c]) => c).sort((a, b) => b[0].altura - a[0].altura);
@@ -760,7 +762,7 @@ function arrancarTimer(ms) {
   requestAnimationFrame(() => { b.style.transition = `width ${ms}ms linear`; b.style.width = '100%'; });
   timer = setTimeout(siguiente, ms);
 }
-function siguiente() { if (actual < slides.length - 1) mostrarSlide(actual + 1); else irATarjeta(); }
+function siguiente() { if (actual < slides.length - 1) mostrarSlide(actual + 1); else { ev('wrapped-historias-completas'); irATarjeta(); } }
 function anterior() { mostrarSlide(Math.max(0, actual - 1)); }
 function pausar(p) {
   const b = $$('#barras i')[actual]; if (!b) return;
@@ -782,7 +784,7 @@ function abrirHistorias() {
   $('#barras').innerHTML = slides.map(() => '<span><i></i></span>').join('');
   ir('historias'); pausa = false; mostrarSlide(0);
 }
-async function irATarjeta() { clearTimeout(timer); ir('resultado'); await dibujarTarjeta(ultimo.st); pintarReto2027(ultimo.st); pintarVsReto(ultimo.st); }
+async function irATarjeta() { if ($('#historias').classList.contains('activa')) ev('wrapped-tarjeta', `salió en historia ${actual + 1} de ${slides.length}`); clearTimeout(timer); ir('resultado'); await dibujarTarjeta(ultimo.st); pintarReto2027(ultimo.st); pintarVsReto(ultimo.st); }
 
 // ===== Ver Wrapped =====
 let ultimo = null;
@@ -792,6 +794,7 @@ $('#verWrapped').onclick = async () => {
   const st = calcular();
   comunidad = await Promise.race([mandarWrapped(st), espera(3500).then(() => null)]);
   ultimo = { st };
+  ev('wrapped-armado', `${st.n} cumbres · ${Math.round(st.desnivel)} m · ${st.fuentes.join('+')}`);
   b.disabled = false; b.textContent = 'Ver mi Wrapped ▶';
   abrirHistorias();
 };

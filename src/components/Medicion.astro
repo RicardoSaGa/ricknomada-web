@@ -11,6 +11,7 @@ const CF_TOKEN = "ece778a03a2c4da2a54690fed819d7d8";
   let us = q.get("utm_source"), uc = q.get("utm_campaign");
   try { if (us) sessionStorage.setItem("rn_u", JSON.stringify([us, uc])); else [us, uc] = JSON.parse(sessionStorage.getItem("rn_u") || "[null,null]"); } catch (_) {}
   const enviar = (o) => { const d = JSON.stringify({ ...o, v, us, uc, p: location.pathname }); try { navigator.sendBeacon ? navigator.sendBeacon("/api/e", d) : fetch("/api/e", { method: "POST", body: d, keepalive: true }); } catch (_) {} };
+  window.rnEvento = (l, d) => enviar({ t: "clic", l, d: d == null ? null : String(d).slice(0, 100) });
   let ultima = "";
   const vista = () => { if (ultima === location.pathname) return; ultima = location.pathname; enviar({ t: "vista", r: document.referrer }); };
   vista();
