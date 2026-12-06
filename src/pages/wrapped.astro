@@ -7,57 +7,166 @@ import Anuncio from "@/components/Anuncio.astro";
 import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
 ---
 
-<Layout title="Senderismo Wrapped 2026 · RickNómada" description="¿Cuántos cerros subiste en 2026? Márcalos, cuenta tus camas de nubes y saca tu tarjeta para historias con tu apodo de senderista y tu ranking." ogImage={fondo.src}>
+<Layout title="Senderismo Wrapped 2026 · RickNómada" description="Tu 2026 en los cerros: cumbres, metros de desnivel, tu mes más activo y qué tipo de senderista eres. A mano o con tus archivos de Strava, Garmin, Wikiloc o Google Maps. Gratis." ogImage={fondo.src}>
   <Header />
   <main id="main-content" class="w">
+    <!-- 1. Portada -->
     <section id="inicio" class="pantalla activa">
       <div class="ini">
         <Image src={fondo} alt="" widths={[640, 1200]} sizes="100vw" loading="eager" class="ini-f" />
         <div class="ini-tx">
           <p class="ante">RickNómada presenta</p>
           <h1>Senderismo Wrapped 2026</h1>
-          <p class="sub">Marca los cerros que subiste este año, cuántas camas de nubes te tocaron y descubre qué tipo de senderista eres. Te sale tu tarjeta para historias.</p>
+          <div id="retoBanner" class="reto-b" hidden></div>
+          <div id="grupoBanner" class="reto-b" hidden></div>
+          <p class="sub">Tus cumbres del año, los metros que de verdad subiste, tu mes más cerrero y qué tipo de senderista eres. En historias, como el de la música.</p>
           <p id="contador" class="chico"></p>
-          <button class="btn" data-ir="elegir">Armar mi Wrapped</button>
+          <div class="ini-b">
+            <button class="btn" data-ir="fuente" data-evento="wrapped-empezar">Armar mi Wrapped</button>
+            <button class="btn sec claro" id="continuar" hidden>Seguir donde me quedé</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="elegir" class="pantalla">
-      <h2>¿Qué cerros subiste en 2026?</h2>
-      <div class="barra">
-        <select id="pais" aria-label="País"><option>México</option></select>
-        <select id="estado" aria-label="Estado"><option>Nuevo León</option></select>
+    <!-- 2. Cómo meter los datos -->
+    <section id="fuente" class="pantalla">
+      <p class="paso">Paso 1 de 3</p>
+      <h2>¿Cómo armamos tu año?</h2>
+      <p class="ayuda">Puedes combinar: sube tus archivos y luego agrega a mano lo que falte.</p>
+      <div class="fuentes">
+        <button class="fuente" data-ir="elegir" data-evento="wrapped-fuente-manual">
+          <b>✍️ A mano</b><span>Busca tus cumbres (todo México), cuántas veces, en qué meses, si te tocó cama de nubes o fue de noche. 2 minutos.</span>
+        </button>
+        <label class="fuente" data-evento="wrapped-fuente-archivos">
+          <b>📁 Mis archivos de Strava, Garmin, Wikiloc…</b>
+          <span>GPX, FIT, TCX, KML o el ZIP completo de Strava. Detectamos qué cumbres tocaste, tu desnivel real, km y horas.</span>
+          <input type="file" id="archivos" multiple accept=".gpx,.fit,.tcx,.kml,.zip,.gz,.json,application/gpx+xml,application/zip" hidden />
+        </label>
+        <label class="fuente" data-evento="wrapped-fuente-timeline">
+          <b>🗺️ Mi Cronología de Google Maps</b>
+          <span>El archivo que exportas desde tu cel. Buscamos por dónde pasaste cerca de una cumbre.</span>
+          <input type="file" id="timeline" accept=".json,application/json" hidden />
+        </label>
       </div>
-      <input id="buscar" type="search" placeholder="Buscar cerro…" aria-label="Buscar cerro" />
-      <p class="ayuda">Marca los que subiste. ☁️ = te tocó cama de nubes. 📷 = pon tu foto (se queda en tu celular, no se sube).</p>
-      <ul id="lista"></ul>
+      <details class="como">
+        <summary>¿Cómo saco mis archivos?</summary>
+        <div>
+          <p><b>Strava (todo el año de un jalón):</b> en strava.com → tu foto → Ajustes → Mi cuenta → "Descargar o eliminar tu cuenta" → "Solicitar tu archivo". Te llega un correo con un ZIP; súbelo tal cual. Una sola actividad: ábrela en la compu → ⋯ → Exportar GPX.</p>
+          <p><b>Garmin Connect:</b> abre la actividad → ⚙️ → Exportar original (FIT) o Exportar a GPX.</p>
+          <p><b>Wikiloc / AllTrails / Komoot:</b> en tu ruta → Descargar → GPX.</p>
+          <p><b>Google Maps en Android:</b> Ajustes del cel → Ubicación → Servicios de ubicación → Cronología → Exportar datos de Cronología. Guarda el archivo y súbelo aquí.</p>
+          <p><b>Google Maps en iPhone:</b> en la app de Google Maps → tu foto → Tu Cronología → ⋯ → Configuración de ubicación y privacidad → Exportar datos de Cronología.</p>
+          <p class="priv">🔒 Tus archivos no se suben a ningún lado: se leen aquí mismo, en tu cel o compu. Solo guardamos números sueltos (cuántas cumbres y metros) para el ranking, sin tu nombre ni tu ubicación.</p>
+        </div>
+      </details>
+      <div id="procesando" class="proc" hidden><div class="barra-p"><i></i></div><p></p></div>
+      <div id="detectadas" hidden></div>
+    </section>
+
+    <!-- 3. Elegir cumbres -->
+    <section id="elegir" class="pantalla">
+      <p class="paso">Paso 2 de 3</p>
+      <h2>Tus cumbres de 2026</h2>
+      <input id="buscar" type="search" placeholder="Busca un cerro o cumbre de México…" aria-label="Buscar cumbre" autocomplete="off" />
+      <div class="chips" id="filtros">
+        <button class="chip on" data-f="mty">⭐ Monterrey y alrededores</button>
+        <button class="chip" data-f="cerca">📍 Cerca de mí</button>
+        <button class="chip" data-f="altas">🏔️ Las más altas de México</button>
+      </div>
+      <div id="resultados"></div>
+      <button class="btn sec" id="agregarCumbre">➕ ¿No está tu cumbre? Agrégala</button>
+      <h3 class="tit-anio">Tu año <span id="cuenta"></span></h3>
+      <ul id="anio"></ul>
+      <p id="anioVacio" class="ayuda">Todavía no eliges ninguna. Toca una cumbre de arriba.</p>
       <div class="pie">
-        <span id="elegidos">0 cerros</span>
-        <button class="btn" id="verWrapped" disabled data-evento="wrapped-ver">Ver mi Wrapped</button>
+        <span id="resumen">0 cumbres</span>
+        <button class="btn" id="verWrapped" disabled data-evento="wrapped-ver">Ver mi Wrapped ▶</button>
       </div>
     </section>
 
+    <!-- 4. Historias -->
+    <section id="historias" class="pantalla" aria-label="Tu Wrapped en historias">
+      <div class="hist">
+        <div class="hist-barras" id="barras"></div>
+        <button class="hist-x" id="cerrarHist" aria-label="Cerrar">✕</button>
+        <div class="hist-slides" id="slides"></div>
+        <button class="hist-zona izq" aria-label="Anterior"></button>
+        <button class="hist-zona der" aria-label="Siguiente"></button>
+      </div>
+    </section>
+
+    <!-- 5. Resultado -->
     <section id="resultado" class="pantalla">
       <div class="res">
-        <canvas id="tarjeta" width="1080" height="1920"></canvas>
+        <div>
+          <canvas id="tarjeta" width="1080" height="1920"></canvas>
+          <p id="creditoFoto" class="credito"></p>
+        </div>
         <div>
           <div class="acciones">
             <button class="btn" id="compartir" data-evento="wrapped-compartir">Compartir en historias</button>
             <button class="btn sec" id="descargar" data-evento="wrapped-descargar">Descargar imagen</button>
-            <button class="btn sec" data-ir="elegir">Editar cerros</button>
+            <button class="btn sec" id="verOtraVez">▶ Ver mis historias otra vez</button>
+            <button class="btn sec" data-ir="elegir">Editar mis cumbres</button>
           </div>
-          <h2>Te faltan estos cerros</h2>
-          <ul id="faltan"></ul>
+
+          <div id="vsReto" class="caja" hidden></div>
+
           <div class="caja">
-            <h3>Rutas exclusivas — próximamente</h3>
-            <p>Rutas GPX descargables, videos antes que en YouTube y tomas completas.</p>
-            <a class="btn sec" id="avisame" target="_blank" rel="noopener">Avísame por WhatsApp</a>
+            <h3>🤜 Reta a un amigo</h3>
+            <p>Le llega tu número y tiene que superarte.</p>
+            <input id="alias" placeholder="Tu nombre o apodo (lo verá tu amigo)" maxlength="30" />
+            <button class="btn" id="retar" data-evento="wrapped-retar">Crear link de reto</button>
+            <p id="retoLink" class="ok"></p>
           </div>
+
+          <div class="caja">
+            <h3>👥 Wrapped de tu grupo o club</h3>
+            <p>Suman los metros de todos y sale el ranking del grupo.</p>
+            <div class="fila2">
+              <input id="grupoCodigo" placeholder="Código del grupo" maxlength="12" />
+              <button class="btn sec" id="unirGrupo" data-evento="wrapped-grupo-unir">Unirme</button>
+            </div>
+            <div class="fila2">
+              <input id="grupoNombre" placeholder="O crea uno: nombre del grupo" maxlength="40" />
+              <button class="btn sec" id="crearGrupo" data-evento="wrapped-grupo-crear">Crear</button>
+            </div>
+            <div id="grupoRes"></div>
+          </div>
+
+          <div class="caja">
+            <h3>🎯 Tu Reto 2027</h3>
+            <p>Elige hasta 3 cumbres para el próximo año.</p>
+            <ul id="faltan"></ul>
+            <div class="fila2">
+              <button class="btn sec" id="compartirReto2027" data-evento="wrapped-reto2027">Compartir mi reto</button>
+              <button class="btn sec" id="agendar" data-evento="wrapped-agendar">Agendar en mi calendario</button>
+            </div>
+          </div>
+          <p class="fuente-datos">Cumbres y alturas: © colaboradores de OpenStreetMap (ODbL). Elevación: Copernicus DEM vía Open-Meteo. Fotos: RickNómada y Wikimedia Commons (crédito en cada una). El desnivel marcado con ≈ es aproximado.</p>
         </div>
       </div>
       <Anuncio slot="lista" />
     </section>
+
+    <!-- Hoja para editar una cumbre -->
+    <dialog id="hoja" class="hoja"></dialog>
+    <!-- Agregar cumbre nueva -->
+    <dialog id="nueva" class="hoja">
+      <form method="dialog" id="formNueva">
+        <h3>Agrega tu cumbre</h3>
+        <p class="ayuda">Toca en el mapa dónde está la cima. La usas al momento; RickNómada la revisa para que la vean todos.</p>
+        <div id="mapaNueva"></div>
+        <input name="nombre" placeholder="Nombre de la cumbre (ej. Pico Norte)" required maxlength="60" />
+        <input name="cerro" placeholder="Cerro o sierra (opcional)" maxlength="60" />
+        <p id="nuevaAlt" class="ayuda"></p>
+        <div class="fila2">
+          <button class="btn sec" value="cancelar" formnovalidate>Cancelar</button>
+          <button class="btn" id="guardarNueva" value="ok">Agregar</button>
+        </div>
+      </form>
+    </dialog>
   </main>
   <Footer />
 </Layout>
@@ -71,39 +180,131 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   #inicio { max-width: none; padding: 0; }
   .ini { position: relative; min-height: calc(100svh - 64px); display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
   .ini-f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.2), rgba(10,15,21,.9)); }
+  .ini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.2), rgba(10,15,21,.92)); }
   .ini-tx { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) clamp(40px, 8vh, 80px); }
-  .ante { color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  .ante { color: #ff8a5c; font-weight: 700; margin: 0 0 .4rem; }
   h1 { font-size: clamp(52px, 10vw, 120px); margin: 0; max-width: 9ch; }
-  .sub { font-size: clamp(18px, 2vw, 21px); max-width: 560px; color: #e6e9ec; margin: 1rem 0; }
+  .sub { font-size: clamp(18px, 2vw, 21px); max-width: 580px; color: #e6e9ec; margin: 1rem 0; }
   .chico { color: #c9cfd6; margin: 0 0 1.2rem; }
-  h2 { font-size: clamp(32px, 4.5vw, 48px); margin: .5rem 0 1rem; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--accent); color: #fff; border-radius: 999px; padding: .7rem 1.5rem; font-size: 17px; font-weight: 700; }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
-  .btn.sec { background: transparent; color: var(--foreground); border: 2px solid var(--border); }
-  .barra { display: flex; gap: .6rem; margin-bottom: .6rem; }
-  select, input[type="search"] { width: 100%; min-height: 48px; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; font-size: 16px; }
+  .ini-b { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .reto-b { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 16px; background: rgba(217,80,31,.25); border: 1px solid #ff8a5c; max-width: 560px; font-size: 18px; }
+  h2 { font-size: clamp(32px, 4.5vw, 48px); margin: .2rem 0 .8rem; }
+  .paso { color: var(--accent); font-weight: 800; margin: 0; }
+  :global(.btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--accent); color: #fff; border-radius: 999px; padding: .7rem 1.5rem; font-size: 17px; font-weight: 700; cursor: pointer; border: 0; }
+  :global(.btn:disabled) { opacity: .4; cursor: not-allowed; }
+  :global(.btn.sec) { background: transparent; color: var(--foreground); border: 2px solid var(--border); }
+  :global(.btn.sec.claro) { color: #fff; border-color: rgba(255,255,255,.5); }
   .ayuda { color: var(--muted-foreground); font-size: 15px; }
-  #lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: .4rem; }
-  #lista :global(li) { display: flex; align-items: center; gap: .5rem; padding: .7rem; border-radius: 12px; border: 1px solid var(--border); }
-  #lista :global(li.sel) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  #lista :global(label) { flex: 1; display: flex; gap: .7rem; align-items: center; cursor: pointer; min-width: 0; }
-  #lista :global(input[type="checkbox"]) { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
-  #lista :global(.alt) { display: block; color: var(--muted-foreground); font-size: 14px; }
-  #lista :global(.ico) { font-size: 12px; color: var(--accent); font-weight: 700; }
-  #lista :global(.mini) { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 10px; font-size: 18px; opacity: .35; flex: none; }
-  #lista :global(.mini.on) { opacity: 1; border-color: var(--accent); }
-  #lista :global(.mini:disabled) { visibility: hidden; }
+  input, select { width: 100%; min-height: 48px; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; font-size: 16px; }
+  .fuentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: .8rem; margin: 1rem 0; }
+  .fuente { text-align: left; display: flex; flex-direction: column; gap: .4rem; padding: 1.2rem; border-radius: 18px; border: 2px solid var(--border); background: var(--muted); cursor: pointer; color: var(--foreground); }
+  .fuente:hover { border-color: var(--accent); }
+  .fuente b { font-size: 20px; }
+  .fuente span { color: var(--muted-foreground); font-size: 15px; }
+  .como { margin: 1rem 0; padding: 1rem; border-radius: 14px; background: var(--muted); }
+  .como summary { font-weight: 700; cursor: pointer; }
+  .como p { font-size: 15px; margin: .7rem 0 0; }
+  .priv { color: var(--muted-foreground); }
+  .proc { margin: 1rem 0; }
+  .barra-p { height: 8px; border-radius: 9px; background: var(--muted); overflow: hidden; }
+  .barra-p i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #detectadas { margin: 1rem 0; padding: 1rem; border-radius: 16px; border: 2px solid var(--accent); }
+  #detectadas :global(label) { display: flex; gap: .6rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+  #detectadas :global(input) { width: 22px; height: 22px; min-height: 0; accent-color: var(--accent); flex: none; }
+  #detectadas :global(small) { color: var(--muted-foreground); display: block; }
+  .chips { display: flex; gap: .4rem; overflow-x: auto; margin: .6rem 0; padding-bottom: 4px; }
+  .chip { white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: .45rem .9rem; font-size: 15px; cursor: pointer; background: transparent; color: var(--foreground); }
+  .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #resultados { display: grid; gap: .6rem; margin-bottom: 1rem; }
+  #resultados :global(.cerro) { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  #resultados :global(.cerro-h) { display: flex; gap: .8rem; align-items: center; padding: .7rem; }
+  #resultados :global(.cerro-h img), #resultados :global(.cerro-h .sinfoto) { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; flex: none; background: linear-gradient(#d9603a, #2b2140); }
+  #resultados :global(.cerro-h b) { display: block; font-size: 18px; }
+  #resultados :global(.cerro-h small) { color: var(--muted-foreground); }
+  #resultados :global(.cumbres) { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .7rem .8rem; }
+  #resultados :global(.cb) { display: inline-flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 12px; padding: .45rem .7rem; cursor: pointer; background: transparent; color: var(--foreground); text-align: left; }
+  #resultados :global(.cb small) { color: var(--muted-foreground); font-size: 13px; }
+  #resultados :global(.cb.on) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  #resultados :global(.cb.on b::before) { content: "✓ "; color: var(--accent); }
+  #resultados :global(.mas) { color: var(--muted-foreground); font-size: 14px; padding: .3rem; }
+  .tit-anio { font-size: 28px; margin: 1.6rem 0 .4rem; }
+  #anio { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  #anio :global(li) { display: flex; gap: .7rem; align-items: center; padding: .7rem; border-radius: 14px; background: var(--muted); cursor: pointer; }
+  #anio :global(li img), #anio :global(li .sinfoto) { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: none; background: linear-gradient(#d9603a, #2b2140); }
+  #anio :global(li div) { flex: 1; min-width: 0; }
+  #anio :global(li small) { color: var(--muted-foreground); display: block; }
+  #anio :global(.tag) { font-size: 12px; font-weight: 700; color: var(--accent); }
   .pie { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem max(4vw, 16px); background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
   #elegir:not(.activa) .pie { display: none; }
+  /* Hoja (dialog) */
+  .hoja { width: min(560px, 100vw); max-height: 92svh; margin: auto auto 0; border: 0; border-radius: 22px 22px 0 0; padding: 1.2rem; background: var(--background); color: var(--foreground); }
+  @media (min-width: 700px) { .hoja { margin: auto; border-radius: 22px; } }
+  .hoja::backdrop { background: rgba(0,0,0,.6); }
+  .hoja :global(h3) { font-size: 28px; margin: 0 0 .2rem; }
+  .hoja :global(.lbl) { font-weight: 700; margin: 1rem 0 .4rem; display: block; }
+  .hoja :global(.meses) { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; }
+  .hoja :global(.meses button), .hoja :global(.tg) { min-height: 42px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--foreground); cursor: pointer; }
+  .hoja :global(.meses button.on), .hoja :global(.tg.on) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hoja :global(.step) { display: inline-flex; align-items: center; gap: .8rem; }
+  .hoja :global(.step button) { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--foreground); font-size: 22px; cursor: pointer; }
+  .hoja :global(.step b) { font-size: 26px; min-width: 2ch; text-align: center; }
+  .hoja :global(.tgs) { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .hoja :global(.tg) { padding: 0 .9rem; }
+  .hoja :global(.fila2), .fila2 { display: flex; gap: .5rem; margin-top: .6rem; }
+  .fila2 > * { flex: 1; }
+  #mapaNueva { height: 280px; border-radius: 14px; margin: .6rem 0; background: var(--muted); }
+  #formNueva input { margin-top: .5rem; }
+  /* Historias */
+  #historias { max-width: none; padding: 0; position: fixed; inset: 0; z-index: 100; background: #05080c; }
+  #historias.activa { display: flex; align-items: center; justify-content: center; }
+  .hist { position: relative; height: 100svh; width: min(100vw, calc(100svh * 9 / 16)); overflow: hidden; background: #121a24; color: #fff; }
+  .hist-barras { position: absolute; z-index: 5; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+  .hist-barras :global(span) { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .hist-barras :global(i) { display: block; height: 100%; width: 0; background: #fff; }
+  .hist-x { position: absolute; z-index: 6; top: 22px; right: 12px; color: #fff; font-size: 22px; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .hist-zona { position: absolute; z-index: 4; top: 60px; bottom: 0; background: none; border: 0; cursor: pointer; }
+  .hist-zona.izq { left: 0; width: 30%; }
+  .hist-zona.der { right: 0; width: 70%; }
+  .hist-slides :global(.sl) { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-end; padding: 70px 26px 60px; background-size: cover; background-position: center; }
+  .hist-slides :global(.sl.on) { display: flex; }
+  .hist-slides :global(.sl::before) { content: ""; position: absolute; inset: 0; background: var(--velo, linear-gradient(rgba(10,15,21,.15), rgba(10,15,21,.9))); }
+  .hist-slides :global(.sl > *) { position: relative; }
+  .hist-slides :global(.k) { font-size: 17px; font-weight: 700; color: #ffb08f; letter-spacing: .02em; margin: 0 0 .4rem; }
+  .hist-slides :global(.big) { font-family: var(--font-titulo); font-weight: 900; font-size: clamp(64px, 19vw, 120px); line-height: .9; margin: 0; }
+  .hist-slides :global(.mid) { font-family: var(--font-titulo); font-weight: 900; font-size: clamp(38px, 10vw, 60px); line-height: 1; margin: 0; }
+  .hist-slides :global(.tx) { font-size: 19px; color: #e8ecef; margin: .7rem 0 0; }
+  .hist-slides :global(.lista) { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .35rem; font-size: 17px; }
+  .hist-slides :global(.lista li) { opacity: 0; transform: translateY(10px); animation: entra .5s forwards; }
+  .hist-slides :global(.comp) { display: grid; gap: .7rem; margin-top: 1.2rem; }
+  .hist-slides :global(.comp div) { font-size: 16px; }
+  .hist-slides :global(.comp i) { display: block; height: 12px; border-radius: 6px; background: #ff7a45; margin-top: 4px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .hist-slides :global(.meses-g) { display: flex; align-items: flex-end; gap: 5px; height: 160px; margin-top: 1.2rem; }
+  .hist-slides :global(.meses-g div) { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 11px; color: #c9d6cf; }
+  .hist-slides :global(.meses-g i) { width: 100%; border-radius: 5px 5px 0 0; background: #ff7a45; height: 0; transition: height 1s; margin-bottom: 4px; }
+  .hist-slides :global(.meses-g .top i) { background: #ffd166; }
+  .hist-slides :global(canvas.mapa) { width: 100%; aspect-ratio: 1; border-radius: 18px; margin-bottom: 1rem; }
+  .hist-slides :global(.fin) { align-self: flex-start; margin-top: 1.4rem; z-index: 7; }
+  .hist-slides :global(.cred) { position: absolute; bottom: 14px; left: 26px; right: 26px; font-size: 11px; color: rgba(255,255,255,.6); }
+  @keyframes entra { to { opacity: 1; transform: none; } }
+  /* Resultado */
   .res { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
   #tarjeta { width: 100%; height: auto; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-  .acciones { display: grid; gap: .6rem; margin-bottom: 2rem; }
-  #faltan { list-style: none; padding: 0; margin: 0 0 2rem; }
-  #faltan :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
-  #faltan :global(a) { color: var(--accent); font-weight: 700; white-space: nowrap; }
-  .caja { padding: 1.3rem; border-radius: 16px; background: var(--muted); }
-  .caja h3 { font-size: 26px; margin: 0 0 .3rem; }
-  .caja p { color: var(--muted-foreground); margin: 0 0 1rem; }
+  .credito { font-size: 12px; color: var(--muted-foreground); }
+  .credito :global(a) { color: inherit; text-decoration: underline; }
+  .acciones { display: grid; gap: .6rem; margin-bottom: 1.4rem; }
+  .caja { padding: 1.2rem; border-radius: 16px; background: var(--muted); margin-bottom: 1rem; }
+  .caja h3 { font-size: 26px; margin: 0 0 .2rem; }
+  .caja p { color: var(--muted-foreground); margin: 0 0 .7rem; }
+  .caja .btn { margin-top: .5rem; }
+  .caja input { background: var(--background); }
+  .ok { color: var(--foreground) !important; word-break: break-all; margin-top: .6rem !important; }
+  #faltan { list-style: none; padding: 0; margin: 0 0 .4rem; }
+  #faltan :global(li) { display: flex; align-items: center; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--border); }
+  #faltan :global(input) { width: 22px; height: 22px; min-height: 0; accent-color: var(--accent); flex: none; }
+  #faltan :global(span) { flex: 1; }
+  #faltan :global(a) { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 14px; }
+  #grupoRes :global(ol) { padding-left: 1.2rem; margin: .6rem 0 0; }
+  #grupoRes :global(.tot) { font-weight: 800; font-size: 20px; margin-top: .8rem; }
+  .fuente-datos { font-size: 12px; color: var(--muted-foreground); }
   @media (max-width: 760px) { .res { grid-template-columns: minmax(0, 1fr); } #tarjeta { max-width: 420px; margin: 0 auto; display: block; } }
 </style>

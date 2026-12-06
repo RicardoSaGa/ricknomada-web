@@ -44,3 +44,10 @@ Temas que ya usa la portada: cerros, cascadas, miradores, madrugada, gratis, via
 Doble clic en **PUBLICAR.bat**. La primera vez te pide autorizar Cloudflare en Chrome (Allow).
 Queda en https://ricknomada.<tu-subdominio>.workers.dev y, cuando conectes el dominio, en ricknomada.com.
 El ranking del Wrapped vive en la base D1 "ricknomada".
+
+## Senderismo Wrapped v2 (dic 2026)
+- Página: `src/pages/wrapped.astro` + lógica en `public/wrapped/app.js` (todo corre en el navegador; los GPX/FIT/ZIP/Cronología no se suben).
+- `public/wrapped/cerros.json`: cerros curados de Monterrey → cumbres → rutas (desnivel = altura − base). Se edita en /admin → Senderismo Wrapped.
+- `public/wrapped/cumbres-mx.json`: ~8,000 cumbres con nombre de México (OpenStreetMap ODbL + altura Copernicus DEM vía Open-Meteo). `des` = desnivel aprox. desde el valle (NL, Coahuila, Tamaulipas, SLP); 0 = se calcula en el navegador.
+- Cumbres que proponen los usuarios: tabla D1 `sugerencias`; se aprueban en /panel (sección "Cumbres propuestas") y entran al catálogo por `/api/sugerencia`.
+- Retos: `/api/reto` (tabla `retos`). Grupos: `/api/grupo` (tablas `grupos`, `grupo_miembros`).

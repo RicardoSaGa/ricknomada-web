@@ -9,8 +9,17 @@ const hash = async (s: string) =>
 const esperado = E.PANEL_CLAVE ? await hash(E.PANEL_CLAVE) : null;
 
 let error = "";
+const yaDentro = !!esperado && Astro.cookies.get("rn_panel")?.value === esperado;
 if (Astro.request.method === "POST") {
   const f = await Astro.request.formData();
+  const accion = String(f.get("accion") ?? "");
+  if (yaDentro && (accion === "aprobar" || accion === "rechazar")) {
+    // Validar cumbre propuesta en el Wrapped (se puede corregir nombre, altura y base antes de aprobar)
+    const n = (k: string) => { const v = Number(f.get(k)); return Number.isFinite(v) && String(f.get(k) ?? "") !== "" ? v : null; };
+    await E.DB.prepare("UPDATE sugerencias SET estado=?, nombre=COALESCE(NULLIF(?,''),nombre), cerro=COALESCE(NULLIF(?,''),cerro), altura=COALESCE(?,altura), base=COALESCE(?,base), revisado=datetime('now') WHERE id=?")
+      .bind(accion === "aprobar" ? "aprobada" : "rechazada", String(f.get("nombre") ?? "").slice(0, 60), String(f.get("cerro") ?? "").slice(0, 60), n("altura"), n("base"), Number(f.get("id"))).run();
+    return Astro.redirect("/panel/#cumbres");
+  }
   if (esperado && (await hash(String(f.get("clave") ?? ""))) === esperado) {
     Astro.cookies.set("rn_panel", esperado, { httpOnly: true, secure: true, sameSite: "lax", path: "/panel", maxAge: 60 * 60 * 24 * 60 });
     return Astro.redirect("/panel/");
@@ -41,6 +50,7 @@ if (dentro) {
     paises: await q(`SELECT COALESCE(pais,'?') k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 8`, desde),
     disp: await q(`SELECT disp k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC`, desde),
     clics: await q(`SELECT etiqueta || COALESCE(' → ' || destino, '') k, COUNT(*) n FROM eventos WHERE tipo='clic' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 15`, desde),
+    sugerencias: await q(`SELECT id, nombre, cerro, estado_mx, lat, lon, altura, base, notas, creado FROM sugerencias WHERE estado='pendiente' ORDER BY id DESC LIMIT 60`),
     horas: await q(`SELECT CAST(strftime('%H', ts, '-6 hours') AS INT) k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY k`, desde),
   };
 }
@@ -89,6 +99,11 @@ const mh = Math.max(1, ...horas);
     input, button { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid #2a3542; background: var(--ca); color: var(--tx); min-height: 48px; }
     button { background: var(--ac); color: #1a0f08; font-weight: 800; border: 0; }
     .err { color: #ff8f8f; }
+    .sug { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a3440; }
+    .sug input { width: auto; flex: 1 1 120px; min-height: 38px; padding: 6px 8px; }
+    .sug button { min-height: 38px; padding: 6px 12px; }
+    .sug .no { background: #3a2a2a; color: #ffb4b4; }
+    .sug small { flex-basis: 100%; color: #9aa7b4; }
   </style>
 </head>
 <body><main>
@@ -133,6 +148,23 @@ const mh = Math.max(1, ...horas);
         </section>
       ))}
     </div>
+    <section class="card" id="cumbres" style="margin-top:12px">
+      <h2>Cumbres propuestas en el Wrapped ({datos.sugerencias.length})</h2>
+      <p>La gente ya las usó en su Wrapped. Si apruebas, entran al catálogo para todos. Puedes corregir antes de aprobar.</p>
+      {datos.sugerencias.length ? datos.sugerencias.map(r => (
+        <form method="post" class="sug">
+          <input type="hidden" name="id" value={String(r.id)} />
+          <input name="nombre" value={String(r.nombre ?? "")} aria-label="Nombre" />
+          <input name="cerro" value={String(r.cerro ?? "")} placeholder="Cerro / sierra" aria-label="Cerro" />
+          <input name="altura" value={r.altura ?? ""} placeholder="Altura m" aria-label="Altura" />
+          <input name="base" value={r.base ?? ""} placeholder="Base m" aria-label="Base" />
+          <a href={`https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=15/${r.lat}/${r.lon}`} target="_blank" rel="noopener">Ver mapa</a>
+          <button name="accion" value="aprobar">Aprobar</button>
+          <button name="accion" value="rechazar" class="no">Rechazar</button>
+          <small>{String(r.estado_mx ?? "")} · {String(r.creado ?? "").slice(0, 16)}{r.notas ? ` · ${r.notas}` : ""}</small>
+        </form>
+      )) : <p class="vacio">No hay cumbres pendientes.</p>}
+    </section>
     <p class="vacio" style="margin-top:20px">Visitantes, países y velocidad de carga también en Cloudflare → Analytics &amp; Logs → Web Analytics. Búsquedas de Google: Search Console.</p>
   </>
 )}

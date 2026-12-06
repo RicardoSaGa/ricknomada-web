@@ -14,8 +14,7 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "start": "node dist/server/entry.mjs",
-    "cerros": "node scripts/cargar-cerros.cjs"
+    "start": "node dist/server/entry.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

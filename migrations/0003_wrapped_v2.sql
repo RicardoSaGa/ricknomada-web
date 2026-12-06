@@ -1,0 +1,12 @@
+ALTER TABLE wrapped ADD COLUMN desnivel INTEGER;
+ALTER TABLE wrapped ADD COLUMN km REAL;
+ALTER TABLE wrapped ADD COLUMN fuente TEXT;
+ALTER TABLE wrapped ADD COLUMN disp TEXT;
+ALTER TABLE wrapped ADD COLUMN apodo TEXT;
+CREATE INDEX IF NOT EXISTS i_des ON wrapped(desnivel);
+CREATE INDEX IF NOT EXISTS i_disp ON wrapped(disp);
+CREATE TABLE IF NOT EXISTS sugerencias (id INTEGER PRIMARY KEY, creado TEXT DEFAULT (datetime('now')), nombre TEXT, cerro TEXT, estado_mx TEXT, lat REAL, lon REAL, altura INTEGER, base INTEGER, notas TEXT, disp TEXT, ip_hash TEXT, estado TEXT DEFAULT 'pendiente', revisado TEXT);
+CREATE INDEX IF NOT EXISTS i_sug ON sugerencias(estado);
+CREATE TABLE IF NOT EXISTS retos (id TEXT PRIMARY KEY, creado TEXT DEFAULT (datetime('now')), datos TEXT);
+CREATE TABLE IF NOT EXISTS grupos (codigo TEXT PRIMARY KEY, nombre TEXT, creado TEXT DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS grupo_miembros (codigo TEXT, disp TEXT, nombre TEXT, datos TEXT, actualizado TEXT DEFAULT (datetime('now')), PRIMARY KEY (codigo, disp));

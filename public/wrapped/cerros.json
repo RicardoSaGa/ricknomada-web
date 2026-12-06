@@ -1,0 +1,917 @@
+{
+ "_nota": "Cerros curados por RickNómada. Cada cerro tiene cumbres y cada cumbre una o varias rutas. Desnivel = altura de la cumbre − altura donde empieza la ruta (base). 'verificar' = datos aproximados, revisar.",
+ "cerros": [
+  {
+   "id": "silla",
+   "nombre": "Cerro de la Silla",
+   "municipio": "Guadalupe / Monterrey / Juárez",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "/posts/cerro-de-la-silla-pico-antenas/",
+   "foto": "silla.jpg",
+   "credito": "RickNómada",
+   "cumbres": [
+    {
+     "id": "309852395",
+     "nombre": "Pico Antenas",
+     "altura": 1750,
+     "lat": 25.63324,
+     "lon": -100.23385,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 510
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "3529326749",
+     "nombre": "Pico Norte",
+     "altura": 1820,
+     "lat": 25.6253,
+     "lon": -100.24245,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 535
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "3529326750",
+     "nombre": "Pico Sur",
+     "altura": 1750,
+     "lat": 25.62255,
+     "lon": -100.24364,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 547
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "chipinque",
+   "nombre": "Chipinque (Sierra Madre)",
+   "municipio": "San Pedro / Monterrey",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Chipinque_20.jpg",
+   "credito": "Álvaro de la Paz Franco · CC0 · Wikimedia Commons",
+   "cumbres": [
+    {
+     "id": "345451064",
+     "nombre": "Copete del Águila",
+     "altura": 2220,
+     "lat": 25.59005,
+     "lon": -100.3452,
+     "rutas": [
+      {
+       "nombre": "Desde la Meseta de Chipinque",
+       "base": 1296
+      },
+      {
+       "nombre": "Desde abajo (la caseta)",
+       "base": 817
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "345459616",
+     "nombre": "La \"M\"",
+     "altura": 2000,
+     "lat": 25.60652,
+     "lon": -100.37083,
+     "rutas": [
+      {
+       "nombre": "Desde la Meseta de Chipinque",
+       "base": 1296
+      },
+      {
+       "nombre": "Desde abajo (la caseta)",
+       "base": 715
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "13512745025",
+     "nombre": "La Ventana",
+     "altura": 1910,
+     "lat": 25.59901,
+     "lon": -100.35908,
+     "rutas": [
+      {
+       "nombre": "Desde la Meseta de Chipinque",
+       "base": 1296
+      },
+      {
+       "nombre": "Desde abajo (la caseta)",
+       "base": 748
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "13512745026",
+     "nombre": "Las Antenas",
+     "altura": 1972,
+     "lat": 25.60004,
+     "lon": -100.36233,
+     "rutas": [
+      {
+       "nombre": "Desde la Meseta de Chipinque",
+       "base": 1296
+      },
+      {
+       "nombre": "Desde abajo (la caseta)",
+       "base": 728
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "13512725696",
+     "nombre": "El Pinal",
+     "altura": 1500,
+     "lat": 25.60381,
+     "lon": -100.33126,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 734
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": "https://commons.wikimedia.org/wiki/File:Chipinque_20.jpg"
+  },
+  {
+   "id": "mitras",
+   "nombre": "Sierra de las Mitras",
+   "municipio": "Monterrey / Santa Catarina",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Cerro_de_las_mitras.jpg/1280px-Cerro_de_las_mitras.jpg",
+   "credito": "Jorge Flores Díaz · CC BY-SA 3.0 · Wikimedia Commons",
+   "cumbres": [
+    {
+     "id": "6084005950",
+     "nombre": "Pico Perico",
+     "altura": 1935,
+     "lat": 25.71095,
+     "lon": -100.41961,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 672
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723121417",
+     "nombre": "Pico Pirámide",
+     "altura": 2022,
+     "lat": 25.71372,
+     "lon": -100.42461,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 697
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723121416",
+     "nombre": "Pico Cuauhtémoc",
+     "altura": 2063,
+     "lat": 25.71697,
+     "lon": -100.43305,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 694
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723233861",
+     "nombre": "Pico La Muela",
+     "altura": 1910,
+     "lat": 25.70993,
+     "lon": -100.41759,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 661
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723233863",
+     "nombre": "Pico Lobos",
+     "altura": 1880,
+     "lat": 25.70682,
+     "lon": -100.41121,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 634
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723233864",
+     "nombre": "Pico Piloto",
+     "altura": 1953,
+     "lat": 25.70792,
+     "lon": -100.41271,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 648
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "345448046",
+     "nombre": "Pico Apache",
+     "altura": 1897,
+     "lat": 25.70454,
+     "lon": -100.40794,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 621
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7096367085",
+     "nombre": "Pico B4",
+     "altura": 1919,
+     "lat": 25.72412,
+     "lon": -100.45258,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 696
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7723282411",
+     "nombre": "Pico B1",
+     "altura": 1562,
+     "lat": 25.73203,
+     "lon": -100.47488,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 673
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": "https://commons.wikimedia.org/wiki/File:Cerro_de_las_mitras.jpg"
+  },
+  {
+   "id": "huasteca",
+   "nombre": "La Huasteca",
+   "municipio": "Santa Catarina",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "/posts/la-rayita-la-huasteca/",
+   "foto": "huasteca.jpg",
+   "credito": "RickNómada",
+   "cumbres": [
+    {
+     "id": "6633974801",
+     "nombre": "Los Cuernos",
+     "altura": 1562,
+     "lat": 25.65466,
+     "lon": -100.47651,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 667
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6646846518",
+     "nombre": "Pico Independencia",
+     "altura": 1014,
+     "lat": 25.64968,
+     "lon": -100.46567,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 660
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6646846519",
+     "nombre": "Pirineos",
+     "altura": 1035,
+     "lat": 25.65019,
+     "lon": -100.46593,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 658
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6690374083",
+     "nombre": "Pico Erin",
+     "altura": 1338,
+     "lat": 25.6259,
+     "lon": -100.48545,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 724
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6690374082",
+     "nombre": "Pico Tatewari",
+     "altura": 1458,
+     "lat": 25.63179,
+     "lon": -100.49962,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 819
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7835415451",
+     "nombre": "Pico 50",
+     "altura": 1565,
+     "lat": 25.65776,
+     "lon": -100.48639,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 692
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6651096812",
+     "nombre": "Pico Horcones",
+     "altura": 1467,
+     "lat": 25.62271,
+     "lon": -100.47229,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 755
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7295079718",
+     "nombre": "Pico Morteros",
+     "altura": 1274,
+     "lat": 25.61143,
+     "lon": -100.44225,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 785
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "7835509056",
+     "nombre": "Pico UDEM (Indios)",
+     "altura": 1603,
+     "lat": 25.63732,
+     "lon": -100.42525,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 639
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6625005064",
+     "nombre": "Pico del Águila",
+     "altura": 903,
+     "lat": 25.61978,
+     "lon": -100.45497,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 756
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "fraile",
+   "nombre": "Sierra El Fraile y San Miguel",
+   "municipio": "García",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Cerro-del-fraile-garcia-nl.jpg/1280px-Cerro-del-fraile-garcia-nl.jpg",
+   "credito": "Aldo Dávalos · CC BY-SA 4.0 · Wikimedia Commons",
+   "cumbres": [
+    {
+     "id": "6680782899",
+     "nombre": "El Sapo (El Fraile)",
+     "altura": 2392,
+     "lat": 25.86418,
+     "lon": -100.60957,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 827
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680770877",
+     "nombre": "Falsa Cumbre",
+     "altura": 1883,
+     "lat": 25.86435,
+     "lon": -100.63002,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 820
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680866320",
+     "nombre": "San Miguel",
+     "altura": 2003,
+     "lat": 25.84309,
+     "lon": -100.48346,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 746
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680866322",
+     "nombre": "Cuadrado",
+     "altura": 1863,
+     "lat": 25.8522,
+     "lon": -100.48356,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 724
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680866321",
+     "nombre": "Cabeza de Indio",
+     "altura": 1593,
+     "lat": 25.84643,
+     "lon": -100.5179,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 719
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680866323",
+     "nombre": "Zorros",
+     "altura": 2059,
+     "lat": 25.89596,
+     "lon": -100.42768,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 633
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "8010144520",
+     "nombre": "Pico Everest",
+     "altura": 1925,
+     "lat": 25.90091,
+     "lon": -100.50083,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 977
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680464637",
+     "nombre": "Pico La Feliciana",
+     "altura": 1804,
+     "lat": 25.94881,
+     "lon": -100.51017,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 632
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680464636",
+     "nombre": "Cerro La Palmitosa",
+     "altura": 2097,
+     "lat": 25.94407,
+     "lon": -100.51581,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 695
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680866324",
+     "nombre": "Viatores",
+     "altura": 1533,
+     "lat": 25.95229,
+     "lon": -100.4952,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 589
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680472180",
+     "nombre": "El Toro",
+     "altura": 1593,
+     "lat": 25.95156,
+     "lon": -100.48936,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 592
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6680603405",
+     "nombre": "Cerro La Estación",
+     "altura": 1288,
+     "lat": 25.9543,
+     "lon": -100.53802,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 578
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": "https://commons.wikimedia.org/wiki/File:Cerro-del-fraile-garcia-nl.jpg"
+  },
+  {
+   "id": "topochico",
+   "nombre": "Cerro del Topo Chico",
+   "municipio": "San Nicolás / Escobedo",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Cerro_del_Topo_Chico_2.jpg/1280px-Cerro_del_Topo_Chico_2.jpg",
+   "credito": "Valdez Lopez · CC BY-SA 3.0 · Wikimedia Commons",
+   "cumbres": [
+    {
+     "id": "2488374076",
+     "nombre": "Cerro del Topo Chico",
+     "altura": 1175,
+     "lat": 25.77303,
+     "lon": -100.34652,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 494
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": "https://commons.wikimedia.org/wiki/File:Cerro_del_Topo_Chico_2.jpg"
+  },
+  {
+   "id": "lomalarga",
+   "nombre": "Loma Larga",
+   "municipio": "Monterrey / San Pedro",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "/posts/loma-larga-mirador-cristal/",
+   "foto": "lomalarga.jpg",
+   "credito": "RickNómada",
+   "cumbres": [
+    {
+     "id": "loma-larga-virgen",
+     "nombre": "Virgen de la Loma Larga",
+     "altura": 734,
+     "lat": 25.6534,
+     "lon": -100.3235,
+     "rutas": [
+      {
+       "nombre": "Por los escalones",
+       "base": 570
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "obispado",
+   "nombre": "Cerro del Obispado",
+   "municipio": "Monterrey",
+   "estado": "Nuevo León",
+   "icono": false,
+   "articulo": "",
+   "foto": "",
+   "credito": "",
+   "cumbres": [
+    {
+     "id": "obispado",
+     "nombre": "Cerro del Obispado",
+     "altura": 660,
+     "lat": 25.6757,
+     "lon": -100.3456,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 560
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "potosi",
+   "nombre": "Cerro del Potosí",
+   "municipio": "Galeana",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Cerro_del_Potos%C3%AD_desde_el_Pozo_del_Gavil%C3%A1n_-_panoramio.jpg/1280px-Cerro_del_Potos%C3%AD_desde_el_Pozo_del_Gavil%C3%A1n_-_panoramio.jpg",
+   "credito": "panza-rayada · CC BY-SA 3.0 · Wikimedia Commons",
+   "cumbres": [
+    {
+     "id": "4246087586",
+     "nombre": "Cerro del Potosí",
+     "altura": 3721,
+     "lat": 24.87406,
+     "lon": -100.23373,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 2592
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": "https://commons.wikimedia.org/wiki/File:Cerro_del_Potos%C3%AD_desde_el_Pozo_del_Gavil%C3%A1n_-_panoramio.jpg"
+  },
+  {
+   "id": "penanevada",
+   "nombre": "Peña Nevada",
+   "municipio": "Zaragoza",
+   "estado": "Nuevo León",
+   "icono": true,
+   "articulo": "",
+   "foto": "",
+   "credito": "",
+   "cumbres": [
+    {
+     "id": "4246087587",
+     "nombre": "Peña Nevada",
+     "altura": 3501,
+     "lat": 23.77479,
+     "lon": -99.86052,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 2243
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "santiago",
+   "nombre": "Sierra de Santiago (Escorpión y Agujerado)",
+   "municipio": "Santiago",
+   "estado": "Nuevo León",
+   "icono": false,
+   "articulo": "",
+   "foto": "",
+   "credito": "",
+   "cumbres": [
+    {
+     "id": "6695122460",
+     "nombre": "Cerro Escorpión",
+     "altura": 2902,
+     "lat": 25.49898,
+     "lon": -100.48103,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 1609
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "6695186239",
+     "nombre": "Cerro Agujerado",
+     "altura": 2885,
+     "lat": 25.49343,
+     "lon": -100.57848,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 2320
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "agujerado-juarez",
+   "nombre": "Cerro Agujerado (Juárez)",
+   "municipio": "Juárez",
+   "estado": "Nuevo León",
+   "icono": false,
+   "articulo": "/posts/cerro-agujerado-juarez/",
+   "foto": "agujerado.jpg",
+   "credito": "RickNómada",
+   "cumbres": [
+    {
+     "id": "7972394759",
+     "nombre": "Cerro Agujerado",
+     "altura": 754,
+     "lat": 25.52696,
+     "lon": -100.16533,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 495
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "cebolla",
+   "nombre": "Sierra La Cebolla",
+   "municipio": "Allende / Santiago",
+   "estado": "Nuevo León",
+   "icono": false,
+   "articulo": "",
+   "foto": "",
+   "credito": "",
+   "cumbres": [
+    {
+     "id": "6859280039",
+     "nombre": "Sierra La Cebolla",
+     "altura": 2926,
+     "lat": 25.22047,
+     "lon": -100.16769,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 1565
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  },
+  {
+   "id": "arteaga",
+   "nombre": "Sierra de Arteaga",
+   "municipio": "Arteaga",
+   "estado": "Coahuila",
+   "icono": true,
+   "articulo": "",
+   "foto": "",
+   "credito": "",
+   "cumbres": [
+    {
+     "id": "5447007366",
+     "nombre": "Coahuilón",
+     "altura": 3550,
+     "lat": 25.24737,
+     "lon": -100.35572,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 1930
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "5447007365",
+     "nombre": "La Viga (San Rafael)",
+     "altura": 3700,
+     "lat": 25.36427,
+     "lon": -100.55954,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 2432
+      }
+     ],
+     "verificar": true
+    },
+    {
+     "id": "4287719281",
+     "nombre": "Sierra de la Marta",
+     "altura": 3705,
+     "lat": 25.19996,
+     "lon": -100.37674,
+     "rutas": [
+      {
+       "nombre": "Ruta más común",
+       "base": 2539
+      }
+     ],
+     "verificar": true
+    }
+   ],
+   "creditoUrl": ""
+  }
+ ]
+}

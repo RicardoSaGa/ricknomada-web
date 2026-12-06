@@ -234,25 +234,41 @@ collections:
     label: Senderismo Wrapped
     files:
       - name: cerros
-        label: Cerros
-        file: public/wrapped/cerros-nl.json
+        label: Cerros y cumbres (Monterrey y favoritos)
+        file: public/wrapped/cerros.json
         format: json
         fields:
           - { name: _nota, label: Nota, widget: hidden, required: false }
           - name: cerros
             label: Cerros
             widget: list
-            summary: "{{fields.nombre}} · {{fields.altura}} m"
+            summary: "{{fields.nombre}}"
             fields:
               - { name: id, label: "ID (sin espacios)", widget: string }
-              - { name: nombre, label: Nombre, widget: string }
+              - { name: nombre, label: Nombre del cerro o sierra, widget: string }
               - { name: municipio, label: Municipio, widget: string, required: false }
-              - { name: altura, label: Altura (m), widget: number, value_type: int, required: false }
-              - { name: icono, label: Icónico de NL, widget: boolean, default: false }
-              - { name: verificar, label: Altura por verificar, widget: boolean, default: false }
-              - { name: video, label: "Link de la ruta (artículo o YouTube)", widget: string, required: false }
-              - { name: foto, label: "Foto (archivo en public/wrapped/fotos)", widget: string, required: false }
-              - { name: credito, label: Crédito de la foto, widget: string, required: false }
-              - { name: lat, label: Latitud, widget: number, value_type: float, required: false }
-              - { name: lon, label: Longitud, widget: number, value_type: float, required: false }
-              - { name: osm, label: ID OpenStreetMap, widget: number, value_type: int, required: false }
+              - { name: estado, label: Estado, widget: string, default: "Nuevo León" }
+              - { name: icono, label: Icónico (sale primero en el Reto 2027), widget: boolean, default: false }
+              - { name: articulo, label: "Link a tu artículo o video de la ruta", widget: string, required: false }
+              - { name: foto, label: "Foto: archivo en public/wrapped/fotos o link https", widget: string, required: false, hint: "Si es de Wikimedia Commons, pega el link de la imagen y llena el crédito." }
+              - { name: credito, label: "Crédito de la foto (Autor · Licencia · Fuente)", widget: string, required: false }
+              - { name: creditoUrl, label: Link a la foto original, widget: string, required: false }
+              - name: cumbres
+                label: Cumbres
+                widget: list
+                summary: "{{fields.nombre}} · {{fields.altura}} m"
+                fields:
+                  - { name: id, label: "ID (de OpenStreetMap o inventado, sin espacios)", widget: string }
+                  - { name: nombre, label: Nombre de la cumbre, widget: string }
+                  - { name: altura, label: Altura de la cima (m), widget: number, value_type: int }
+                  - { name: lat, label: Latitud de la cima, widget: number, value_type: float }
+                  - { name: lon, label: Longitud de la cima, widget: number, value_type: float }
+                  - { name: verificar, label: "Datos aproximados (marca ≈)", widget: boolean, default: true }
+                  - name: rutas
+                    label: Rutas
+                    widget: list
+                    summary: "{{fields.nombre}} · empieza a {{fields.base}} m"
+                    hint: "Desnivel = altura de la cima − altura donde empieza la ruta."
+                    fields:
+                      - { name: nombre, label: Nombre de la ruta, widget: string }
+                      - { name: base, label: Altura donde empieza (m), widget: number, value_type: int }
