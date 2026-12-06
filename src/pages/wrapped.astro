@@ -85,14 +85,16 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
       </div>
     </section>
 
-    <!-- 4. Historias -->
+    <!-- 4. Historias (se dibujan en canvas: public/wrapped/historias.js) -->
     <section id="historias" class="pantalla" aria-label="Tu Wrapped en historias">
       <div class="hist">
+        <canvas id="lienzo" width="1080" height="1920"></canvas>
         <div class="hist-barras" id="barras"></div>
         <button class="hist-x" id="cerrarHist" aria-label="Cerrar">✕</button>
-        <div class="hist-slides" id="slides"></div>
+        <button class="hist-son" id="sonido" aria-label="Sonido">🔊</button>
         <button class="hist-zona izq" aria-label="Anterior"></button>
         <button class="hist-zona der" aria-label="Siguiente"></button>
+        <button class="hist-comp" id="compartirEsta" data-evento="wrapped-compartir-esta">↗ Compartir esta</button>
       </div>
     </section>
 
@@ -105,10 +107,18 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
         </div>
         <div>
           <div class="acciones">
-            <button class="btn" id="compartir" data-evento="wrapped-compartir">Compartir en historias</button>
+            <button class="btn" id="hacerVideo" data-evento="wrapped-hacer-video">🎬 Video de mis historias (con música)</button>
+            <div id="videoProg" class="barra-p" hidden><i></i></div>
+            <button class="btn sec" id="compartir" data-evento="wrapped-compartir">Compartir mi tarjeta</button>
             <button class="btn sec" id="descargar" data-evento="wrapped-descargar">Descargar imagen</button>
             <button class="btn sec" id="verOtraVez">▶ Ver mis historias otra vez</button>
             <button class="btn sec" data-ir="elegir">Editar mis cumbres</button>
+          </div>
+
+          <div class="caja">
+            <h3>📲 Comparte la que quieras</h3>
+            <p>Toca una historia para compartirla o guardarla como imagen.</p>
+            <div id="galeria"></div>
           </div>
 
           <div id="vsReto" class="caja" hidden></div>
@@ -144,7 +154,7 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
               <button class="btn sec" id="agendar" data-evento="wrapped-agendar">Agendar en mi calendario</button>
             </div>
           </div>
-          <p class="fuente-datos">Cumbres y alturas: © colaboradores de OpenStreetMap (ODbL). Elevación: Copernicus DEM vía Open-Meteo. Fotos: RickNómada y Wikimedia Commons (crédito en cada una). El desnivel marcado con ≈ es aproximado.</p>
+          <p class="fuente-datos">Cumbres y alturas: © colaboradores de OpenStreetMap (ODbL). Elevación: Copernicus DEM vía Open-Meteo. Mapa: © OpenTopoMap (CC-BY-SA). Fotos: tuyas, RickNómada y Wikimedia Commons (crédito en cada una). Música: "Inspired" de Kevin MacLeod (incompetech.com), licencia CC BY 4.0. Efectos: Pixabay. El desnivel marcado con ≈ es aproximado.</p>
         </div>
       </div>
       <Anuncio slot="lista" />
@@ -172,6 +182,7 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
 </Layout>
 
 <!-- data-astro-rerun: con el ClientRouter el script debe correr cada vez que se entra a la página -->
+<script is:inline data-astro-rerun src="/wrapped/historias.js"></script>
 <script is:inline data-astro-rerun src="/wrapped/app.js"></script>
 
 <style>
@@ -258,34 +269,21 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   /* Historias */
   #historias { max-width: none; padding: 0; position: fixed; inset: 0; z-index: 100; background: #05080c; }
   #historias.activa { display: flex; align-items: center; justify-content: center; }
-  .hist { position: relative; height: 100svh; width: min(100vw, calc(100svh * 9 / 16)); overflow: hidden; background: #121a24; color: #fff; }
-  .hist-barras { position: absolute; z-index: 5; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+  .hist { position: relative; height: 100svh; width: min(100vw, calc(100svh * 9 / 16)); overflow: hidden; background: #121a24; color: #fff; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .hist-barras { position: absolute; z-index: 5; pointer-events: none; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
   .hist-barras :global(span) { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
   .hist-barras :global(i) { display: block; height: 100%; width: 0; background: #fff; }
   .hist-x { position: absolute; z-index: 6; top: 22px; right: 12px; color: #fff; font-size: 22px; background: none; border: 0; cursor: pointer; padding: 8px; }
   .hist-zona { position: absolute; z-index: 4; top: 60px; bottom: 0; background: none; border: 0; cursor: pointer; }
   .hist-zona.izq { left: 0; width: 30%; }
   .hist-zona.der { right: 0; width: 70%; }
-  .hist-slides :global(.sl) { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-end; padding: 70px 26px 60px; background-size: cover; background-position: center; }
-  .hist-slides :global(.sl.on) { display: flex; }
-  .hist-slides :global(.sl::before) { content: ""; position: absolute; inset: 0; background: var(--velo, linear-gradient(rgba(10,15,21,.15), rgba(10,15,21,.9))); }
-  .hist-slides :global(.sl > *) { position: relative; }
-  .hist-slides :global(.k) { font-size: 17px; font-weight: 700; color: #ffb08f; letter-spacing: .02em; margin: 0 0 .4rem; }
-  .hist-slides :global(.big) { font-family: var(--font-titulo); font-weight: 900; font-size: clamp(64px, 19vw, 120px); line-height: .9; margin: 0; }
-  .hist-slides :global(.mid) { font-family: var(--font-titulo); font-weight: 900; font-size: clamp(38px, 10vw, 60px); line-height: 1; margin: 0; }
-  .hist-slides :global(.tx) { font-size: 19px; color: #e8ecef; margin: .7rem 0 0; }
-  .hist-slides :global(.lista) { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .35rem; font-size: 17px; }
-  .hist-slides :global(.lista li) { opacity: 0; transform: translateY(10px); animation: entra .5s forwards; }
-  .hist-slides :global(.comp) { display: grid; gap: .7rem; margin-top: 1.2rem; }
-  .hist-slides :global(.comp div) { font-size: 16px; }
-  .hist-slides :global(.comp i) { display: block; height: 12px; border-radius: 6px; background: #ff7a45; margin-top: 4px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-  .hist-slides :global(.meses-g) { display: flex; align-items: flex-end; gap: 5px; height: 160px; margin-top: 1.2rem; }
-  .hist-slides :global(.meses-g div) { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 11px; color: #c9d6cf; }
-  .hist-slides :global(.meses-g i) { width: 100%; border-radius: 5px 5px 0 0; background: #ff7a45; height: 0; transition: height 1s; margin-bottom: 4px; }
-  .hist-slides :global(.meses-g .top i) { background: #ffd166; }
-  .hist-slides :global(canvas.mapa) { width: 100%; aspect-ratio: 1; border-radius: 18px; margin-bottom: 1rem; }
-  .hist-slides :global(.fin) { align-self: flex-start; margin-top: 1.4rem; z-index: 7; }
-  .hist-slides :global(.cred) { position: absolute; bottom: 14px; left: 26px; right: 26px; font-size: 11px; color: rgba(255,255,255,.6); }
+  #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hist-son { position: absolute; z-index: 6; top: 22px; right: 62px; color: #fff; font-size: 22px; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .hist-comp { position: absolute; z-index: 6; bottom: 18px; right: 14px; color: #fff; background: rgba(0,0,0,.45); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: .55rem 1rem; font-weight: 700; font-size: 15px; cursor: pointer; }
+  #galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .5rem; }
+  #galeria :global(.mini-h) { position: relative; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #000; }
+  #galeria :global(canvas) { width: 100%; height: auto; display: block; }
+  #galeria :global(span) { position: absolute; left: 0; right: 0; bottom: 0; padding: .3rem; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
   @keyframes entra { to { opacity: 1; transform: none; } }
   /* Resultado */
   .res { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
