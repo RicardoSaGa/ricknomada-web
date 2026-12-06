@@ -105,6 +105,19 @@
     "presentacion": [
       {
         "activo": true,
+        "etiqueta": "Nuevo · solo en diciembre",
+        "titulo": "Tu Senderismo Wrapped 2026",
+        "texto": "Tus cumbres, los metros que subiste, tu mapa y qué tipo de senderista eres, en historias con música para compartir. Gratis.",
+        "imagen": "/src/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg",
+        "imagenAlt": "Antena del Cerro de la Silla sobre el mar de nubes",
+        "boton": "Armar el mío",
+        "enlace": "/wrapped/",
+        "boton2": "",
+        "enlace2": "",
+        "hasta": "2027-01-15"
+      },
+      {
+        "activo": true,
         "etiqueta": "Navidad 2026",
         "titulo": "Luces, pistas de hielo y planes gratis en Monterrey",
         "texto": "Macro Navidad, Luztopía, Plaza Zaragoza y el show de Apodaca: fechas, horarios y precios en un solo lugar.",
@@ -128,19 +141,6 @@
         "boton2": "",
         "enlace2": "",
         "hasta": "2027-01-07"
-      },
-      {
-        "activo": true,
-        "etiqueta": "Nuevo · solo en diciembre",
-        "titulo": "Tu Senderismo Wrapped 2026",
-        "texto": "Marca los cerros que subiste este año y saca tu tarjeta para historias, con tu apodo de senderista.",
-        "imagen": "/src/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg",
-        "imagenAlt": "Antena del Cerro de la Silla sobre el mar de nubes",
-        "boton": "Armar el mío",
-        "enlace": "/wrapped/",
-        "boton2": "",
-        "enlace2": "",
-        "hasta": "2027-01-15"
       },
       {
         "activo": true,
