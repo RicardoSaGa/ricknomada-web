@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ListaSecretos from "@/components/ListaSecretos.astro";
+---
+<Layout title="Lugares secretos del mes · RickNómada" description="Gratis, una vez al mes: un lugar poco conocido de Nuevo León con ubicación exacta, dónde estacionarte, la hora sin gente y cuánto cuesta.">
+  <Header />
+  <main id="main-content" class="max-w-sitio s">
+    <p class="ante">Gratis · 1 correo al mes</p>
+    <h1>Lugares secretos del mes</h1>
+    <p class="lead">En mis videos de 1 minuto no cabe todo. A la lista le mando lo que no sale en redes:</p>
+    <ul class="v">
+      <li><b>📍 Ubicación exacta</b> y dónde dejar el carro (con pin de Google Maps).</li>
+      <li><b>⏰ La hora sin gente</b> y la mejor luz para fotos.</li>
+      <li><b>💸 Cuánto gasté</b>: entrada, gasolina, comida.</li>
+      <li><b>🧭 Hacks del lugar</b>: por dónde no meterse, qué llevar, qué evitar.</li>
+      <li><b>🎬 Antes que nadie</b>: te aviso del video nuevo antes de que salga en redes.</li>
+    </ul>
+    <ListaSecretos grande origen="pagina-secretos" />
+    <p class="nota">Solo lugares abiertos al público o con permiso; nada de meterse a propiedad privada. Pronto: un club con los videos completos sin cortes y el dron entero. Los de la lista entran primero y con descuento.</p>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .s { padding-block: 2.5rem 3rem; max-width: 720px; }
+  .ante { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: 13px; opacity: .7; margin: 0; }
+  h1 { font-family: var(--font-titulo); font-size: clamp(36px, 7vw, 56px); line-height: 1; margin: .3rem 0 1rem; }
+  .lead { font-size: 19px; }
+  .v { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .55rem; font-size: 17px; }
+  .nota { font-size: 14px; opacity: .75; margin-top: 1rem; }
+</style>

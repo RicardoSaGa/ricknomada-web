@@ -18,6 +18,7 @@ import { Image } from "astro:assets";
 import Anuncio from "@/components/Anuncio.astro";
 import Equipo from "@/components/Equipo.astro";
 import Cerca from "@/components/Cerca.astro";
+import ListaSecretos from "@/components/ListaSecretos.astro";
 import Apoyo from "@/components/Apoyo.astro";
 import VideoYT from "@/components/VideoYT.astro";
 import Tarjeta from "@/components/Tarjeta.astro";
@@ -185,6 +186,7 @@ const ogImage = ogImageUrl
         <ShareLinks />
       </div>
 
+      <div data-pagefind-ignore style="margin-bottom:1rem"><ListaSecretos origen={`articulo:${post.id}`} /></div>
       <Apoyo />
       <div data-pagefind-ignore><PostEnd {post} /></div>
     </div>

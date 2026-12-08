@@ -50,6 +50,7 @@ if (dentro) {
     paises: await q(`SELECT COALESCE(pais,'?') k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 8`, desde),
     disp: await q(`SELECT disp k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY n DESC`, desde),
     clics: await q(`SELECT etiqueta || COALESCE(' → ' || destino, '') k, COUNT(*) n FROM eventos WHERE tipo='clic' AND ${W} GROUP BY k ORDER BY n DESC LIMIT 15`, desde),
+    lista: await q(`SELECT correo, nombre, ciudad, interes, pagaria, origen, creado FROM lista WHERE baja=0 ORDER BY id DESC LIMIT 500`),
     sugerencias: await q(`SELECT id, nombre, cerro, estado_mx, lat, lon, altura, base, notas, creado FROM sugerencias WHERE estado='pendiente' ORDER BY id DESC LIMIT 60`),
     horas: await q(`SELECT CAST(strftime('%H', ts, '-6 hours') AS INT) k, COUNT(*) n FROM eventos WHERE tipo='vista' AND ${W} GROUP BY k ORDER BY k`, desde),
   };
@@ -148,6 +149,18 @@ const mh = Math.max(1, ...horas);
         </section>
       ))}
     </div>
+    <section class="card" id="lista" style="margin-top:12px">
+      <h2>Lista "Lugares secretos" ({datos.lista.length})</h2>
+      <p>Meta para abrir el club de pago: 200. Pagarían $49: <b>{datos.lista.filter(r => r.pagaria === "si").length}</b> sí · <b>{datos.lista.filter(r => r.pagaria === "tal-vez").length}</b> tal vez.</p>
+      {datos.lista.length ? (
+        <>
+          <textarea readonly rows="3" style="width:100%" aria-label="Correos para copiar">{datos.lista.map(r => r.correo).join(", ")}</textarea>
+          {datos.lista.slice(0, 50).map(r => (
+            <div class="fila"><span>{String(r.correo)}{r.nombre ? ` · ${r.nombre}` : ""}{r.interes ? ` · ${r.interes}` : ""}{r.origen ? ` · ${r.origen}` : ""}</span><b>{String(r.creado ?? "").slice(0, 10)}</b></div>
+          ))}
+        </>
+      ) : <p class="vacio">Todavía nadie. Pon el link ricknomada.com/secretos en tus comentarios de Facebook.</p>}
+    </section>
     <section class="card" id="cumbres" style="margin-top:12px">
       <h2>Cumbres propuestas en el Wrapped ({datos.sugerencias.length})</h2>
       <p>La gente ya las usó en su Wrapped. Si apruebas, entran al catálogo para todos. Puedes corregir antes de aprobar.</p>
