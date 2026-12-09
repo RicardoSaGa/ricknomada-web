@@ -59,8 +59,8 @@
       },
       {
         "nombre": "Dron DJI Flip",
-        "para": "El que uso para las tomas aéreas",
-        "url": "",
+        "para": "El que uso para las tomas aéreas, recomendable este con varias baterias y control con pantalla (el mejor)",
+        "url": "https://meli.la/2dKY8qB",
         "temas": [
           "dron",
           "cerros",
@@ -71,37 +71,6 @@
     ]
   },
   "inicio": {
-    "antetitulo": "Nuevo León, a pie, en moto y con dron",
-    "titulo": "Lugares que sí vale la pena visitar",
-    "subtitulo": "Te cuento cómo llegar, cuánto cuesta y qué hay, de cada cerro, cascada y mirador al que he ido.",
-    "cifras": [
-      {
-        "valor": "3.6 M",
-        "texto": "vistas en el último mes"
-      },
-      {
-        "valor": "4",
-        "texto": "redes: YouTube, TikTok, Facebook e Instagram"
-      },
-      {
-        "valor": "100%",
-        "texto": "lugares que visité yo"
-      }
-    ],
-    "negocios": [
-      {
-        "valor": "440 mil",
-        "texto": "vistas en 3 días de una foto de Dream Lagoons, Apodaca"
-      },
-      {
-        "valor": "1.2 M",
-        "texto": "vistas de una publicación: mar de nubes en el Cerro de la Silla"
-      },
-      {
-        "valor": "97%",
-        "texto": "del público de Facebook es de México: Monterrey, Guadalupe y Apodaca"
-      }
-    ],
     "presentacion": [
       {
         "activo": true,
@@ -167,6 +136,37 @@
         "boton2": "Senderismo Wrapped",
         "enlace2": "/wrapped/",
         "hasta": ""
+      }
+    ],
+    "antetitulo": "Nuevo León, a pie, en moto y con dron",
+    "titulo": "Lugares que sí vale la pena visitar",
+    "subtitulo": "Te cuento cómo llegar, cuánto cuesta y qué hay, de cada cerro, cascada y mirador al que he ido.",
+    "cifras": [
+      {
+        "valor": "3.6 M",
+        "texto": "vistas en el último mes"
+      },
+      {
+        "valor": "4",
+        "texto": "redes: YouTube, TikTok, Facebook e Instagram"
+      },
+      {
+        "valor": "100%",
+        "texto": "lugares que visité yo"
+      }
+    ],
+    "negocios": [
+      {
+        "valor": "440 mil",
+        "texto": "vistas en 3 días de una foto de Dream Lagoons, Apodaca"
+      },
+      {
+        "valor": "1.2 M",
+        "texto": "vistas de una publicación: mar de nubes en el Cerro de la Silla"
+      },
+      {
+        "valor": "97%",
+        "texto": "del público de Facebook es de México: Monterrey, Guadalupe y Apodaca"
       }
     ]
   },
