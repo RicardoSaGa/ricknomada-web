@@ -17,6 +17,12 @@ video: { id: "Bl699VBJMuo", titulo: "Regresé a las aguas termales gratis de El 
 cerca:
   - { nombre: "Cueva de los Murciélagos", tipo: "Cueva", nota: "Está en la misma carretera, una curva más adelante." }
   - { nombre: "Cascada El Chipitín", tipo: "Cascada", nota: "También en Santiago, saliendo desde Puerto Genovevo.", url: "/posts/cascada-chipitin/" }
+galeria:
+  - { src: ../../assets/rutas/el-banito/02.jpg, alt: "Ricardo nadando en la pileta redonda de El Bañito, vista desde arriba con el dron" }
+  - { src: ../../assets/rutas/el-banito/03.jpg, alt: "La pileta redonda de agua clara junto a la pileta grande con escalones" }
+  - { src: ../../assets/rutas/el-banito/04.jpg, alt: "Las piletas de El Bañito en forma de flor, con un árbol en medio y el monte alrededor" }
+  - { src: ../../assets/rutas/el-banito/05.jpg, alt: "Vista general desde el dron: las piletas termales a un lado del río" }
+  - { src: ../../assets/rutas/el-banito/06.jpg, alt: "El río junto a El Bañito, con una caída de agua entre las rocas y el borde de una pileta abajo" }
 fuentes:
   - { nombre: "POSTA — Semana Santa 2025: descubre el parque El Bañito en Santiago (26 mar 2025)", url: "https://www.posta.com.mx/nuevo-leon/semana-santa-2025-descubre-el-parque-el-banito-en-santiago/vl2016966" }
   - { nombre: "Tus Buenas Noticias — Aguas termales en Nuevo León: ubicaciones y costos (15 ene 2025)", url: "https://www.tusbuenasnoticias.com/amp/noticias/turismo/2025/01/15/40524-aguas-termales-en-nuevo-leon-ubicaciones-y-costos" }
