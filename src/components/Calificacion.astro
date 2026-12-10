@@ -1,0 +1,67 @@
+---
+// Tarjeta de calificación RickNómada (la misma de los videos). Datos en el frontmatter: calificacion.
+type F = { icono: string; nombre: string; calif: number; nota?: string };
+type Props = { c: { n: string; factores: F[]; veredicto: string; tips: string[]; fecha?: string }; lugar: string };
+const { c, lugar } = Astro.props;
+const total = Math.round((c.factores.reduce((a, f) => a + f.calif, 0) / c.factores.length) * 10) / 10;
+const color = (s: number) => (s >= 9 ? "#2ec4b6" : s >= 7 ? "#ffb703" : "#ff6b4a");
+const ICON: Record<string, string> = {
+  costo: '<circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 17c-2-2-10-3-11 2s12 4 11 10-10 4-12 1M24 11v26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+  limpieza: '<path d="M24 4l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="currentColor"/><path d="M39 31l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="currentColor"/>',
+  seguridad: '<path d="M24 4l17 6v12c0 11-7 19-17 22C14 41 7 33 7 22V10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M16 24l6 6 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  vista: '<path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="currentColor"/>',
+  gente: '<circle cx="16" cy="15" r="6" fill="currentColor"/><circle cx="33" cy="15" r="6" fill="currentColor"/><path d="M5 40c0-9 5-14 11-14s11 5 11 14M22 40c0-9 5-14 11-14s11 5 11 14" fill="none" stroke="currentColor" stroke-width="4"/>',
+  viaje: '<path d="M6 30l4-12c1-3 3-4 6-4h16c3 0 5 1 6 4l4 12v8H6z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="14" cy="38" r="4" fill="currentColor"/><circle cx="34" cy="38" r="4" fill="currentColor"/>',
+  agua: '<path d="M24 5C17 16 11 23 11 30a13 13 0 0026 0c0-7-6-14-13-25z" fill="none" stroke="currentColor" stroke-width="4"/>',
+  camino: '<path d="M4 42L18 16l8 12 6-8 12 22z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',
+};
+---
+<section id="calificacion" class="cal" aria-label={`Calificación RickNómada de ${lugar}`} data-evento="calificacion">
+  <p class="k"><span>Calificación RickNómada</span><span>N° {c.n}</span></p>
+  <ul>
+    {c.factores.map(f => (
+      <li>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" set:html={ICON[f.icono] ?? ICON.vista} /></span>
+        <span class="nom">{f.nombre}{f.nota && <small>{f.nota}</small>}</span>
+        <span class="pts" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i style={i < f.calif ? `background:${color(f.calif)}` : undefined} />)}</span>
+        <b>{f.calif}<span class="sr">de 10</span></b>
+      </li>
+    ))}
+  </ul>
+  <div class="pie">
+    <div class="tot"><strong>{total.toFixed(1)}</strong><span>de 10</span></div>
+    <div>
+      <p class="vk">Veredicto</p>
+      <p class="ver">{c.veredicto}</p>
+    </div>
+  </div>
+  {c.tips.length > 0 && (
+    <div class="tips">
+      <p class="vk">Tips de Rick</p>
+      <ul>{c.tips.map(t => <li>{t}</li>)}</ul>
+    </div>
+  )}
+  {c.fecha && <p class="fe">Calificado el {c.fecha}. Es mi opinión de ese día: tú dime cuánto le das.</p>}
+</section>
+<style>
+  .cal { border-radius: 22px; padding: 1.3rem 1.4rem 1.2rem; margin: 0 0 2rem; background: #0b1020; color: #fff; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 40px -20px rgba(0,0,0,.5); }
+  .k { display: flex; justify-content: space-between; margin: 0 0 .6rem; font: 700 13px/1 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #ffd60a; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 30px 1fr auto 34px; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px dashed rgba(255,255,255,.12); }
+  .ic { color: #fff; } .ic svg { width: 24px; height: 24px; display: block; }
+  .nom { font-weight: 800; font-size: 16px; letter-spacing: .02em; display: flex; flex-direction: column; line-height: 1.15; }
+  .nom small { font-weight: 500; font-size: 13px; color: #b9c1d6; letter-spacing: 0; }
+  .pts { display: flex; gap: 4px; } .pts i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  b { font-family: var(--font-titulo); font-size: 24px; text-align: right; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pie { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .tot { flex: none; width: 92px; height: 92px; border-radius: 50%; background: #ffd60a; color: #0b1020; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(255,214,10,.45); }
+  .tot strong { font-family: var(--font-titulo); font-size: 40px; line-height: .9; } .tot span { font: 700 11px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .vk { margin: 0; font: 700 12px ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #ff8fa3; }
+  .ver { margin: .15rem 0 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .tips { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.12); }
+  .tips li { display: block; border: 0; padding: .25rem 0 .25rem 1.4rem; position: relative; font-size: 15px; color: #e6e9f2; }
+  .tips li::before { content: "✓"; position: absolute; left: 0; color: #2ec4b6; font-weight: 800; }
+  .fe { margin: .8rem 0 0; font-size: 13px; color: #9aa3b8; }
+  @media (max-width: 420px) { li { grid-template-columns: 26px 1fr auto 30px; gap: .45rem; } .pts { gap: 3px; } .pts i { width: 7px; height: 7px; } }
+</style>

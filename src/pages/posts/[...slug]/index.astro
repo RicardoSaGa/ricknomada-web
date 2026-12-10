@@ -23,6 +23,7 @@ import Apoyo from "@/components/Apoyo.astro";
 import VideoYT from "@/components/VideoYT.astro";
 import Tarjeta from "@/components/Tarjeta.astro";
 import Nieve from "@/components/Nieve.astro";
+import Calificacion from "@/components/Calificacion.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -78,7 +79,7 @@ const {
   modDatetime,
   timezone,
   tags,
-  portada, portadaAlt, galeria, nieve, tipo, fuentes, credito, municipio, comoLlegar, costo, horario, tiempo, dificultad, mapa, video, cerca,
+  portada, portadaAlt, galeria, nieve, tipo, fuentes, credito, municipio, comoLlegar, costo, horario, tiempo, dificultad, mapa, video, cerca, calificacion,
 } = post.data;
 const ficha = [
   ["Dónde", municipio], ["Cómo llegar", comoLlegar], ["Cuánto cuesta", costo],
@@ -143,6 +144,8 @@ const ogImage = ogImageUrl
           {mapa && <a class="mapa" href={mapa} target="_blank" rel="noopener">Abrir en Google Maps →</a>}
         </aside>
       )}
+
+      {calificacion && <Calificacion c={calificacion} lugar={title} />}
 
       <article id="article" class="app-prose max-w-app">
         <Content />

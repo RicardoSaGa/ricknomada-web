@@ -38,6 +38,16 @@ const posts = defineCollection({
       dificultad: z.string().optional(),
       mapa: z.string().optional(),
       video: z.object({ id: z.string(), titulo: z.string() }).optional(),
+      // Calificación RickNómada (tarjeta de los videos, desde 9 dic 2026)
+      calificacion: z
+        .object({
+          n: z.string(),
+          factores: z.array(z.object({ icono: z.string(), nombre: z.string(), calif: z.number().min(0).max(10), nota: z.string().optional() })),
+          veredicto: z.string(),
+          tips: z.array(z.string()).default([]),
+          fecha: z.string().optional(),
+        })
+        .optional(),
       cerca: z
         .array(z.object({ nombre: z.string(), tipo: z.string(), nota: z.string().optional(), url: z.string().optional(), patrocinado: z.boolean().optional() }))
         .default([]),
