@@ -1,37 +1,69 @@
 ---
-title: "El Bañito: las aguas termales GRATIS de Santiago, Nuevo León (cómo llegar y qué saber)"
-description: "Fui a El Bañito, en Los Canelos, Santiago: cómo llegar desde Monterrey (en carro o en camión), cuánto cuesta (nada), qué tan caliente está el agua y qué revisar antes de ir después de la creciente de La Boca."
+title: 'El Bañito: las aguas termales GRATIS de Santiago, Nuevo León (cómo llegar y qué saber)'
+description: 'Fui a El Bañito, en Los Canelos, Santiago: cómo llegar desde Monterrey (en carro o en camión), cuánto cuesta (nada), qué tan caliente está el agua y qué revisar antes de ir después de la creciente de La Boca.'
+tipo: lugar
 pubDatetime: 2026-12-09T19:45:00-06:00
-draft: true
-tags: ["aguas-termales", "santiago", "gratis", "agua"]
+modDatetime: ''
+draft: false
+featured: false
+nieve: false
+tags:
+  - aguas-termales
+  - santiago
+  - gratis
+  - agua
 portada: ../../assets/rutas/el-banito/01.jpg
-portadaAlt: "Las piletas de El Bañito vistas desde el dron, con Ricardo flotando en la pileta redonda"
-municipio: "Los Canelos, Santiago, N.L."
-comoLlegar: "Carretera Nacional hasta Los Cavazos (Santiago), vuelta en la Carretera a La Cortina rumbo a la presa La Boca y Los Canelos; la entrada está antes de la curva de la Cueva de los Murciélagos. En Google Maps: \"El Bañito Aguas Termales\"."
-costo: "Gratis"
-horario: "No tiene horario en sí: es un lugar abierto. Mejor de día y temprano"
-tiempo: "Unos 36 km del centro de Monterrey; plan de medio día"
-dificultad: "Fácil: se llega en vehículo y se camina poco. Piedras mojadas resbalosas"
-mapa: "https://www.google.com/maps/search/?api=1&query=El+Ba%C3%B1ito+Aguas+Termales+Los+Canelos+Santiago+Nuevo+Leon"
-video: { id: "Bl699VBJMuo", titulo: "Regresé a las aguas termales gratis de El Bañito ¿Siguen abandonadas?" }
-cerca:
-  - { nombre: "Cueva de los Murciélagos", tipo: "Cueva", nota: "Está en la misma carretera, una curva más adelante." }
-  - { nombre: "Cascada El Chipitín", tipo: "Cascada", nota: "También en Santiago, saliendo desde Puerto Genovevo.", url: "/posts/cascada-chipitin/" }
+portadaAlt: Las piletas de El Bañito vistas desde el dron, con Ricardo flotando en la pileta redonda
+credito: null
+municipio: Los Canelos, Santiago, N.L.
+comoLlegar: 'Carretera Nacional hasta Los Cavazos (Santiago), vuelta en la Carretera a La Cortina rumbo a la presa La Boca y Los Canelos; la entrada está antes de la curva de la Cueva de los Murciélagos. En Google Maps: "El Bañito Aguas Termales".'
+costo: Gratis
+horario: 'No tiene horario en sí: es un lugar abierto. Mejor de día y temprano'
+tiempo: Unos 36 km del centro de Monterrey; plan de medio día
+dificultad: 'Fácil: se llega en vehículo y se camina poco. Piedras mojadas resbalosas'
+mapa: https://www.google.com/maps/search/?api=1&query=El+Ba%C3%B1ito+Aguas+Termales+Los+Canelos+Santiago+Nuevo+Leon
+video:
+  id: Bl699VBJMuo
+  titulo: Regresé a las aguas termales gratis de El Bañito ¿Siguen abandonadas?
 galeria:
-  - { src: ../../assets/rutas/el-banito/02.jpg, alt: "Ricardo nadando en la pileta redonda de El Bañito, vista desde arriba con el dron" }
-  - { src: ../../assets/rutas/el-banito/03.jpg, alt: "La pileta redonda de agua clara junto a la pileta grande con escalones" }
-  - { src: ../../assets/rutas/el-banito/04.jpg, alt: "Las piletas de El Bañito en forma de flor, con un árbol en medio y el monte alrededor" }
-  - { src: ../../assets/rutas/el-banito/05.jpg, alt: "Vista general desde el dron: las piletas termales a un lado del río" }
-  - { src: ../../assets/rutas/el-banito/06.jpg, alt: "El río junto a El Bañito, con una caída de agua entre las rocas y el borde de una pileta abajo" }
+  - src: ../../assets/rutas/el-banito/02.jpg
+    alt: Ricardo nadando en la pileta redonda de El Bañito, vista desde arriba con el dron
+  - src: ../../assets/rutas/el-banito/03.jpg
+    alt: La pileta redonda de agua clara junto a la pileta grande con escalones
+  - src: ../../assets/rutas/el-banito/04.jpg
+    alt: Las piletas de El Bañito en forma de flor, con un árbol en medio y el monte alrededor
+  - src: ../../assets/rutas/el-banito/05.jpg
+    alt: 'Vista general desde el dron: las piletas termales a un lado del río'
+  - src: ../../assets/rutas/el-banito/06.jpg
+    alt: El río junto a El Bañito, con una caída de agua entre las rocas y el borde de una pileta abajo
 fuentes:
-  - { nombre: "POSTA — Semana Santa 2025: descubre el parque El Bañito en Santiago (26 mar 2025)", url: "https://www.posta.com.mx/nuevo-leon/semana-santa-2025-descubre-el-parque-el-banito-en-santiago/vl2016966" }
-  - { nombre: "Tus Buenas Noticias — Aguas termales en Nuevo León: ubicaciones y costos (15 ene 2025)", url: "https://www.tusbuenasnoticias.com/amp/noticias/turismo/2025/01/15/40524-aguas-termales-en-nuevo-leon-ubicaciones-y-costos" }
-  - { nombre: "ABC Noticias — 5 sitios de aguas termales cerca de Monterrey (16 ene 2025)", url: "https://abcnoticias.mx/tendencia/2025/1/16/sitios-de-aguas-termales-cerca-de-monterrey-para-relajarte-237333.html" }
-  - { nombre: "ABC Noticias — Santiago asegura que las aguas termales están en óptimas condiciones (17 feb 2025)", url: "https://admin.abcnoticias.editor80.com/temas/aguas-termales-el-banito-25461.html" }
-  - { nombre: "UnoTV — Presa La Boca: desfogue con seis compuertas (17 oct 2026)", url: "https://www.unotv.com/estados/nuevo-leon/presa-la-boca-nuevo-leon-desfogue-seis-compuertas-lluvias/" }
-  - { nombre: "ABC Noticias — Cierran compuerta de la Presa La Boca tras 14 horas de desfogue (15 nov 2026)", url: "https://abcnoticias.mx/local/2026/11/15/cierran-compuerta-de-la-presa-la-boca-tras-14-horas-de-desfogue-295560.html" }
-  - { nombre: "POSTA — Cómo llegar a la Cueva de los Murciélagos desde Monterrey en transporte público", url: "https://www.posta.com.mx/nuevoleon/descubre-como-llegar-a-la-cueva-de-los-murcielagos-desde-monterrey-en-transporte-publico/vl1767269" }
-  - { nombre: "adn40 — Termas de San Joaquín: precio y horario (19 jul 2026)", url: "https://www.adn40.mx/mexico/2026-07-19/las-aguas-termales-a-70-km-de-monterrey-donde-tambien-puedes-ver-las-estrellas-este-es-el-valor-de-la-entrada-y-el-mejor-horario-para-ir/" }
+  - nombre: 'POSTA — Semana Santa 2025: descubre el parque El Bañito en Santiago (26 mar 2025)'
+    url: https://www.posta.com.mx/nuevo-leon/semana-santa-2025-descubre-el-parque-el-banito-en-santiago/vl2016966
+  - nombre: 'Tus Buenas Noticias — Aguas termales en Nuevo León: ubicaciones y costos (15 ene 2025)'
+    url: https://www.tusbuenasnoticias.com/amp/noticias/turismo/2025/01/15/40524-aguas-termales-en-nuevo-leon-ubicaciones-y-costos
+  - nombre: ABC Noticias — 5 sitios de aguas termales cerca de Monterrey (16 ene 2025)
+    url: https://abcnoticias.mx/tendencia/2025/1/16/sitios-de-aguas-termales-cerca-de-monterrey-para-relajarte-237333.html
+  - nombre: ABC Noticias — Santiago asegura que las aguas termales están en óptimas condiciones (17 feb 2025)
+    url: https://admin.abcnoticias.editor80.com/temas/aguas-termales-el-banito-25461.html
+  - nombre: 'UnoTV — Presa La Boca: desfogue con seis compuertas (17 oct 2026)'
+    url: https://www.unotv.com/estados/nuevo-leon/presa-la-boca-nuevo-leon-desfogue-seis-compuertas-lluvias/
+  - nombre: ABC Noticias — Cierran compuerta de la Presa La Boca tras 14 horas de desfogue (15 nov 2026)
+    url: https://abcnoticias.mx/local/2026/11/15/cierran-compuerta-de-la-presa-la-boca-tras-14-horas-de-desfogue-295560.html
+  - nombre: POSTA — Cómo llegar a la Cueva de los Murciélagos desde Monterrey en transporte público
+    url: https://www.posta.com.mx/nuevoleon/descubre-como-llegar-a-la-cueva-de-los-murcielagos-desde-monterrey-en-transporte-publico/vl1767269
+  - nombre: 'adn40 — Termas de San Joaquín: precio y horario (19 jul 2026)'
+    url: https://www.adn40.mx/mexico/2026-07-19/las-aguas-termales-a-70-km-de-monterrey-donde-tambien-puedes-ver-las-estrellas-este-es-el-valor-de-la-entrada-y-el-mejor-horario-para-ir/
+cerca:
+  - nombre: Cueva de los Murciélagos
+    tipo: Cueva
+    nota: Está en la misma carretera, una curva más adelante.
+    url: ''
+    patrocinado: false
+  - nombre: Cascada El Chipitín
+    tipo: Cascada
+    nota: También en Santiago, saliendo desde Puerto Genovevo.
+    url: /posts/cascada-chipitin/
+    patrocinado: false
 ---
 
 En Nuevo León casi todas las aguas termales cobran. **El Bañito no.** Son unas piletas con agua calientita que brota sola de la tierra, en Los Canelos, Santiago, y la entrada es gratis.
