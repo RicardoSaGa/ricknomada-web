@@ -3,7 +3,6 @@ title: 'El Bañito: las aguas termales GRATIS de Santiago, Nuevo León (cómo ll
 description: 'Fui a El Bañito, en Los Canelos, Santiago: cómo llegar desde Monterrey (en carro o en camión), cuánto cuesta (nada), qué tan caliente está el agua y qué revisar antes de ir después de la creciente de La Boca.'
 tipo: lugar
 pubDatetime: 2026-12-09T19:45:00-06:00
-modDatetime: ''
 draft: false
 featured: false
 nieve: false
@@ -14,7 +13,6 @@ tags:
   - agua
 portada: ../../assets/rutas/el-banito/01.jpg
 portadaAlt: Las piletas de El Bañito vistas desde el dron, con Ricardo flotando en la pileta redonda
-credito: null
 municipio: Los Canelos, Santiago, N.L.
 comoLlegar: 'Carretera Nacional hasta Los Cavazos (Santiago), vuelta en la Carretera a La Cortina rumbo a la presa La Boca y Los Canelos; la entrada está antes de la curva de la Cueva de los Murciélagos. En Google Maps: "El Bañito Aguas Termales".'
 costo: Gratis
