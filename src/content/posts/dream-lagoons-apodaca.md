@@ -37,6 +37,6 @@ Los departamentos van **de dos a siete millones de pesos**, según lo publicado 
 
 Todo desde la **calle pública**, sin entrar. El dron lo volé solo donde la app lo permitió, porque la zona está relativamente cerca del aeropuerto de Monterrey.
 
-## Parte 2
+## Parte 2: ya entré
 
-Estoy viendo con un alojamiento de adentro para grabar la parte 2: **así se ve por dentro y así puedes entrar tú**. Si rentas un departamento ahí y quieres salir en el video, escríbeme (abajo está el botón).
+Ya lo logré: me hospedó **Olivo House**, un departamento de adentro. Aquí te cuento [cómo se entra, qué se puede hacer en la laguna y cómo es de noche](/posts/olivo-house-dream-lagoons-apodaca/).
