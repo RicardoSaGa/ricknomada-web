@@ -3,12 +3,12 @@ import { monetizacion } from "@/monetizacion";
 type Props = { compacto?: boolean };
 const { compacto = false } = Astro.props;
 const { apoyo, whatsapp } = monetizacion;
+// Sin botón de café (decisión de Ricardo, 10 dic 2026): solo YouTube y negocios.
 ---
 <div class:list={["apoyo", { compacto }]}>
   <p class="t">¿Te sirvió?</p>
   <p>{apoyo.nota}</p>
   <div class="bs">
-    {apoyo.url && <a class="b cafe" href={apoyo.url} target="_blank" rel="noopener">☕ {apoyo.texto}</a>}
     <a class="b yt" href="https://www.youtube.com/@ricknomada?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete en YouTube</a>
     {!compacto && whatsapp && <a class="b neg" href="/anunciate/">¿Tienes un negocio? Te grabo</a>}
   </div>
@@ -22,7 +22,6 @@ const { apoyo, whatsapp } = monetizacion;
   .compacto .t { color: #fff; }
   .bs { display: flex; flex-wrap: wrap; gap: .6rem; }
   .b { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; font-weight: 700; }
-  .cafe { background: var(--accent); color: var(--accent-foreground); }
   .yt { background: var(--foreground); color: var(--background); }
   .compacto .yt { background: #fff; color: #111; }
   .neg { border: 2px solid currentColor; }

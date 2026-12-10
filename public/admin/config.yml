@@ -161,13 +161,11 @@ collections:
                   - { name: finArticulo, label: Final del artículo, widget: string, required: false }
                   - { name: lista, label: Listas y portada, widget: string, required: false }
               - name: apoyo
-                label: Botón de apoyo / café
+                label: Caja "¿Te sirvió?"
                 widget: object
                 collapsed: true
                 fields:
-                  - { name: url, label: Link (Ko-fi, Mercado Pago…), widget: string, required: false }
-                  - { name: texto, label: Texto del botón, widget: string }
-                  - { name: nota, label: Nota, widget: text }
+                  - { name: nota, label: Texto de la caja, widget: text }
               - { name: whatsapp, label: "WhatsApp (solo números con 52)", widget: string }
               - { name: mediaKit, label: Link del media kit, widget: string }
               - name: equipo
