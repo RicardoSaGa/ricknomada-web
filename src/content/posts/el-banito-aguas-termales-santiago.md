@@ -1,17 +1,19 @@
 ---
 title: "El Bañito: las aguas termales GRATIS de Santiago, Nuevo León (cómo llegar y qué saber)"
-description: "Dónde está El Bañito, en Los Canelos, Santiago: cómo llegar, horario, cuánto cuesta (nada), qué llevar y qué revisar antes de ir después de los desfogues de la presa La Boca."
+description: "Fui a El Bañito, en Los Canelos, Santiago: cómo llegar desde Monterrey (en carro o en camión), cuánto cuesta (nada), qué tan caliente está el agua y qué revisar antes de ir después de la creciente de La Boca."
 pubDatetime: 2026-12-09T19:45:00-06:00
 draft: true
 tags: ["aguas-termales", "santiago", "gratis", "agua"]
+portada: ../../assets/rutas/el-banito/01.jpg
+portadaAlt: "Las piletas de El Bañito vistas desde el dron, con Ricardo flotando en la pileta redonda"
 municipio: "Los Canelos, Santiago, N.L."
-comoLlegar: "Por la Carretera Nacional a Santiago y de ahí a Los Canelos; la entrada está antes de la curva de la Cueva de los Murciélagos. En Google Maps: \"El Bañito Aguas Termales\"."
-costo: "Gratis (entrada libre, según el municipio y notas de 2025)"
-horario: "Todos los días, 9:00 a 19:00 (dato publicado en 2025; confírmalo antes)"
+comoLlegar: "Carretera Nacional hasta Los Cavazos (Santiago), vuelta en la Carretera a La Cortina rumbo a la presa La Boca y Los Canelos; la entrada está antes de la curva de la Cueva de los Murciélagos. En Google Maps: \"El Bañito Aguas Termales\"."
+costo: "Gratis"
+horario: "No tiene horario en sí: es un lugar abierto. Mejor de día y temprano"
 tiempo: "Unos 36 km del centro de Monterrey; plan de medio día"
 dificultad: "Fácil: se llega en vehículo y se camina poco. Piedras mojadas resbalosas"
 mapa: "https://www.google.com/maps/search/?api=1&query=El+Ba%C3%B1ito+Aguas+Termales+Los+Canelos+Santiago+Nuevo+Leon"
-video: { id: "Bl699VBJMuo", titulo: "El Bañito: aguas termales gratis en Santiago, así están hoy" }
+video: { id: "Bl699VBJMuo", titulo: "Regresé a las aguas termales gratis de El Bañito ¿Siguen abandonadas?" }
 cerca:
   - { nombre: "Cueva de los Murciélagos", tipo: "Cueva", nota: "Está en la misma carretera, una curva más adelante." }
   - { nombre: "Cascada El Chipitín", tipo: "Cascada", nota: "También en Santiago, saliendo desde Puerto Genovevo.", url: "/posts/cascada-chipitin/" }
@@ -22,6 +24,7 @@ fuentes:
   - { nombre: "ABC Noticias — Santiago asegura que las aguas termales están en óptimas condiciones (17 feb 2025)", url: "https://admin.abcnoticias.editor80.com/temas/aguas-termales-el-banito-25461.html" }
   - { nombre: "UnoTV — Presa La Boca: desfogue con seis compuertas (17 oct 2026)", url: "https://www.unotv.com/estados/nuevo-leon/presa-la-boca-nuevo-leon-desfogue-seis-compuertas-lluvias/" }
   - { nombre: "ABC Noticias — Cierran compuerta de la Presa La Boca tras 14 horas de desfogue (15 nov 2026)", url: "https://abcnoticias.mx/local/2026/11/15/cierran-compuerta-de-la-presa-la-boca-tras-14-horas-de-desfogue-295560.html" }
+  - { nombre: "POSTA — Cómo llegar a la Cueva de los Murciélagos desde Monterrey en transporte público", url: "https://www.posta.com.mx/nuevoleon/descubre-como-llegar-a-la-cueva-de-los-murcielagos-desde-monterrey-en-transporte-publico/vl1767269" }
   - { nombre: "adn40 — Termas de San Joaquín: precio y horario (19 jul 2026)", url: "https://www.adn40.mx/mexico/2026-07-19/las-aguas-termales-a-70-km-de-monterrey-donde-tambien-puedes-ver-las-estrellas-este-es-el-valor-de-la-entrada-y-el-mejor-horario-para-ir/" }
 ---
 
@@ -35,21 +38,27 @@ Es un **parque público del municipio de Santiago** con piletas de agua termal n
 
 ## Cómo llegar
 
-1. Desde Monterrey toma la **Carretera Nacional hacia Santiago**.
-2. De ahí sigue hacia **Los Canelos** (pon "El Bañito Aguas Termales" en Google Maps). Son unos **36 km desde el centro de Monterrey**.
-3. La entrada está **antes de la curva de la Cueva de los Murciélagos**, donde hay una caseta. En Google Maps aparece como **"El Bañito Aguas Termales"**.
-4. Yo llegué en moto. Antes se podía llegar en vehículo casi hasta las piletas; si la brecha está dañada, deja el carro donde esté firme y camina el último tramo.
+Son unos **36 km desde el centro de Monterrey**. En Google Maps búscalo como **"El Bañito Aguas Termales"**.
+
+**En carro o moto:**
+
+1. Toma la **Carretera Nacional** hacia Santiago hasta **Los Cavazos**.
+2. Ahí da vuelta en la **Carretera a La Cortina**, el camino que va hacia la presa La Boca y la Cueva de los Murciélagos.
+3. Sigue hasta **Los Canelos**. La entrada a El Bañito está **antes de la curva de la Cueva de los Murciélagos**, donde está la caseta abandonada.
+4. Yo llegué en moto. Si la brecha está dañada por la creciente, deja el vehículo donde esté firme y camina el último tramo.
+
+**En camión:** desde la estación **Santa Lucía** (Línea 3 del Metro) o por la calle Santiago Tapia en el centro de Monterrey salen los camiones **Azules y Amarillos** o **Álamo** a Los Cavazos (unos $30 y 1.5 horas, según POSTA). De Los Cavazos al Bañito ya no hay camión: taxi local o app, unos $70–120 hasta la zona de la cueva.
 
 ## Cuánto cuesta y horario
 
-- **Entrada: gratis.** Así lo publicaron el municipio y varios medios en 2025.
-- **Horario:** todos los días de **9:00 a 19:00** (dato publicado en 2025). Como es un parque municipal, puede cambiar: revisa la página de Facebook del municipio de Santiago antes de salir.
+- **Entrada: gratis.** No hay quien te cobre.
+- **Horario:** no tiene horario en sí; es un lugar abierto. Ve de día: en la noche no hay luz y el camino junto al río no es para andar a oscuras.
 
 Para que te des una idea de lo que te ahorras: las **Termas de San Joaquín** cobran **$295 por adulto** (precio publicado en julio de 2026) y las de **San Gerardo, en Mina**, cobraban **$30 por adulto** en enero de 2025.
 
 ## ¿Qué tan caliente está el agua?
 
-Ni el municipio ni las notas publican una temperatura oficial, así que no te voy a inventar grados. Lo que sí: el agua **sale tibia-caliente todo el año**, y en las mañanas frías se ve el **vapor subiendo** de las piletas. Ese es el mejor momento para ir.
+Cuando fui, **sí estaba caliente**. No hay una temperatura oficial publicada y no te voy a inventar grados, pero se siente rico, sobre todo cuando afuera está fresco. En las mañanas frías se ve el **vapor subiendo** de las piletas: ese es el mejor momento para ir.
 
 Ojo: vas a ver en redes que "cura" esto o aquello. Eso no está comprobado. Ve porque se siente bien y es un plan bonito, no como tratamiento.
 
@@ -61,7 +70,7 @@ El Bañito está justo junto a ese río. Por eso:
 
 - **Antes de ir, revisa el Facebook de Protección Civil Santiago y de Conagua.** Si hay desfogue de La Boca, no vayas ese día.
 - **No cruces el río** si lleva corriente, aunque se vea bajito.
-- Fíjate en lo que dejó la creciente: ramas, piedras sueltas y, en algunos videos de otros creadores, **postes o cables caídos** cerca del agua. **Si ves un cable cerca de una pileta, no te metas** y avisa al municipio.
+- Fíjate en lo que dejó la creciente: ramas y piedras sueltas. Cuando fui, **seguía el poste de luz caído** junto a las piletas. **No lo toques, y si ves un cable cerca del agua, no te metas a esa pileta** y repórtalo al municipio.
 
 ## Qué llevar
 
