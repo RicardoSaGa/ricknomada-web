@@ -6,19 +6,22 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tarjeta from "@/components/Tarjeta.astro";
 import Anuncio from "@/components/Anuncio.astro";
-import Presentacion from "@/components/Presentacion.astro";
+import HeroReciente from "@/components/HeroReciente.astro";
 import Carrusel from "@/components/Carrusel.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { monetizacion } from "@/monetizacion";
 import sitio from "@/data/sitio.json";
 const ini = sitio.inicio;
-import heroImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/02.jpg";
 import wrappedImg from "@/assets/rutas/cerro-de-la-silla-pico-antenas/01.jpg";
 
 const posts = getSortedPosts(await getCollection("posts"));
+// Por fecha de publicación (la más nueva primero): la primera va en la presentación y las siguientes en "Lo más nuevo"
+const porFecha = [...posts].sort((a, b) => b.data.pubDatetime.getTime() - a.data.pubDatetime.getTime());
+const reciente = porFecha[0];
+const recientes = porFecha.slice(1, 11);
 const destacados = posts.filter(p => p.data.featured && p.data.tipo !== "noticia").slice(0, 8);
 const noticias = posts.filter(p => p.data.tipo === "noticia").slice(0, 8);
-const recientes = posts.filter(p => !destacados.includes(p) && p.data.tipo !== "noticia").slice(0, 10);
+const ogPortada = reciente?.data.portada?.src;
 
 const temas = [
   { t: "cerros", n: "Cerros y cumbres" },
@@ -34,13 +37,20 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
 <Layout
   title="RickNómada · Lugares de Nuevo León que vale la pena visitar"
   description="Cerros, cascadas y miradores de Nuevo León grabados con dron: cómo llegar, cuánto cuesta y qué hay. Arma tu Senderismo Wrapped 2026."
-  ogImage={heroImg.src}
+  ogImage={ogPortada}
 >
   <Header sobreFoto />
   <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "RickNómada", url: "https://ricknomada.com/", inLanguage: "es-MX", publisher: { "@type": "Organization", name: "RickNómada", sameAs: ["https://www.youtube.com/@ricknomada", "https://www.facebook.com/ricknomadamx", "https://www.tiktok.com/@ricknomada", "https://www.instagram.com/ricknomada/"] } })} />
   <main id="main-content">
-    <!-- Presentación: lo más importante del momento (se edita en el admin) -->
-    <Presentacion />
+    <!-- Presentación: la entrada más reciente (sale sola de la colección) -->
+    {reciente && <HeroReciente post={reciente} />}
+
+    {recientes.length > 0 && (
+      <Carrusel titulo="Lo más nuevo" enlace="/posts/" textoEnlace="Todas las entradas →">
+        {recientes.map(p => <Tarjeta post={p} />)}
+      </Carrusel>
+    )}
+
     <ul class="cifras max-w-sitio" aria-label="RickNómada en números">
       {ini.cifras.map(c => <li><b>{c.valor}</b><span>{c.texto}</span></li>)}
     </ul>
@@ -63,10 +73,6 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
     )}
 
     <div class="max-w-sitio ad-wrap"><Anuncio slot="lista" /></div>
-
-    <Carrusel titulo="Lo más nuevo" enlace="/posts/">
-      {recientes.map(p => <Tarjeta post={p} />)}
-    </Carrusel>
 
     <!-- Wrapped -->
     <section class="wr topo">

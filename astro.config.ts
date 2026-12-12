@@ -31,7 +31,9 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        !/\/(panel|search|archives)\/?$/.test(page),
+        !/\/(panel|search|archives)\/?$/.test(page) &&
+        !/\/(basilica|santiago)\/?$/.test(page) &&
+        !/\/tags(\/|$)/.test(page),
     }),
     inlineTocDeprecation(),
   ],
