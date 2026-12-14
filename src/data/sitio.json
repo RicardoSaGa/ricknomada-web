@@ -173,53 +173,64 @@
   "anunciate": {
     "paquetes": [
       {
-        "nombre": "A dónde ir",
-        "precio": "$1,500",
-        "descripcion": "Un TikTok de 1 minuto o más con tu lugar como plan: cómo llegar, qué hay y cuánto cuesta, con voz, subtítulos y tomas de dron.",
+        "nombre": "Producción vertical",
+        "precio": "",
+        "descripcion": "Un video vertical editado para que lo publiques en tus propias redes.",
         "incluye": [
-          "TikTok “a dónde ir”",
-          "El mismo video como Reel en Facebook e Instagram",
-          "Tu lugar en “Dónde comer y dormir cerca” en la página",
-          "Reporte con capturas a 7 días"
+          "Video de 20 a 60 segundos",
+          "Una revisión para corregir datos",
+          "Uso orgánico en tus cuentas",
+          "No se publica en RickNómada"
+        ],
+        "destacado": false
+      },
+      {
+        "nombre": "A dónde ir",
+        "precio": "",
+        "descripcion": "Tu lugar contado como plan en mis redes: cómo llegar, qué hay y cómo se vive.",
+        "incluye": [
+          "Video de experiencia de ~1 minuto en TikTok",
+          "Adaptación para Facebook e Instagram",
+          "Publicación de fotos si hay material y encaja",
+          "Reporte con resultados reales a 7 días"
         ],
         "destacado": false
       },
       {
         "nombre": "Protagonista",
-        "precio": "$3,500",
-        "descripcion": "Un episodio de YouTube con tu lugar como protagonista, más los cortos para redes.",
+        "precio": "",
+        "descripcion": "Tu lugar como centro de un episodio, cuando la historia da para un video largo.",
         "incluye": [
           "Video largo en YouTube",
-          "3 Shorts y Reels",
-          "TikTok “a dónde ir”",
-          "Artículo propio en la página con tu link",
+          "TikTok de experiencia",
+          "Dos cortos adaptados",
           "Reporte a 7 y 30 días"
         ],
         "destacado": true
       },
       {
         "nombre": "A tu medida",
-        "precio": "Cotiza",
-        "descripcion": "Temporadas, eventos o varios lugares. Me cuentas qué necesitas y lo armamos.",
+        "precio": "",
+        "descripcion": "Temporadas, eventos, varios lugares o material para tus anuncios.",
         "incluye": [
-          "Lo que necesites",
-          "Se puede empezar con un canje"
+          "Dron (donde se pueda volar), tomas crudas, artículo o recorrido 360: se cotizan aparte",
+          "Uso en anuncios y exclusividad: se cotizan aparte"
         ],
         "destacado": false
       }
     ],
     "cifras": [
       {
-        "valor": "3.6 M",
-        "texto": "vistas en el último mes entre Facebook, TikTok y YouTube"
+        "valor": "3.7 M",
+        "texto": "vistas en 28 días entre Facebook, TikTok y YouTube (al 7 dic 2026)"
       },
       {
-        "valor": "99.6%",
-        "texto": "de las vistas de Facebook son de gente que todavía no me seguía"
+        "valor": "99.5%",
+        "texto": "de las vistas de Facebook fueron de gente que todavía no me seguía (28 días al 7 dic)"
       },
       {
-        "valor": "97%",
-        "texto": "de México, sobre todo Monterrey, Guadalupe, Apodaca, García y Santa Catarina"
+        "valor": "96%",
+        "texto": "de las vistas de TikTok llegaron por “Para ti” (28 días al 7 dic)"
       }
     ]
   }
