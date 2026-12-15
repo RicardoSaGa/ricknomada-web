@@ -10,6 +10,7 @@ portadaAlt: "Presa La Boca en Santiago con la sierra al fondo"
 credito: { autor: "ProtoplasmaKid (Wikimedia Commons)", licencia: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Presa_La_Boca,_Santiago,_Nuevo_Le%C3%B3n,_M%C3%A9xico_-_2.jpg" }
 municipio: "Santiago, Linares y China, N.L."
 galeria:
+  - { src: ../../assets/rutas/presas-nuevo-leon/04_la_boca_2024.jpg, alt: "El malecón de la Presa La Boca con el agua cubriendo los postes, en noviembre de 2024 (foto: RickNómada)" }
   - { src: ../../assets/rutas/presas-nuevo-leon/02.jpg, alt: "Orilla de la Presa La Boca con patos y la sierra de Santiago (foto: ProtoplasmaKid, CC BY-SA 4.0)" }
   - { src: ../../assets/rutas/presas-nuevo-leon/03.jpg, alt: "Malecón de la Presa La Boca, en Santiago (foto: ProtoplasmaKid, CC BY-SA 4.0)" }
 fuentes:

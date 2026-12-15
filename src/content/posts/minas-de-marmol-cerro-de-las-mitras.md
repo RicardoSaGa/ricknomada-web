@@ -4,6 +4,15 @@ description: "Subí a las minas de mármol abandonadas del Cerro de las Mitras: 
 pubDatetime: 2026-12-11T19:40:00-06:00
 draft: true
 tags: ["cerros", "santa-catarina", "miradores", "dron"]
+portada: ../../assets/rutas/minas-de-marmol-mitras/01.jpg
+portadaAlt: "Ricardo sentado en la boca de la mina de mármol del Cerro de las Mitras"
+galeria:
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/02.jpg, alt: "La zanja de la mina de mármol cortando la ladera del Cerro de las Mitras, vista desde el dron" }
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/03.jpg, alt: "Monterrey y Santa Catarina desde la ladera del Cerro de las Mitras, con nubes bajas" }
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/04.jpg, alt: "El mirador de medio camino: una roca plana donde paré a comer" }
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/05.jpg, alt: "Ricardo trepando por la grieta de la mina" }
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/06.jpg, alt: "El dron alejándose del mirador sobre la ladera" }
+  - { src: ../../assets/rutas/minas-de-marmol-mitras/07.jpg, alt: "La ladera del cerro y la ciudad al fondo" }
 municipio: "Santa Catarina, N.L."
 comoLlegar: "La ruta arranca en la colonia al pie del cerro. No te estaciones hasta arriba porque pasa la grúa: deja el carro unas cuadras más abajo y empieza a pie."
 costo: "No me cobraron entrada (es cerro abierto)"

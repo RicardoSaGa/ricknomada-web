@@ -6,6 +6,16 @@ featured: false
 tags: ["miradores", "gratis", "monterrey", "dron"]
 portada: ../../assets/rutas/loma-larga-mirador-cristal/01.jpg
 portadaAlt: "La Virgen de la Loma Larga y el mirador sobre Monterrey"
+galeria:
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/02.jpg, alt: "La Virgen de la Loma Larga con los edificios de San Pedro y Monterrey detrás" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/03.jpg, alt: "El mirador con piso de cristal visto de cerca" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/04.jpg, alt: "La Virgen y el mirador vistos desde el dron, con la ciudad al fondo" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/05.jpg, alt: "La cruz en construcción junto al mirador, con grúa" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/06.jpg, alt: "La Virgen, el mirador y la cruz en la cima de la Loma Larga" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/07.jpg, alt: "El camino de la colonia Independencia que sube hasta la cruz" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/08.jpg, alt: "Las casas de colores de la Independencia en la ladera de la Loma Larga" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/09.jpg, alt: "La Independencia desde arriba: casas pintadas de verde, azul y rosa" }
+  - { src: ../../assets/rutas/loma-larga-mirador-cristal/10.jpg, alt: "La cruz y la ciudad vistas desde el dron" }
 municipio: "Monterrey, N.L."
 comoLlegar: "Desde el centro, por Pino Suárez y subiendo por Querétaro hasta Oaxaca y Laguna de Tamiagua, donde empiezan las escaleras"
 costo: "Gratis"
