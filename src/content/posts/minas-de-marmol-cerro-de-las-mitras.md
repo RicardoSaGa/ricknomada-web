@@ -1,8 +1,8 @@
 ---
 title: "Minas de mármol del Cerro de las Mitras: cómo llegar caminando en Santa Catarina"
 description: "Subí a las minas de mármol abandonadas del Cerro de las Mitras: dónde dejar el carro, por dónde se va, el mirador de medio camino y por qué la bajada es lo difícil."
-pubDatetime: 2026-12-11T19:40:00-06:00
-draft: true
+pubDatetime: 2026-12-15T01:00:00-06:00
+draft: false
 tags: ["cerros", "santa-catarina", "miradores", "dron"]
 portada: ../../assets/rutas/minas-de-marmol-mitras/01.jpg
 portadaAlt: "Ricardo sentado en la boca de la mina de mármol del Cerro de las Mitras"
