@@ -2,12 +2,21 @@
 title: "¿Va a nevar en Chipinque en 2027? Lo que dicen los datos (y mi apuesta)"
 description: "El Niño muy fuerte, 56 frentes fríos y el historial de nieve en Chipinque desde 2021. Qué tan probable es ver nieve, aguanieve o escarcha este invierno y cómo saber qué día subir."
 pubDatetime: 2026-12-16T09:00:00-06:00
-draft: true
 tipo: noticia
 featured: false
 nieve: true
 tags: ["noticias", "cerros", "madrugada", "san-pedro"]
 municipio: "San Pedro Garza García"
+portada: ../../assets/rutas/nieve-chipinque/02.jpg
+portadaAlt: "Las letras de Chipinque con los árboles cubiertos de escarcha y neblina"
+galeria:
+  - { src: ../../assets/rutas/nieve-chipinque/01.jpg, alt: "Pino cubierto de escarcha en Chipinque con la sierra en la neblina" }
+  - { src: ../../assets/rutas/nieve-chipinque/03.jpg, alt: "De cerca: hielo formado sobre las hojas de un árbol en Chipinque" }
+  - { src: ../../assets/rutas/nieve-chipinque/04.jpg, alt: "Pino con las agujas congeladas entre la neblina" }
+  - { src: ../../assets/rutas/nieve-chipinque/05.jpg, alt: "Yo en el camino de Chipinque con los árboles blancos de escarcha" }
+  - { src: ../../assets/rutas/nieve-chipinque/06.jpg, alt: "Letrero de veredas de Chipinque rodeado de bosque congelado" }
+  - { src: ../../assets/rutas/nieve-chipinque/08.jpg, alt: "Vereda de Chipinque entre árboles con escarcha y neblina" }
+  - { src: ../../assets/rutas/nieve-chipinque/07.jpg, alt: "Cuando se despejó: mar de nubes en los valles desde Chipinque" }
 fuentes:
   - { nombre: "Milenio: SMN pronostica 56 frentes fríos para 2026-2027 por El Niño (dic 2026)", url: "https://www.milenio.com/el-clima/smn-pronostica-56-frentes-frios-temporada-2026-2027-por-el-nino" }
   - { nombre: "NOAA: perspectiva de invierno dic 2026 – feb 2027", url: "https://www.noaa.gov/news-release/el-nino-looms-large-over-us-winter-outlook" }
