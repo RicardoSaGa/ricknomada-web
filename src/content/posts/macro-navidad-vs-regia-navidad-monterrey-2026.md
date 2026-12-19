@@ -3,7 +3,7 @@ title: "Macro Navidad vs Regia Navidad 2026: las 2 Navidades gratis de la Macrop
 description: "Fui a las dos Navidades gratis del centro de Monterrey en la misma noche: la Regia Navidad del Municipio en la Plaza Zaragoza y la Macro Navidad 'Polo Norteño' del Estado. Qué tiene cada una, horarios, cómo recorrerlas y mi calificación."
 tipo: lugar
 pubDatetime: 2026-12-19T15:30:00-06:00
-draft: true
+draft: false
 featured: false
 nieve: true
 tags: ["navidad", "gratis", "planes", "monterrey"]
