@@ -1,27 +1,40 @@
 ---
-title: "Un día en La Huasteca: desayuno en Café Cañón, el agua del camino y la Presa Rompepicos"
-description: "Plan de un día en La Huasteca (diciembre 2026): desayunar en Café Cañón, dentro de Base Huasteca, buscar el agua que todavía corre por el camino y terminar en la cortina de la Presa Rompepicos. Horarios, qué pedí y consejos."
+title: "Desayuné con vista al cañón, crucé el río en moto y subí la Rompepicos: un día en La Huasteca"
+description: "Plan de un día en La Huasteca (diciembre 2026): desayunar en Café Cañón dentro de Base Huasteca, el agua que todavía corre en el camino y la escalera marina de la Presa Rompepicos. Horarios, qué pedí, fotos y consejos."
 pubDatetime: 2026-12-18T19:30:00-06:00
-draft: true
+draft: false
 featured: false
 tags: ["la-huasteca", "santa-catarina", "planes", "presas", "moto", "miradores"]
-portada: ../../assets/rutas/presa-rompepicos/06.jpg
-portadaAlt: "Ricardo en su moto junto al muro naranja de la Presa Rompepicos, al fondo de La Huasteca"
+portada: ../../assets/rutas/huasteca-cafe-canon/moto-agua.jpg
+portadaAlt: "Moto cruzando el agua del río sobre el camino de La Huasteca, con los cerros del cañón al fondo"
 municipio: "La Huasteca, Santa Catarina"
 comoLlegar: "Entra a La Huasteca por Santa Catarina. Café Cañón está dentro de Base Huasteca, sobre la carretera a La Huasteca (en Google Maps: Base Huasteca). La Presa Rompepicos está al fondo del cañón, siguiendo el mismo camino."
-costo: "Entrada a La Huasteca: confírmala antes de ir (en 2025 el municipio anunció $60 por persona, con exenciones). El menú de Café Cañón lo pides por WhatsApp o en el lugar; a mí me invitaron"
+costo: "Entrada a La Huasteca: confírmala antes de ir (en 2025 el municipio anunció $60 por persona, con exenciones). El menú de Café Cañón lo pides por Instagram o en el lugar; a mí me invitaron"
 horario: "Café Cañón: desayuno y comida de 8:00 a 16:00; barra de café y snacks de 16:00 a 20:00 (según sus redes, al 17 dic 2026)"
 tiempo: "Medio día: 1 h de desayuno, 1 h de camino con paradas y 1–2 h en la Rompepicos"
 dificultad: "Fácil en carro o moto. La escalera marina de la cortina no es para principiantes ni para quien tiene vértigo"
 mapa: "https://www.google.com/maps/search/?api=1&query=Base+Huasteca+Santa+Catarina+Nuevo+Leon"
 galeria:
-  - { src: ../../assets/rutas/presa-rompepicos/07.jpg, alt: "Vista desde la cortina de la Rompepicos hacia el cañón y el cauce seco del río Santa Catarina" }
-  - { src: ../../assets/rutas/presa-rompepicos/02.jpg, alt: "Escalera de la cortina de la Rompepicos con el camino del cañón al fondo" }
-  - { src: ../../assets/rutas/presa-rompepicos/09.jpg, alt: "Paredes del cañón de La Huasteca vistas desde la cortina" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/hotcake-elote.jpg, alt: "Hotcake de elote de Café Cañón con nuez y tocino, junto al capuchino" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/burrito-barbacoa.jpg, alt: "Burrito de barbacoa con cebolla asada y rajas en plato de barro" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/capuchino.jpg, alt: "Capuchino con arte latte en la terraza de Café Cañón" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/vista-canon.jpg, alt: "Vista de los cerros de La Huasteca desde la entrada de Base Huasteca" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/terraza-cafe-canon.jpg, alt: "Terraza de Café Cañón con el cañón de La Huasteca de fondo" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/maria.jpg, alt: "María, la perrita de Base Huasteca, con su suéter rojo" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/pasto-base-huasteca.jpg, alt: "Área de pasto de Base Huasteca rodeada de cerros" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/regalos-navidad.jpg, alt: "Adornos navideños gigantes en Base Huasteca" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cruce-agua.jpg, alt: "Moto cruzando el agua sobre el camino de La Huasteca" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/agua-camino.jpg, alt: "El agua del río corriendo sobre la carretera de La Huasteca" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cauce-seco-dron.jpg, alt: "Cauce seco del río Santa Catarina visto desde el dron" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cortina-dron.jpg, alt: "Cortina de la Presa Rompepicos entre las paredes del cañón, vista desde el dron" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/jaula-escalera.jpg, alt: "La escalera marina con jaula pegada a la cortina de la Rompepicos" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/escalera-abajo.jpg, alt: "Vista hacia abajo de la escalera marina de la Rompepicos" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/vista-arriba.jpg, alt: "Vista del cañón y el cauce seco desde arriba de la cortina" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/corona-dron.jpg, alt: "Persona caminando sobre la corona de la Presa Rompepicos, vista desde el dron" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cenital-dron.jpg, alt: "Toma cenital del vertedor de la Presa Rompepicos" }
 fuentes:
-  - { nombre: "Base Huasteca — sitio oficial (campamento dentro del Parque Nacional Cumbres, Café Cañón)", url: "https://www.basehuasteca.mx/" }
+  - { nombre: "Base Huasteca — sitio oficial (Café Cañón, actividades)", url: "https://www.basehuasteca.mx/" }
   - { nombre: "Café Cañón en Instagram (@cafedelabase): horarios y menú", url: "https://www.instagram.com/cafedelabase/" }
-  - { nombre: "RCC Dams — Rompepicos en Corral de Palmas: cortina de 109 m, terminada en 2004", url: "https://rccdams.co.uk/dams/rompepicos-en-corral-des-palmas/" }
   - { nombre: "Posta (jun 2025): cobro de $60 por persona en La Huasteca", url: "https://www.posta.com.mx/nuevo-leon/victor-perez-cuestiona-tarifa-en-la-huasteca-pide-acceso-libre-y-servicios/vl2056170" }
 ---
 
@@ -40,7 +53,7 @@ Lo que más me gustó:
 - **La vista.** Desde la terraza ves los cerros de La Huasteca de frente. Comer con eso enfrente no es lo mismo que en un café de la ciudad.
 - **Aceptan mascotas.** Y la anfitriona de la casa es María, una perrita a la que le falta una patita y que se pasea entre las mesas como dueña del lugar.
 - **El ambiente navideño.** En diciembre tienen adornos por toda la terraza y un calentador para cuando pega el frío.
-- **Lo que pedimos:** un **burrito de barbacoa**, un **hotcake de elote** y café.
+- **Lo que pedimos:** un **burrito de barbacoa** (con cebolla asada y rajas), un **hotcake de elote** con nuez y tocino, y un capuchino.
 
 Base Huasteca también tiene un área de pasto donde dan clases al aire libre (yoga, pilates), un anfiteatro donde hacen proyecciones en la noche y zona para acampar. Si vas con calma, date una vuelta antes de irte.
 
@@ -51,7 +64,7 @@ Base Huasteca también tiene un área de pasto donde dan clases al aire libre (y
 | Desayuno y comida | 8:00 a 16:00 |
 | Barra de café y snacks | 16:00 a 20:00 |
 
-Para el menú con precios, escríbeles por Instagram (@cafedelabase) o por WhatsApp antes de ir. Mi calificación para el café: **10**, por la vista, la comida y el trato.
+Para el menú con precios, escríbeles por Instagram (@cafedelabase) antes de ir. Mi calificación para el café: **10**, por la vista, la comida y el trato.
 
 ## Parada 2: buscar el agua del camino
 
@@ -65,7 +78,7 @@ El charco donde me bañé en julio de 2025 sigue ahí, y hasta se veía más lim
 
 ## Parada 3: la Presa Rompepicos
 
-Al fondo del camino aparece la cortina de la **Presa Rompepicos** (su nombre oficial es Corral de Palmas): una pared de concreto de **109 metros de alto**, terminada en 2004.
+Al fondo del camino aparece la cortina de la **Presa Rompepicos** (su nombre oficial es Corral de Palmas): una pared de concreto gigante entre las paredes del cañón, terminada en 2004.
 
 Casi siempre la vas a ver seca, y eso es lo normal. No la hicieron para guardar agua para la ciudad, sino para **frenar las crecidas** del río Santa Catarina cuando llegan los huracanes y soltar el agua poco a poco. En este otro artículo te conté [la historia completa de la Rompepicos y por qué casi nunca tiene agua](/posts/presa-rompepicos-la-huasteca/).
 
@@ -89,6 +102,6 @@ Esta vez me subí por la **escalera marina** de la cortina, y te soy honesto: me
 
 ## Mi calificación del día
 
-Café con vista, agua que todavía corre en el camino y una presa de 109 metros al final: para mí, el día completo se lleva un **10**.
+Café con vista, agua que todavía corre en el camino y una presa gigante al final: para mí, el día completo se lleva un **10**.
 
 Y tú, ¿te subirías por esa escalera? Cuéntame en Facebook, o si ya fuiste a Café Cañón, dime qué pediste.

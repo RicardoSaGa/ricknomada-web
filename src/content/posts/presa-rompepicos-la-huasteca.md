@@ -23,6 +23,10 @@ galeria:
   - { src: ../../assets/rutas/presa-rompepicos/08.jpg, alt: "Base de la cortina con las capas del concreto" }
   - { src: ../../assets/rutas/presa-rompepicos/05.jpg, alt: "Puerta oscura entre los escalones de la cortina, parece cueva" }
   - { src: ../../assets/rutas/presa-rompepicos/06.jpg, alt: "Ricardo en su moto junto al muro naranja de la presa" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/jaula-escalera.jpg, alt: "La escalera marina con jaula pegada a la cortina (16 dic 2026)" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/escalera-abajo.jpg, alt: "Vista hacia abajo de la escalera marina de la cortina" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cortina-dron.jpg, alt: "La cortina de la Rompepicos entre las paredes del cañón, vista desde el dron" }
+  - { src: ../../assets/rutas/huasteca-cafe-canon/cenital-dron.jpg, alt: "Toma cenital del vertedor de la presa" }
 ---
 
 Es la presa más impresionante cerca de Monterrey… y **casi nunca tiene agua**. El 8 de diciembre de 2026 me fui en la moto hasta el fondo de La Huasteca para subirme a la cortina de la **Presa Rompepicos**, y desde arriba se ve todo el cañón.
@@ -56,6 +60,10 @@ Si de camino quieres otra parada, en La Huasteca está [La Rayita](/posts/la-ray
 - **La vista del cañón**: desde la cortina se ven las paredes de roca y el cauce seco perdiéndose entre los cerros. Con el sol de la mañana se ve increíble.
 - **La altura**: asómate (con cuidado) a las escaleras y vas a entender el tamaño de la obra.
 - **La puerta que parece cueva**: abajo, entre los escalones de la cortina, hay una entrada oscura. No sé a dónde lleva y no me metí. Si tú sabes, cuéntame.
+
+## Actualización: regresé y subí por la escalera marina (16 dic 2026)
+
+Regresé una semana después y esta vez me subí por la **escalera marina** pegada a la cortina. Me dio vértigo, no te voy a mentir: si subes, ve con las dos manos libres y sin voltear para atrás. En el camino todavía corría agua sobre la carretera. Te conté el día completo (con el desayuno en Café Cañón) en [un día en La Huasteca: café, el agua del camino y la Rompepicos](/posts/huasteca-cafe-canon-rompepicos/).
 
 ## Consejos
 
