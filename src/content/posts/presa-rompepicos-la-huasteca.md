@@ -9,6 +9,7 @@ municipio: "La Huasteca, Santa Catarina"
 comoLlegar: "Entra al Parque La Huasteca por Santa Catarina y sigue el camino del cañón hasta el fondo; la cortina se ve desde la carretera."
 tiempo: "Un rato arriba de la cortina; súmale el camino por todo el cañón"
 dificultad: "Fácil: se llega en carro o moto. Hay escaleras y orillas altas"
+video: { id: "BudvO-DJ8J0", titulo: "La Huasteca TODAVÍA tiene AGUA: así está hoy el camino a la Rompepicos (dic 2026)" }
 mapa: "https://www.google.com/maps/search/?api=1&query=Presa+Rompepicos+Santa+Catarina+Nuevo+Leon"
 fuentes:
   - { nombre: "LADHI 2018 — Simulación hidráulica de la presa Corral de Palmas (Rompepicos)", url: "https://www.ina.gob.ar/congreso_hidraulica/resumenes/LADHI_2018_RE_364.pdf" }

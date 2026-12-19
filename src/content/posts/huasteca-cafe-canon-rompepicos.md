@@ -13,6 +13,7 @@ costo: "Entrada a La Huasteca: confírmala antes de ir (en 2025 el municipio anu
 horario: "Café Cañón: desayuno y comida de 8:00 a 16:00; barra de café y snacks de 16:00 a 20:00 (según sus redes, al 17 dic 2026)"
 tiempo: "Medio día: 1 h de desayuno, 1 h de camino con paradas y 1–2 h en la Rompepicos"
 dificultad: "Fácil en carro o moto. La escalera marina de la cortina no es para principiantes ni para quien tiene vértigo"
+video: { id: "BudvO-DJ8J0", titulo: "La Huasteca TODAVÍA tiene AGUA: así está hoy el camino a la Rompepicos (dic 2026)" }
 mapa: "https://www.google.com/maps/search/?api=1&query=Base+Huasteca+Santa+Catarina+Nuevo+Leon"
 galeria:
   - { src: ../../assets/rutas/huasteca-cafe-canon/hotcake-elote.jpg, alt: "Hotcake de elote de Café Cañón con nuez y tocino, junto al capuchino" }
