@@ -34,15 +34,16 @@ const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, 
       <div class="pq">
         {paquetes.map(x => (
           <article class:list={["p", { top: x.top }]}>
-            {x.top && <span class="tag">El más completo</span>}
+            {x.top && <span class="tag">Recomendado</span>}
             <h3>{x.n}</h3>
             <p>{x.d}</p>
             <ul>{x.i.map(i => <li>{i}</li>)}</ul>
-            <a class="b b2" href={wa(`Hola Rick, quiero cotizar el paquete ${x.n}`)} target="_blank" rel="noopener">Solicitar cotización</a>
+            <a class="b b2" href={wa(`Hola Rick, quiero cotizar el paquete ${x.n} para mi lugar`)} target="_blank" rel="noopener">Solicitar cotización</a>
           </article>
         ))}
       </div>
-      <p class="nt">Las colaboraciones se publican identificadas como colaboración. Visita, traslado y consumo se acuerdan en cada propuesta.</p>
+      <p class="nt">¿Solo buscas producción para tus redes? Te entrego un video vertical de 20 a 60 segundos con una revisión de datos para uso orgánico, sin publicación en RickNómada. <a href={wa("Hola Ricardo, quiero cotizar producción vertical para mis propias redes.")} class="solo">Cotizar producción →</a></p>
+      <p class="nt">Los anuncios, originales, exclusividad, artículos y tomas de dron se cotizan aparte. Las colaboraciones se publican identificadas como colaboración. Visita, traslado y consumo se acuerdan en cada propuesta.</p>
       <p class="mk">¿Quieres ver casos, números y audiencia completa? <a href={monetizacion.mediaKit} target="_blank" rel="noopener">Abre mi media kit →</a></p>
     </section>
   </main>
@@ -78,7 +79,7 @@ const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, 
   .p li::marker { color: var(--accent); }
   .nt { margin-top: 1.5rem; color: var(--muted-foreground); }
   .mk { margin-top: 1rem; font-size: 18px; }
-  .mk a { color: var(--accent); font-weight: 700; }
+  .solo, .mk a { color: var(--accent); font-weight: 700; }
   @media (max-width: 1100px) { .pq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .n, .pq { grid-template-columns: minmax(0, 1fr); } }
 </style>

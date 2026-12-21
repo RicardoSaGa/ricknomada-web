@@ -23,7 +23,7 @@ npm start          → http://localhost:4321
 | Quién soy, contacto, privacidad | `src/content/pages/*.md` |
 | Colores y fuentes | `src/styles/theme.css` |
 | Inicio | `src/pages/index.astro` |
-| Paquetes para negocios | `src/pages/anunciate.astro` |
+| Media kit y Anúnciate | [Flujo del agente web](AGENTS.md) · `mediakit/datos.json` y `src/data/sitio.json` |
 | Cerros del Wrapped | `public/wrapped/cerros-nl.json` (`npm run cerros` trae todos los de NL) |
 
 ## Escribir un artículo nuevo

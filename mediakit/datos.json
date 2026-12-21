@@ -1,0 +1,175 @@
+{
+  "actualizado": "2026-12-21",
+  "redes": [
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/ricknomadamx",
+      "vistas": 3139764,
+      "concepto": "Vistas orgánicas",
+      "desde": "2026-11-14",
+      "hasta": "2026-12-13",
+      "fuente": "Meta Business Suite",
+      "seguidores": 1536,
+      "corte": "2026-12-20",
+      "detalle": "1,282,599 espectadores en el periodo."
+    },
+    {
+      "nombre": "TikTok",
+      "url": "https://www.tiktok.com/@ricknomada",
+      "vistas": 564327,
+      "concepto": "Vistas en 12 videos",
+      "desde": "2026-11-14",
+      "hasta": "2026-12-13",
+      "fuente": "Metricool",
+      "seguidores": 2703,
+      "corte": "2026-12-19",
+      "detalle": "Acumulado al 14 dic de los videos publicados en ese periodo. Se compartieron 5,168 veces."
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/ricknomada/",
+      "vistas": 305812,
+      "concepto": "Vistas con y sin pauta",
+      "desde": "2026-11-14",
+      "hasta": "2026-12-13",
+      "fuente": "Meta Business Suite",
+      "seguidores": 44,
+      "corte": "2026-12-19",
+      "detalle": "281,945 orgánicas y 23,867 de anuncios."
+    },
+    {
+      "nombre": "YouTube",
+      "url": "https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw",
+      "vistas": 103106,
+      "concepto": "Vistas de videos",
+      "desde": "2026-11-15",
+      "hasta": "2026-12-12",
+      "fuente": "Metricool",
+      "seguidores": 1240,
+      "corte": "2026-12-21",
+      "detalle": "El canal sumó 179 suscriptores netos en ese periodo."
+    }
+  ],
+  "casos": [
+    {
+      "id": "fishing-depot",
+      "nombre": "Fishing Depot",
+      "tipo": "Kayak",
+      "municipio": "Santiago",
+      "imagen": "kayak.jpg",
+      "alt": "En kayak entre las montañas de la presa La Boca",
+      "texto": "¿Cómo se ve la presa La Boca desde un kayak? Grabé la salida desde la orilla y la remada entre las montañas.",
+      "video": "https://youtu.be/8FfPebjGUYk?t=61"
+    },
+    {
+      "id": "el-flotante",
+      "nombre": "El Flotante",
+      "tipo": "Restaurante",
+      "municipio": "Santiago",
+      "imagen": "flotante.jpg",
+      "alt": "Vista desde la terraza y pulpo servido en El Flotante",
+      "texto": "Después de remar, me senté a comer sobre la presa. Mostré la vista desde la mesa y el pulpo que me sirvieron.",
+      "video": "https://youtu.be/8FfPebjGUYk?t=497"
+    },
+    {
+      "id": "olivo-house",
+      "nombre": "Olivo House",
+      "tipo": "Hospedaje",
+      "municipio": "Apodaca",
+      "imagen": "olivo.jpg",
+      "alt": "Comedor de Olivo House en Dream Lagoons",
+      "texto": "La gente me preguntaba cómo entrar a Dream Lagoons. Recorrí el departamento y enseñé el acceso a la laguna.",
+      "video": "https://youtu.be/NGgdByrkS0U",
+      "guia": "https://ricknomada.com/posts/dream-lagoons-apodaca/"
+    }
+  ],
+  "videos": [
+    {
+      "nombre": "Escuela de monta en Agua Fría",
+      "lugar": "Apodaca",
+      "vistas": 32772,
+      "compartidos": 162,
+      "fecha": "2026-12-14",
+      "link": "https://www.tiktok.com/@ricknomada/video/7696947226861423879",
+      "youtube": "https://youtu.be/d9ni2bTp7J8"
+    },
+    {
+      "nombre": "Restaurante La Buena Vista",
+      "lugar": "Laguna de Sánchez",
+      "vistas": 21171,
+      "compartidos": 298,
+      "fecha": "2026-12-14",
+      "link": "https://www.tiktok.com/@ricknomada/video/7687753606883216658"
+    },
+    {
+      "nombre": "Mirador de Loma Larga",
+      "lugar": "Monterrey",
+      "vistas": 279714,
+      "compartidos": 3095,
+      "fecha": "2026-12-14",
+      "link": "https://www.tiktok.com/@ricknomada/video/7707867210248654132",
+      "youtube": "https://youtu.be/EkZ62iupFjk"
+    },
+    {
+      "nombre": "La Huasteca con agua",
+      "lugar": "Santa Catarina",
+      "vistas": 95933,
+      "compartidos": 650,
+      "fecha": "2026-12-14",
+      "link": "https://www.tiktok.com/@ricknomada/video/7708660599198108929",
+      "youtube": "https://youtu.be/46kmwQRlATE"
+    }
+  ],
+  "foto": {
+    "vistas": 483531,
+    "desde": "2026-11-28",
+    "hasta": "2026-12-13",
+    "fuente": "Meta Business Suite"
+  },
+  "productos": [
+    {
+      "nombre": "Presencia",
+      "incluye": [
+        "Foto del producto preparado en un álbum de paisajes de Facebook, con tu logo y tu usuario",
+        "Mención en el texto del álbum",
+        "Aparición de 8 a 12 segundos en una aventura de TikTok, también en Reels de Facebook e Instagram",
+        "Reporte a los 7 días"
+      ],
+      "destacado": false,
+      "descripcion": "Tu producto aparece en fotos y en un video de la salida."
+    },
+    {
+      "nombre": "Aventura",
+      "incluye": [
+        "Todo lo de Presencia",
+        "De 25 a 40 segundos en un video largo de YouTube para mostrar cómo preparo o uso tu producto",
+        "Enlace de pedidos en la descripción",
+        "3 fotos para tus redes orgánicas",
+        "Reportes a los 7 y 30 días"
+      ],
+      "destacado": true,
+      "descripcion": "Muestro cómo lo uso en YouTube y entrego 3 fotos."
+    },
+    {
+      "nombre": "Protagonista",
+      "incluye": [
+        "Todo lo de Aventura",
+        "Un video adicional de 20 a 40 segundos dedicado a tu producto en TikTok, Facebook e Instagram",
+        "Te entrego ese video y 5 fotos en total para tus redes orgánicas"
+      ],
+      "destacado": false,
+      "descripcion": "Sumo un video dedicado y entrego 5 fotos en total."
+    },
+    {
+      "nombre": "Patrocinio mensual",
+      "incluye": [
+        "3 aventuras en lugares distintos",
+        "3 álbumes de Facebook y 3 integraciones en videos largos de YouTube",
+        "3 videos de aventura, cada uno en TikTok, Facebook e Instagram",
+        "6 fotos para tus redes orgánicas y un reporte mensual"
+      ],
+      "destacado": false,
+      "descripcion": "Tu marca en tres aventuras distintas durante el mes."
+    }
+  ]
+}

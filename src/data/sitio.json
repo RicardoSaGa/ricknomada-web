@@ -173,48 +173,51 @@
   "anunciate": {
     "paquetes": [
       {
-        "nombre": "Producción vertical",
+        "nombre": "En ruta",
         "precio": "",
-        "descripcion": "Un video vertical editado para que lo publiques en tus propias redes.",
+        "descripcion": "Una parada dentro de una salida por la zona.",
         "incluye": [
-          "Video de 20 a 60 segundos",
-          "Una revisión para corregir datos",
-          "Uso orgánico en tus cuentas",
-          "No se publica en RickNómada"
+          "Mención de 8 a 12 segundos dentro de un recorrido en TikTok, Facebook e Instagram",
+          "Álbum de la ruta en Facebook con fotos de tu lugar, ubicación y mención",
+          "Reporte a los 7 días"
         ],
         "destacado": false
       },
       {
         "nombre": "A dónde ir",
         "precio": "",
-        "descripcion": "Tu lugar contado como plan en mis redes: cómo llegar, qué hay y cómo se vive.",
+        "descripcion": "Una visita dedicada a tu negocio.",
         "incluye": [
-          "Video de experiencia de ~1 minuto en TikTok",
-          "Adaptación para Facebook e Instagram",
-          "Publicación de fotos si hay material y encaja",
-          "Reporte con resultados reales a 7 días"
-        ],
-        "destacado": false
-      },
-      {
-        "nombre": "Protagonista",
-        "precio": "",
-        "descripcion": "Tu lugar como centro de un episodio, cuando la historia da para un video largo.",
-        "incluye": [
-          "Video largo en YouTube",
-          "TikTok de experiencia",
-          "Dos cortos adaptados",
-          "Reporte a 7 y 30 días"
+          "Todo lo de En ruta",
+          "Un video adicional de alrededor de 1 minuto dedicado a tu lugar en TikTok, Facebook e Instagram",
+          "Cómo llegar, precios y recomendaciones para la visita",
+          "3 fotos para uso orgánico en tus redes",
+          "Reportes a los 7 y 30 días"
         ],
         "destacado": true
       },
       {
-        "nombre": "A tu medida",
+        "nombre": "Protagonista",
         "precio": "",
-        "descripcion": "Temporadas, eventos, varios lugares o material para tus anuncios.",
+        "descripcion": "Tu experiencia como tema central de un episodio.",
         "incluye": [
-          "Dron (donde se pueda volar), tomas crudas, artículo o recorrido 360: se cotizan aparte",
-          "Uso en anuncios y exclusividad: se cotizan aparte"
+          "Todo lo de A dónde ir",
+          "Un episodio de YouTube sobre tu lugar, sujeto a viabilidad antes de contratar",
+          "Enlace de reservación o contacto en la descripción",
+          "2 cortos para YouTube, Facebook e Instagram",
+          "5 fotos en total para uso orgánico en tus redes"
+        ],
+        "destacado": false
+      },
+      {
+        "nombre": "Plan mensual",
+        "precio": "",
+        "descripcion": "Tres visitas con enfoques diferentes durante un mes.",
+        "incluye": [
+          "3 visitas con una actividad o novedad distinta cada vez",
+          "3 álbumes en Facebook con ubicación y mención",
+          "3 videos verticales, cada uno en TikTok, Facebook e Instagram",
+          "6 fotos en total para tus redes orgánicas y un reporte mensual"
         ],
         "destacado": false
       }
@@ -222,15 +225,15 @@
     "cifras": [
       {
         "valor": "3.1 M",
-        "texto": "vistas orgánicas en Facebook del 14 nov al 13 dic 2026"
+        "texto": "Facebook · Vistas orgánicas · 14 nov – 13 dic 2026. 1,282,599 espectadores en el periodo."
       },
       {
         "valor": "564 mil",
-        "texto": "vistas acumuladas al 14 dic en 12 videos de TikTok publicados del 14 nov al 13 dic 2026"
+        "texto": "TikTok · Vistas en 12 videos · 14 nov – 13 dic 2026. Acumulado al 14 dic de los videos publicados en ese periodo. Se compartieron 5,168 veces."
       },
       {
         "valor": "306 mil",
-        "texto": "vistas en Instagram del 14 nov al 13 dic 2026, incluidas 23,867 de anuncios"
+        "texto": "Instagram · Vistas con y sin pauta · 14 nov – 13 dic 2026. 281,945 orgánicas y 23,867 de anuncios."
       }
     ]
   }

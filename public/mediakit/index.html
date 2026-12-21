@@ -1,570 +1,381 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<!-- Generado con node mediakit/crear.mjs. Editar las fuentes en mediakit/. -->
+<html lang="es-MX">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RickNómada · Media kit</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RickNómada · Media kit para lugares y marcas</title>
+<meta name="description" content="Conoce mis recorridos por Nuevo León, resultados por red y opciones de colaboración para lugares y productos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Sierra al atardecer: noche de cañón + naranja de atardecer + río */
-  --ink:#0d1416;          /* fondo */
-  --panel:#152126;        /* tarjetas */
-  --line:#24353b;         /* bordes */
-  --stone:#eae4d8;        /* texto principal */
-  --mute:#9fb0b2;         /* texto secundario */
-  --sun:#f07a3a;          /* acento */
-  --river:#4fb3b0;        /* acento 2 */
-  --display:"Anton","Impact","Arial Narrow",sans-serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}
+:root{--ink:#0b1518;--panel:#132226;--muted:#b4c5c5;--line:#324448;--sun:#ff944f;--mint:#81d6c5;--title:Anton,Impact,"Arial Narrow",sans-serif;color-scheme:dark}
+body{margin:0;background:var(--ink);color:#fffaf1;font:17px/1.5 Figtree,system-ui,sans-serif}
+.wrap{width:min(1160px,89%);margin-inline:auto}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0}
+h1,h2,h3,.brand,.big{font:400 1.08em/1.12 var(--title);letter-spacing:.005em}
+h2{font-size:clamp(34px,4vw,55px);text-wrap:balance}
+h3{font-size:clamp(25px,2.15vw,32px)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+p,small{color:var(--muted)}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:var(--mint)}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.kicker:before{content:"";width:30px;height:2px;background:currentColor}
+.hero{position:relative;isolation:isolate;background:#14272c}
+.hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 57%;z-index:-2}
+.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,#061416c9,transparent 78%),linear-gradient(0deg,var(--ink),transparent 42%,#0410120a 74%,#06111480)}
+.mast,.brand,.links,.spread,.row,.cta,.switch,.line,footer .wrap{display:flex;align-items:center}
+.mast,.spread,.row,.line,footer .wrap{justify-content:space-between;gap:18px}
+.mast{padding:24px 0;border-bottom:1px solid #ffffff42}
+.brand{gap:10px;font-size:25px}
+.brand svg{width:42px;color:var(--sun)}
+.mast .tag{color:white}
+.intro{padding:clamp(52px,6vw,92px) 0 52px;position:relative}
+h1{font-size:clamp(66px,8.3vw,118px);line-height:1.02;letter-spacing:-.018em;text-transform:uppercase}
+h1 span{color:var(--sun);display:block}
+.intro p{margin-top:22px;max-width:495px;color:white;font-size:clamp(18px,1.55vw,22px);text-wrap:pretty;line-height:1.4}
+.pin{position:absolute;right:0;bottom:52px;display:flex;align-items:center;gap:7px;color:white;font-weight:600;font-size:14px}
+.pin svg{width:18px;color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stats{padding:28px 0;gap:0;border-block:1px solid var(--line)}
+.stats>div{padding-left:clamp(20px,3vw,44px);border-left:1px solid var(--line)}
+.stats>div:first-child{padding-left:0;border:0}
+.stats dt{font-weight:700;display:flex;align-items:center;gap:8px}
+.stats dt svg{width:19px;fill:currentColor}
+.big{display:block;font-size:clamp(40px,4.2vw,60px);margin:9px 0 7px}
+.stats>div:first-child .big,.accent{color:var(--sun)}
+.stats small{display:block;font-size:14px;line-height:1.45}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:17px 0;font-weight:600;color:var(--mint)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:23px;line-height:1}
+details[open]>summary:after{content:"−"}
+summary:hover,.links a:hover,.link:hover,.row a:hover{color:var(--sun)}
+details{border-bottom:1px solid var(--line)}
+.notes{padding:4px 0 22px;font-size:15px}
+.notes b,.notes a{display:block;margin-bottom:6px}
+.notes p+p{margin-top:8px}
+.block{padding-block:clamp(52px,6vw,88px)}
+.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:32px 0}
+.shot{position:relative;display:block;overflow:hidden;border-radius:14px;margin-bottom:19px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+.play{position:absolute;bottom:14px;left:14px;display:grid;place-items:center;width:42px;height:42px;color:white;background:#071315c9;border:1px solid #fff9;border-radius:50%}
+.play svg{width:18px}
+.cases h3{margin:6px 0 10px}
+.cases p{margin-bottom:12px}
+.link{color:var(--mint);font-weight:700}
+.links{gap:18px;flex-wrap:wrap}
+.row{padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.row span,.row small{display:block}
+.row>div:first-child{flex:1}
+.row>div:nth-child(2){flex:1;color:var(--muted)}
+.row small{font-size:14px}
+.dream{display:grid;align-items:center;grid-template-columns:minmax(160px,28%) 1fr;gap:26px;padding:22px 0;border-top:1px solid var(--line)}
+.dream img{width:100%;border-radius:12px}
+.dream p{margin-top:6px}
+.offer{background:var(--panel);border-block:1px solid var(--line)}
+.switch{gap:6px;background:#081316;padding:5px;border-radius:40px}
+.switch a{padding:12px 24px;border-radius:35px;font-weight:700;text-align:center}
+.switch a:hover{background:#26393c}
+.switch a[aria-current]{background:#fff8ea;color:var(--ink)}
+.group{padding-top:28px}
+.lead{max-width:770px;margin:0 0 28px;font-size:18px}
+.plans{gap:15px;align-items:stretch}
+.plan{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #44565b;border-radius:17px;padding:23px 20px;background:var(--ink)}
+.plan .tag{font-size:11px;margin-bottom:14px;color:var(--muted);letter-spacing:.1em}
+.plan.hot{border-color:var(--sun)}
+.plan.hot .tag{color:var(--sun)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;font-size:16px}
+.plan li{padding-left:18px;position:relative}
+.plan li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);left:0;position:absolute;top:.56em}
+.plan li+li{margin-top:13px}
+.cta{justify-content:center;font-size:16px;border-radius:10px;min-height:48px;text-align:center;font-weight:700;border:1px solid #668186;padding:12px 14px;gap:10px}
+.plan .cta{width:100%;margin-top:auto}
+.hot .cta,.contact .cta,.cta:hover{background:var(--sun);border-color:transparent;color:var(--ink)}
+.hot .cta:hover,.contact .cta:hover{background:#ffb987}
+.line{margin-top:28px;padding-top:24px;border-top:1px solid #415256;flex-wrap:wrap}
+.line p{max-width:720px}
+.terms{font-size:15px;margin:24px 0 0;max-width:880px}
+.contact p{margin:16px 0 24px;max-width:620px}
+.contact .cta{width:fit-content;padding:15px 24px;font-size:18px}
+.contact{display:grid;grid-template-columns:1.3fr 1fr;gap:8%;align-items:center}
+.process{counter-reset:stage}
+.process div{padding:18px 0;border-bottom:1px solid var(--line)}
+.process b:before{counter-increment:stage;content:"0" counter(stage);color:var(--sun);margin-right:14px}
+.process p{font-size:16px;margin:5px 0 0 34px}
+footer{border-top:1px solid var(--line);padding:27px 0 36px;font-size:15px}
+footer .wrap{flex-wrap:wrap}
+footer small{font-size:14px}
+@media(max-width:1080px){
+.plans,.notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan{padding:24px}.cases{gap:18px}
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--ink);color:var(--stone);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.02}
-h2{font-size:clamp(34px,5vw,56px);text-transform:uppercase}
-h3{font-size:26px;text-transform:uppercase}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
-.num{font-variant-numeric:tabular-nums}
-section{padding:72px 0}
-section+section{border-top:1px solid var(--line)}
-.lead{color:var(--mute);max-width:62ch;font-size:18px}
-
-/* HERO */
-.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:0 0 44px;border-top:0}
-.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 60%/cover no-repeat}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,22,.15) 0%,rgba(13,20,22,.35) 45%,var(--ink) 98%)}
-.hero .wrap{position:relative}
-.brand{font-family:var(--display);font-size:clamp(48px,13vw,150px);line-height:.9;text-transform:uppercase;letter-spacing:.005em}
-.brand span{color:var(--sun)}
-.tag{font-size:clamp(19px,2.4vw,24px);font-weight:600;margin:14px 0 22px;max-width:30ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.chip{border:1px solid rgba(234,228,216,.35);background:rgba(13,20,22,.45);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none}
-.chip:hover,.chip:focus-visible{border-color:var(--sun);outline:none}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#1a0d05;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 22px;font-size:17px}
-.btn:hover,.btn:focus-visible{background:#ff8b4b;outline:2px solid var(--stone);outline-offset:2px}
-.btn small{font-weight:600;opacity:.75}
-.stamp{font-size:13px;color:var(--mute);margin-top:12px}
-
-/* DESTACADO */
-.feat{background:linear-gradient(160deg,#0f2a2c 0%,var(--ink) 70%);border-top:0}
-.featgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:30px}
-.feat .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.dlstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.dlstrip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.feat .photo .tagnew{position:absolute;left:12px;top:12px;background:var(--sun);color:#1a0d05;font-weight:800;font-size:13px;border-radius:8px;padding:4px 10px}
-.bignums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bignums div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.bignums b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;color:var(--river)}
-.bignums div:first-child{grid-column:1/-1;border-color:var(--sun)}
-.bignums div:first-child b{color:var(--sun);font-size:clamp(56px,9vw,104px)}
-.bignums span{display:block;color:var(--mute);font-size:14.5px;margin-top:6px}
-.feat .ask{margin-top:16px;background:#0f1a1d;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;padding:14px 16px;color:var(--stone);font-size:16px}
-.feat .ask b{color:var(--sun)}
-@media (max-width:900px){.featgrid{grid-template-columns:1fr}.feat .photo img{aspect-ratio:4/3}}
-
-/* NÚMEROS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(38px,5vw,54px);line-height:1;color:var(--stone)}
-.stat b em{font-style:normal;color:var(--sun)}
-.stat span{display:block;color:var(--mute);font-size:14.5px;margin-top:8px}
-.stat .up{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#0d1416;background:var(--river);border-radius:6px;padding:2px 8px}
-
-/* GRÁFICA */
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start;margin-top:34px}
-.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.chart h4{margin:0 0 4px;font-size:15px;font-weight:700}
-.chart p{margin:0 0 16px;color:var(--mute);font-size:14px}
-.bar{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:10px;margin:11px 0;font-size:14.5px}
-.bar .track{height:14px;background:#0f1a1d;border-radius:7px;overflow:hidden}
-.bar .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--sun),#f7a76f)}
-.bar.alt .fill{background:linear-gradient(90deg,var(--river),#86d3cf)}
-.bar .v{text-align:right;font-weight:700}
-.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
-.photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,20,22,.78);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
-
-/* CASOS */
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
-.case{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.case img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.case .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.case .kind{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--river)}
-.case .kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mute)}
-.case .kpis strong{color:var(--stone)}
-.case a.more{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--sun);text-decoration:none}
-.case a.more:hover,.case a.more:focus-visible{text-decoration:underline;outline:none}
-.loma{aspect-ratio:16/9;background:
-  radial-gradient(120% 90% at 70% 110%,#f07a3a 0%,#9b3f1f 30%,#2a1c22 60%,#0d1416 100%);display:flex;align-items:flex-end;padding:16px;position:relative}
-.loma .big{font-family:var(--display);font-size:64px;line-height:.9}
-.loma .big small{display:block;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);opacity:.85;margin-top:6px}
-.loma.rancho{background:radial-gradient(120% 90% at 30% 110%,#4fb3b0 0%,#1f5f5d 35%,#13262a 70%,#0d1416 100%)}
-.loma svg{position:absolute;right:18px;top:14px;opacity:.9}
-
-/* AUDIENCIA */
-.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.card .val{font-family:var(--display);font-size:42px;line-height:1.05;margin:8px 0 6px}
-.q{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.q span{font-size:13.5px;background:#0f1a1d;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
-
-/* QUÉ HAGO */
-.do{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.do .card h3{font-size:22px;margin:10px 0 8px}
-.do .card p{margin:0;color:var(--mute);font-size:15px}
-.ico{width:40px;height:40px;border-radius:10px;background:#0f1a1d;border:1px solid var(--line);display:grid;place-items:center}
-
-/* PAQUETES */
-.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;align-items:stretch}
-.pack{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
-.pack.star{border:2px solid var(--sun);background:linear-gradient(180deg,#1d2a2f,#152126)}
-.pack .badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--sun);color:#1a0d05;border-radius:6px;padding:3px 8px;margin-bottom:12px}
-.pack .price{font-family:var(--display);font-size:52px;line-height:1;margin:12px 0 2px}
-.pack .price small{font-family:var(--body);font-size:15px;color:var(--mute);font-weight:600}
-.pack ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:15.5px}
-.pack li{padding-left:24px;position:relative}
-.pack li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:6px;border-left:2px solid var(--river);border-bottom:2px solid var(--river);transform:rotate(-45deg)}
-.pack .btn{margin-top:auto;justify-content:center}
-.pack .ghost{background:transparent;color:var(--stone);border:1px solid var(--line)}
-.pack .ghost:hover,.pack .ghost:focus-visible{border-color:var(--sun);background:transparent}
-.note{color:var(--mute);font-size:14px;margin-top:16px}
-
-/* PROCESO */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;counter-reset:s}
-.step{border-top:3px solid var(--sun);padding-top:14px}
-.step .n{font-family:var(--display);font-size:34px;color:var(--sun);line-height:1}
-.step h3{font-size:21px;margin:8px 0 6px}
-.step p{margin:0;color:var(--mute);font-size:15px}
-
-/* CONTACTO */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.contact .photo img{aspect-ratio:16/10;object-fit:cover;width:100%}
-.phone{font-family:var(--display);font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
-.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-footer{padding:28px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
-
-
-.biz{background:linear-gradient(180deg,#10201f,var(--ink))}
-.bizgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.bizcard{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--river);border-radius:16px;padding:22px}
-.bizcard .bignum{font-family:var(--display);font-size:64px;line-height:.9;color:var(--river)}
-.bizcard h3{margin:6px 0 10px}
-.bizcard .kind{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--river)}
-.bizcard .kpis{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px;color:var(--mute)}
-.bizcard .kpis strong{color:var(--stone)}
-.bizcard .mini{color:var(--mute);font-size:14.5px;margin:10px 0}
-.bizcard a.more{font-weight:700;font-size:14.5px;color:var(--sun);text-decoration:none}
-@media (max-width:900px){.bizgrid{grid-template-columns:1fr}}
-@media (max-width:480px){.bizcard{grid-template-columns:1fr}.bizcard .bignum{font-size:52px}}
-
-.soon{background:radial-gradient(90% 70% at 85% 0%,#1d2a2f 0%,var(--ink) 70%)}
-.soongrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:30px;align-items:start}
-.tourmock{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0f1a1d}
-.tourmock .pano{position:absolute;inset:0;background:url(img/cabana.jpg) center/cover;filter:saturate(1.05)}
-.tourmock .pano::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(13,20,22,.75) 100%)}
-.tourmock .hs{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(13,20,22,.82);border:1px solid rgba(234,228,216,.4);border-radius:999px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:700}
-.tourmock .hs span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sun);color:#1a0d05;font-size:15px;line-height:1}
-.tourmock .h1{left:12%;top:40%}.tourmock .h2{right:12%;top:30%}
-.tourmock .scenes{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow:hidden}
-.tourmock .scenes i{font-style:normal;font-size:12.5px;font-weight:600;background:rgba(13,20,22,.78);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
-.tourmock .scenes i.on{border-color:var(--sun);color:var(--sun)}
-.tourmock .deg{position:absolute;right:12px;top:12px;font-family:var(--display);font-size:22px;background:rgba(13,20,22,.7);border-radius:8px;padding:2px 10px}
-.tourmock .ej{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;background:rgba(13,20,22,.7);border-radius:6px;padding:3px 8px;color:var(--mute)}
-.soonpacks{display:grid;gap:14px}
-.soonpacks .pack ul{margin:12px 0 4px}
-.soonpacks .price{font-size:40px}
-.badge.soonb{background:var(--river);color:#0d1416}
-@media (max-width:900px){.soongrid{grid-template-columns:1fr}}
-
-.pack .launch{font-size:14px;color:var(--stone);background:rgba(240,122,58,.14);border:1px solid rgba(240,122,58,.45);border-radius:8px;padding:6px 10px;margin-top:6px}
-.pack .launch b{color:var(--sun)}
-.why{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
-.why .whynum{font-family:var(--display);font-size:46px;color:var(--river);line-height:1}
-.why p{margin:0;color:var(--mute);font-size:15.5px;max-width:75ch}
-.why b{color:var(--stone)}
-@media (max-width:480px){.why{grid-template-columns:1fr}}
-@media (max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .split,.contact{grid-template-columns:1fr}
-  .cases,.aud,.packs{grid-template-columns:1fr}
-  .do,.steps{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}
+.stats>div:nth-child(3){border:0;padding:0}
+.spread,.row{flex-direction:column;align-items:start;gap:10px}
+.switch{margin-top:15px;width:100%}.switch a{flex:1;padding:11px 6px}
+.pin{display:none}.cases,.contact{grid-template-columns:1fr;gap:35px}
+.cases article{max-width:550px}.cases h3{font-size:30px}
+.hero img{object-position:66% center}
+.intro p{max-width:400px}
+.mast{padding:19px 0}.brand{font-size:21px}.brand svg{width:35px}
+.mast .tag{font-size:10px;letter-spacing:.12em}
 }
-@media (max-width:480px){
-  section{padding:54px 0}
-  .do,.steps{grid-template-columns:1fr}
-  .bar{grid-template-columns:110px 1fr 50px;font-size:13.5px}
-  .stat{padding:16px}
+@media(max-width:590px){
+.notes,.plans,.dream{grid-template-columns:1fr}
+.wrap{width:89%}
+h1{font-size:clamp(49px,14.25vw,79px)}
+.intro{padding:74px 0 33px}.intro p{margin-top:16px;font-size:17px}
+.hero:before{background:linear-gradient(0deg,var(--ink),#06141655 76%,#06141696)}
+.stats{padding:22px 0}.stats dt{font-size:15px}.stats small{font-size:clamp(12px,3.4vw,14px)}
+.stats>div{padding-left:14px}.big{font-size:39px;margin:4px 0}
+summary{font-size:15px}.plan{padding:22px}.plan h3{font-size:30px}
+.dream{gap:14px}.line{gap:14px}
+.lead{font-size:17px}.group{padding-top:19px}
+.links{gap:14px}.cta{font-size:15px}
 }
-@media (prefers-reduced-motion:no-preference){
-  .btn,.chip{transition:background .15s,border-color .15s}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+.preview{display:none}
+.toggle{font:inherit;font-size:16px;color:var(--mint);background:none;cursor:pointer;border:0;font-weight:700;padding:12px 0;margin:0 0 6px;text-align:left;width:100%}
+@media(max-width:590px){
+.preview{display:block;margin:10px 0 0;font-size:16px}
+.plan ul{margin:0 0 22px}
+.plan .tag{margin-bottom:8px}
 }
-html,body{overflow-x:clip}
-@media (max-width:1100px) and (min-width:901px){.packs{grid-template-columns:repeat(2,1fr)}}
-.bignums div:not(:first-child) b{font-size:clamp(25px,7vw,40px)}
-@media (max-width:380px){.stats,.bignums{grid-template-columns:1fr}.bignums div:first-child b{font-size:48px}}
 </style>
-<style>
-.rutas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:32px 0}
-.rutas img{width:100%;height:auto;border-radius:12px;aspect-ratio:16/9}
-.rutas h3{font:400 1.65rem/1.25 var(--display);margin:10px 0}
-.rutas small,.rutas a,.guia a{color:#70d5d0;font-weight:700}
-.rutas small{display:block;margin-top:16px}
-.rutas p{margin:0 0 12px}
-.corte{border-top:1px solid var(--line);padding-top:22px;margin-top:26px;color:var(--mute)}
-.corte strong{color:var(--stone)}
-.feat .photo img,.contact .photo img,.case img{aspect-ratio:auto;height:auto;object-fit:contain}
-@media(max-width:800px){.rutas{grid-template-columns:1fr;gap:32px}.hero .bg{background-position:68% center}}
-</style></head>
+</head>
 <body>
-
-<header class="hero">
-  <div class="bg" role="img" aria-label="Cañón de La Huasteca al atardecer, tomado con dron"></div>
-  <div class="wrap">
-    <div class="eyebrow">Media kit · Nuevo León</div>
-    <div class="brand">Rick<span>Nómada</span></div>
-    <p class="tag">Lugares de Nuevo León que vale la pena visitar, grabados con dron y cámara 360.</p>
-    <div class="chips">
-      <a class="chip" href="https://www.tiktok.com/@ricknomada">TikTok @ricknomada</a>
-      <a class="chip" href="https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw">YouTube RickNómada</a>
-      <a class="chip" href="https://www.facebook.com/ricknomadamx">Facebook RickNómada</a>
-      <a class="chip" href="https://www.instagram.com/ricknomada/">Instagram @ricknomada</a>
-    </div>
-    <nav aria-label="Opciones de colaboración" style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0"><a class="btn" href="#lugares">Tengo un lugar</a><a class="btn" href="#productos">Tengo un producto</a></nav>
-    <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20de%20Rickn%C3%B3mada%20y%20me%20interesa%20un%20video%20para%20mi%20negocio.">Hablemos de tu proyecto <small>WhatsApp 81 2443 0038</small></a>
-    <div class="stamp">Actualizado el 21 de diciembre de 2026 · Meta Business Suite, Metricool y vidIQ</div>
-  </div>
+<header id="inicio" class="hero">
+<img src="img/hero.jpg" alt="La Huasteca al atardecer desde el dron" fetchpriority="high" width="1800" height="1012">
+<div class="wrap">
+<div class="mast">
+<div class="brand"><svg viewBox="0 0 52 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 19 5l9 14 7-10 15 23H2Zm17-1 9-12"/></svg>RickNómada</div>
+<span class="tag">Media kit · 2026</span>
+</div>
+<div class="intro">
+<h1>De ruta por <span>Nuevo León</span></h1>
+<p>Soy Ricardo. Muestro qué hacer, dónde comer y cómo llegar. En mi próxima salida puedo visitar tu negocio o probar tu producto en el camino.</p>
+<span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>La Huasteca · Santa Catarina</span>
+</div></div>
 </header>
-
 <main>
-<section id="colaboraciones"><div class="wrap">
-<h2>Tres experiencias que grabé en Nuevo León</h2>
-<p class="lead">En Santiago junté dos paradas en un solo video. En Apodaca entré a un departamento para responder la pregunta que me hicieron después de ver la laguna desde el aire.</p>
-<div class="rutas">
-<article><img src="img/kayak.jpg" alt="En kayak por la presa La Boca" width="960" height="540"><small>Santiago · Kayak</small><h3>Fishing Depot</h3><p>Así se ve la presa desde el agua. Grabé la salida en kayak y el recorrido entre las montañas.</p><a href="https://youtu.be/8FfPebjGUYk?t=61">Ver la salida en kayak →</a></article>
-<article><img src="img/flotante.jpg" alt="Terraza sobre la presa y plato de pulpo" width="960" height="540"><small>Santiago · Restaurante</small><h3>El Flotante</h3><p>Después de remar, me senté a comer sobre la presa. Enseñé la vista desde la mesa y el pulpo que me sirvieron.</p><a href="https://youtu.be/8FfPebjGUYk?t=497">Ir al restaurante →</a></article>
-<article><img src="img/olivo.jpg" alt="Comedor del departamento en Dream Lagoons" width="960" height="540"><small>Apodaca · Hospedaje</small><h3>Olivo House</h3><p>¿Cómo es por dentro un departamento en Dream Lagoons? Recorrí los espacios y mostré cómo se accede a la laguna.</p><a href="https://youtu.be/NGgdByrkS0U">Ver el recorrido →</a></article>
-</div><p class="guia">También puedes agregar una guía en RickNomada.com a tu paquete. <a href="https://ricknomada.com/posts/dream-lagoons-apodaca/">Leer la guía de Dream Lagoons →</a></p>
-<div class="corte"><strong>Comunidad en diciembre de 2026</strong><p>TikTok · 2,703 seguidores e Instagram · 44 seguidores (19 dic). Facebook · 1,536 seguidores (20 dic). YouTube · 1,240 suscriptores y 302,720 vistas acumuladas (21 dic).</p><p>Del 13 al 19 de diciembre, Facebook registró 201 mil visualizaciones y 105 mil espectadores únicos.</p></div>
+<section class="wrap" aria-label="Resultados por red">
+<dl class="grid stats">
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H8V12h2.4V9.8c0-2.5 1.5-3.9 3.8-3.9l2.3.2v2.5h-1.3c-1.2 0-1.6.7-1.6 1.6V12h2.8l-.5 2.9h-2.3v7A10 10 0 0 0 12 2Z"/></svg>Facebook</dt>
+<dd><span class="big">3.1 M</span><small>Vistas orgánicas</small><small>14 nov – 13 dic 2026</small></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.7v7.2A6.5 6.5 0 1 1 10 9v3.5a3 3 0 1 0 3.5 3V2Z"/></svg>TikTok</dt>
+<dd><span class="big">564 mil</span><small>Vistas en 12 videos</small><small>14 nov – 13 dic 2026</small></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2"/></svg>Instagram</dt>
+<dd><span class="big">306 mil</span><small>Vistas con y sin pauta</small><small>14 nov – 13 dic 2026</small></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14q4 0 4 4v8q0 4-4 4H5q-4 0-4-4V8q0-4 4-4Zm5 4v8l7-4Z"/></svg>YouTube</dt>
+<dd><span class="big">103 mil</span><small>Vistas de videos</small><small>15 nov – 12 dic 2026</small></dd></div>
+</dl>
+<details><summary>Ver audiencia, fechas y fuentes</summary>
+<div class="grid notes"><div><b>Facebook · 3,139,764 vistas</b><p>1,282,599 espectadores en el periodo.</p><p>1,536 seguidores al 20 dic 2026.</p><p>Fuente de vistas · Meta Business Suite</p></div>
+<div><b>TikTok · 564,327 vistas</b><p>Acumulado al 14 dic de los videos publicados en ese periodo. Se compartieron 5,168 veces.</p><p>2,703 seguidores al 19 dic 2026.</p><p>Fuente de vistas · Metricool</p></div>
+<div><b>Instagram · 305,812 vistas</b><p>281,945 orgánicas y 23,867 de anuncios.</p><p>44 seguidores al 19 dic 2026.</p><p>Fuente de vistas · Meta Business Suite</p></div>
+<div><b>YouTube · 103,106 vistas</b><p>El canal sumó 179 suscriptores netos en ese periodo.</p><p>1,240 suscriptores al 21 dic 2026.</p><p>Fuente de vistas · Metricool</p></div></div>
+</details>
+</section>
+<section class="wrap block" id="colaboraciones">
+<div class="tag kicker">Portafolio</div><h2>Así muestro cada lugar</h2>
+<div class="grid cases"><article id="caso-fishing-depot">
+  <a class="shot" href="https://youtu.be/8FfPebjGUYk?t=61" aria-label="Ver Fishing Depot en YouTube">
+  <img loading="lazy" width="960" height="540" src="img/kayak.jpg" alt="En kayak entre las montañas de la presa La Boca">
+  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></span></a>
+  <span class="tag">Kayak · Santiago</span>
+  <h3>Fishing Depot</h3><p>¿Cómo se ve la presa La Boca desde un kayak? Grabé la salida desde la orilla y la remada entre las montañas.</p>
+  <div class="links"><a class="link" href="https://youtu.be/8FfPebjGUYk?t=61">Ver video ↗</a></div>
+</article>
+<article id="caso-el-flotante">
+  <a class="shot" href="https://youtu.be/8FfPebjGUYk?t=497" aria-label="Ver El Flotante en YouTube">
+  <img loading="lazy" width="960" height="540" src="img/flotante.jpg" alt="Vista desde la terraza y pulpo servido en El Flotante">
+  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></span></a>
+  <span class="tag">Restaurante · Santiago</span>
+  <h3>El Flotante</h3><p>Después de remar, me senté a comer sobre la presa. Mostré la vista desde la mesa y el pulpo que me sirvieron.</p>
+  <div class="links"><a class="link" href="https://youtu.be/8FfPebjGUYk?t=497">Ver video ↗</a></div>
+</article>
+<article id="caso-olivo-house">
+  <a class="shot" href="https://youtu.be/NGgdByrkS0U" aria-label="Ver Olivo House en YouTube">
+  <img loading="lazy" width="960" height="540" src="img/olivo.jpg" alt="Comedor de Olivo House en Dream Lagoons">
+  <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></span></a>
+  <span class="tag">Hospedaje · Apodaca</span>
+  <h3>Olivo House</h3><p>La gente me preguntaba cómo entrar a Dream Lagoons. Recorrí el departamento y enseñé el acceso a la laguna.</p>
+  <div class="links"><a class="link" href="https://youtu.be/NGgdByrkS0U">Ver video ↗</a><a class="link" href="https://ricknomada.com/posts/dream-lagoons-apodaca/">Leer guía ↗</a></div>
+</article></div>
+<details id="archivo"><summary>Más ejemplos y resultados por publicación</summary>
+
+<div class="row"><div><b>Escuela de monta en Agua Fría</b><small>Apodaca</small></div><div>32,772 vistas · 162 compartidos<small>TikTok · Metricool al 14 dic 2026</small></div><div class="links"><a class="link" href="https://www.tiktok.com/@ricknomada/video/7696947226861423879">TikTok ↗</a><a class="link" href="https://youtu.be/d9ni2bTp7J8">YouTube ↗</a></div></div>
+<div class="row"><div><b>Restaurante La Buena Vista</b><small>Laguna de Sánchez</small></div><div>21,171 vistas · 298 compartidos<small>TikTok · Metricool al 14 dic 2026</small></div><div class="links"><a class="link" href="https://www.tiktok.com/@ricknomada/video/7687753606883216658">TikTok ↗</a></div></div>
+<div class="row"><div><b>Mirador de Loma Larga</b><small>Monterrey</small></div><div>279,714 vistas · 3,095 compartidos<small>TikTok · Metricool al 14 dic 2026</small></div><div class="links"><a class="link" href="https://www.tiktok.com/@ricknomada/video/7707867210248654132">TikTok ↗</a><a class="link" href="https://youtu.be/EkZ62iupFjk">YouTube ↗</a></div></div>
+<div class="row"><div><b>La Huasteca con agua</b><small>Santa Catarina</small></div><div>95,933 vistas · 650 compartidos<small>TikTok · Metricool al 14 dic 2026</small></div><div class="links"><a class="link" href="https://www.tiktok.com/@ricknomada/video/7708660599198108929">TikTok ↗</a><a class="link" href="https://youtu.be/46kmwQRlATE">YouTube ↗</a></div></div>
+<figure id="dream-lagoons" class="dream"><img loading="lazy" src="img/dream_lagoons.jpg" alt="Dream Lagoons al atardecer en Apodaca"><figcaption>
+<span class="tag">Fotografía propia · Facebook</span><h3>483,531 vistas en Dream Lagoons</h3>
+<p>Publiqué esta foto por mi cuenta antes de colaborar con Olivo House. Las vistas corresponden únicamente a la foto.</p>
+<small>28 nov – 13 dic 2026 · Meta Business Suite</small></figcaption></figure>
+</details></section>
+<section class="offer block" id="paquetes"><div class="wrap">
+<div class="tag kicker">Colaboraciones</div>
+<div class="spread"><h2>Planes para tu negocio</h2>
+<nav class="switch" aria-label="Tipo de colaboración"><a href="#lugares">Lugares</a><a href="#productos">Productos</a></nav></div>
+<div class="group" id="lugares" aria-label="Lugares y experiencias" role="region">
+<p class="lead">Desde una parada en el recorrido hasta un episodio completo. Muestro cómo llegar, qué se puede hacer y qué conviene saber antes de ir.</p>
+<div class="grid plans"><article class="plan">
+  <span class="tag">Plan 01</span>
+  <h3>En ruta</h3>
+  <p class="preview">Una parada dentro de una salida por la zona.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="lugares-0" hidden>Ver qué incluye</button>
+  <ul id="lugares-0"><li>Mención de 8 a 12 segundos dentro de un recorrido en TikTok, Facebook e Instagram</li>
+<li>Álbum de la ruta en Facebook con fotos de tu lugar, ubicación y mención</li>
+<li>Reporte a los 7 días</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20En%20ruta%20para%20mi%20lugar.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar En ruta para lugares por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan hot">
+  <span class="tag">Recomendado</span>
+  <h3>A dónde ir</h3>
+  <p class="preview">Una visita dedicada a tu negocio.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="lugares-1" hidden>Ver qué incluye</button>
+  <ul id="lugares-1"><li>Todo lo de En ruta</li>
+<li>Un video adicional de alrededor de 1 minuto dedicado a tu lugar en TikTok, Facebook e Instagram</li>
+<li>Cómo llegar, precios y recomendaciones para la visita</li>
+<li>3 fotos para uso orgánico en tus redes</li>
+<li>Reportes a los 7 y 30 días</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20A%20d%C3%B3nde%20ir%20para%20mi%20lugar.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar A dónde ir para lugares por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan">
+  <span class="tag">Plan 03</span>
+  <h3>Protagonista</h3>
+  <p class="preview">Tu experiencia como tema central de un episodio.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="lugares-2" hidden>Ver qué incluye</button>
+  <ul id="lugares-2"><li>Todo lo de A dónde ir</li>
+<li>Un episodio de YouTube sobre tu lugar, sujeto a viabilidad antes de contratar</li>
+<li>Enlace de reservación o contacto en la descripción</li>
+<li>2 cortos para YouTube, Facebook e Instagram</li>
+<li>5 fotos en total para uso orgánico en tus redes</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Protagonista%20para%20mi%20lugar.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Protagonista para lugares por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan">
+  <span class="tag">Mensual</span>
+  <h3>Plan mensual</h3>
+  <p class="preview">Tres visitas con enfoques diferentes durante un mes.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="lugares-3" hidden>Ver qué incluye</button>
+  <ul id="lugares-3"><li>3 visitas con una actividad o novedad distinta cada vez</li>
+<li>3 álbumes en Facebook con ubicación y mención</li>
+<li>3 videos verticales, cada uno en TikTok, Facebook e Instagram</li>
+<li>6 fotos en total para tus redes orgánicas y un reporte mensual</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Plan%20mensual%20para%20mi%20lugar.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Plan mensual para lugares por WhatsApp">Cotizar por WhatsApp</a>
+</article></div>
+<div class="line"><div><b>¿Solo necesitas el video para tus redes?</b><p>Producción vertical de 20 a 60 segundos con una revisión de datos. Te entrego el video para uso orgánico en tus cuentas, sin publicación en RickNómada.</p></div><a class="link" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20cotizar%20producci%C3%B3n%20vertical%20para%20mis%20propias%20redes.">Cotizar producción ↗</a></div>
+<p class="terms">Acordamos visita, acceso, traslado y consumo antes de grabar. Los artículos en la web y las tomas de dron se cotizan aparte y dependen de la viabilidad de cada visita.</p>
+</div>
+<div class="group" id="productos" aria-label="Marcas y productos" role="region">
+<p class="lead">Tu producto en mis aventuras. Por ejemplo, preparo tu bebida en un mirador, la pruebo frente a la sierra y la muestro entre las fotos del recorrido.</p>
+<div class="grid plans"><article class="plan">
+  <span class="tag">Plan 01</span>
+  <h3>Presencia</h3>
+  <p class="preview">Tu producto aparece en fotos y en un video de la salida.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="productos-0" hidden>Ver qué incluye</button>
+  <ul id="productos-0"><li>Foto del producto preparado en un álbum de paisajes de Facebook, con tu logo y tu usuario</li>
+<li>Mención en el texto del álbum</li>
+<li>Aparición de 8 a 12 segundos en una aventura de TikTok, también en Reels de Facebook e Instagram</li>
+<li>Reporte a los 7 días</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Presencia%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Presencia para productos por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan hot">
+  <span class="tag">Recomendado</span>
+  <h3>Aventura</h3>
+  <p class="preview">Muestro cómo lo uso en YouTube y entrego 3 fotos.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="productos-1" hidden>Ver qué incluye</button>
+  <ul id="productos-1"><li>Todo lo de Presencia</li>
+<li>De 25 a 40 segundos en un video largo de YouTube para mostrar cómo preparo o uso tu producto</li>
+<li>Enlace de pedidos en la descripción</li>
+<li>3 fotos para tus redes orgánicas</li>
+<li>Reportes a los 7 y 30 días</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Aventura%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Aventura para productos por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan">
+  <span class="tag">Plan 03</span>
+  <h3>Protagonista</h3>
+  <p class="preview">Sumo un video dedicado y entrego 5 fotos en total.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="productos-2" hidden>Ver qué incluye</button>
+  <ul id="productos-2"><li>Todo lo de Aventura</li>
+<li>Un video adicional de 20 a 40 segundos dedicado a tu producto en TikTok, Facebook e Instagram</li>
+<li>Te entrego ese video y 5 fotos en total para tus redes orgánicas</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Protagonista%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Protagonista para productos por WhatsApp">Cotizar por WhatsApp</a>
+</article>
+<article class="plan">
+  <span class="tag">Mensual</span>
+  <h3>Patrocinio mensual</h3>
+  <p class="preview">Tu marca en tres aventuras distintas durante el mes.</p>
+  <button type="button" class="toggle" aria-expanded="true" aria-controls="productos-3" hidden>Ver qué incluye</button>
+  <ul id="productos-3"><li>3 aventuras en lugares distintos</li>
+<li>3 álbumes de Facebook y 3 integraciones en videos largos de YouTube</li>
+<li>3 videos de aventura, cada uno en TikTok, Facebook e Instagram</li>
+<li>6 fotos para tus redes orgánicas y un reporte mensual</li></ul>
+  <a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Patrocinio%20mensual%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F" aria-label="Cotizar Patrocinio mensual para productos por WhatsApp">Cotizar por WhatsApp</a>
+</article></div>
+<p class="terms">La marca aporta el producto. Acordamos lugar, fechas y costo antes de grabar. Los traslados especiales se cotizan aparte.</p>
+</div>
+<p class="terms">Identifico cada colaboración en las publicaciones. Los anuncios pagados, la exclusividad y los archivos originales se cotizan por separado. Los resultados anteriores no garantizan vistas, ventas ni reservas.</p>
 </div></section>
-<section class="feat" id="dream-lagoons">
-  <div class="wrap">
-    <div class="eyebrow">Publicación orgánica · 28 de noviembre de 2026 · no fue colaboración</div>
-    <h2>Una foto de Dream Lagoons superó las 483 mil vistas</h2>
-    <p class="lead">Tomé esta foto aérea de la «playa» de Apodaca desde afuera del fraccionamiento. La publiqué por mi cuenta antes de colaborar con el alojamiento.</p>
-    <div class="featgrid">
-      <figure class="photo" style="margin:0">
-        <img src="img/dream_lagoons.jpg" alt="Vista aérea al atardecer de la laguna de Dream Lagoons, Apodaca, rodeada de edificios">
-        <span class="tagnew">Foto en Facebook</span>
-        <figcaption>Dream Lagoons, Apodaca · dron al atardecer</figcaption>
-      </figure>
-      <div>
-        <div class="bignums">
-          <div><b class="num">483,531</b><span>visualizaciones en Facebook del 28 de noviembre al 13 de diciembre</span></div>
-          <div><b class="num">251K</b><span>espectadores de la foto</span></div>
-          <div><b class="num">440K</b><span>vistas en menos de tres días</span></div>
-        </div>
-        <p class="ask">La pregunta que más se repitió fue <b>«¿Cómo se entra?»</b> Para responderla, grabé la experiencia desde un alojamiento en Dream Lagoons.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Resultados por plataforma · 14 dic 2026</div>
-    <h2>Más de 3.1 millones de vistas orgánicas en Facebook en 30 días</h2>
-    <p class="lead">Del 14 de noviembre al 13 de diciembre, 1,282,599 espectadores vieron mi contenido en Facebook. La foto del mar de nubes desde el Cerro de la Silla sumó cerca de 1.4 millones de vistas. Una persona puede ver una publicación varias veces.</p>
-    <div class="stats">
-      <div class="stat"><b class="num" aria-hidden="true">3.1<em>M</em></b><span>3,139,764 vistas orgánicas en Facebook</span><i class="up">14 nov – 13 dic · 30 días</i></div>
-      <div class="stat"><b class="num" aria-hidden="true">564<em>K</em></b><span>564,327 vistas acumuladas y 5,168 compartidos en 12 videos de TikTok</span><i class="up">Publicados del 14 nov al 13 dic</i></div>
-      <div class="stat"><b class="num" aria-hidden="true">306<em>K</em></b><span>305,812 vistas en Instagram, 281,945 orgánicas y 23,867 de anuncios</span><i class="up">14 nov – 13 dic · 30 días</i></div>
-      <div class="stat"><b class="num" aria-hidden="true">103<em>K</em></b><span>103,106 vistas en YouTube y 179 suscriptores netos</span><i class="up">15 nov – 12 dic · 28 días</i></div>
-    </div>
-
-    <div class="split">
-      <div class="chart" role="img" aria-label="Vistas acumuladas en TikTok al 14 de diciembre de 2026. Mirador Loma Larga 279,714. La Huasteca con agua 95,933. Rancho en Apodaca 32,772. Restaurante La Buena Vista 21,171. Navidad en Santiago 19,951.">
-        <h4>Vistas en TikTok por video</h4>
-        <p>Vistas acumuladas al 14 dic 2026 · negocios en turquesa</p>
-        <div class="bar"><span>Mirador Loma Larga</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v num">280K</span></div>
-        <div class="bar"><span>La Huasteca con agua</span><div class="track"><div class="fill" style="width:34.3%"></div></div><span class="v num">96K</span></div>
-        <div class="bar alt"><span>Rancho en Apodaca <small>(negocio)</small></span><div class="track"><div class="fill" style="width:11.7%"></div></div><span class="v num">33K</span></div>
-        <div class="bar alt"><span>Restaurante La Buena Vista <small>(negocio)</small></span><div class="track"><div class="fill" style="width:7.6%"></div></div><span class="v num">21K</span></div>
-        <div class="bar"><span>Navidad en Santiago</span><div class="track"><div class="fill" style="width:7.1%"></div></div><span class="v num">20K</span></div>
-      </div>
-      <figure class="photo" style="margin:0">
-        <img src="img/accion.jpg" alt="Cuatrimoto cruzando el agua en La Huasteca, vista desde dron" loading="lazy">
-        <figcaption>La Huasteca, Santa Catarina · dron 4K</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Videos destacados · cifras al 14 dic 2026</div>
-    <h2>Lo que la gente está viendo</h2>
-    <div class="cases">
-      <article class="case">
-        <img src="img/loma_mini.jpg" alt="Miniatura del video de Loma Larga con la cruz en construcción" loading="lazy">
-        <div class="body">
-          <div class="kind">Mirador · Monterrey</div>
-          <h3>Loma Larga: la cruz más alta del mundo</h3>
-          <div class="kpis"><span><strong>279,714</strong> vistas en TikTok</span><span><strong>7,673</strong> me gusta</span><span><strong>3,095</strong> compartidos</span></div>
-          <div class="kpis"><a class="more" href="https://www.tiktok.com/@ricknomada/video/7707867210248654132">Ver en TikTok →</a> <a class="more" href="https://youtu.be/EkZ62iupFjk">Ver en YouTube →</a></div>
-        </div>
-      </article>
-      <article class="case">
-        <img src="img/mini_huasteca.jpg" alt="Miniatura del video de La Huasteca con agua" loading="lazy">
-        <div class="body">
-          <div class="kind">Parque natural · Santa Catarina</div>
-          <h3>La Huasteca tiene agua otra vez</h3>
-          <div class="kpis"><span><strong>95,933</strong> vistas en TikTok</span><span><strong>3,608</strong> me gusta</span><span><strong>650</strong> compartidos</span></div>
-          <div class="kpis"><a class="more" href="https://www.tiktok.com/@ricknomada/video/7708660599198108929">Ver en TikTok →</a> <a class="more" href="https://youtu.be/46kmwQRlATE">Ver en YouTube →</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="biz">
-  <div class="wrap">
-    <div class="eyebrow">Negocios que ya grabé</div>
-    <h2>Así le fue a los negocios</h2>
-    <p class="lead">Estos recorridos muestran cómo llegar y qué puedes hacer en cada lugar. Cifras acumuladas en TikTok al 14 de diciembre de 2026.</p>
-    <div class="bizgrid">
-      <article class="bizcard">
-        <div class="bignum num">33K</div>
-        <div><div class="kind">Rancho · Agua Fría, Apodaca</div><h3>Escuela de monta en un rancho de Apodaca</h3>
-        <div class="kpis"><span><strong>32,772</strong> vistas en TikTok</span><span><strong>796</strong> me gusta</span><span><strong>162</strong> compartidos</span></div>
-        <p class="mini">En TikTok la gente llega buscando "escuela de monta apodaca" y "agua fría apodaca".</p>
-        <div class="kpis"><a class="more" href="https://www.tiktok.com/@ricknomada/video/7696947226861423879">Ver en TikTok →</a> <a class="more" href="https://youtu.be/d9ni2bTp7J8">Ver en YouTube →</a></div></div>
-      </article>
-      <article class="bizcard">
-        <div class="bignum num">21K</div>
-        <div><div class="kind">Restaurante · Laguna de Sánchez, Santiago</div><h3>Restaurante La Buena Vista</h3>
-        <div class="kpis"><span><strong>21,171</strong> vistas en TikTok</span><span><strong>719</strong> me gusta</span><span><strong>298</strong> compartidos</span></div>
-        <p class="mini">Restaurante con vista a la sierra, a unos minutos del campo de cempasúchil.</p>
-        <a class="more" href="https://www.tiktok.com/@ricknomada/video/7687753606883216658">Ver en TikTok →</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Audiencia</div>
-    <h2>Planes que la gente busca y comparte</h2>
-    <div class="aud">
-      <div class="card">
-        <div class="k">La Huasteca</div>
-        <div class="val num">650</div>
-        <p class="lead" style="font-size:15px;margin:0">veces se compartió el video de La Huasteca con agua en TikTok. Cifra al 14 dic 2026.</p>
-      </div>
-      <div class="card">
-        <div class="k">Navidad en Santiago</div>
-        <div class="val num">439</div>
-        <p class="lead" style="font-size:15px;margin:0">veces se compartió el recorrido por Navidad Mágica en TikTok. Cifra al 14 dic 2026.</p>
-      </div>
-      <div class="card">
-        <div class="k">Búsquedas que llevaron a mis videos</div>
-        <div class="q">
-          <span>escuela de monta apodaca</span><span>agua fría apodaca</span><span>santa isabel monterrey lago</span><span>cuando cae la nieve en chipinque</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="lugares">
-  <div class="wrap">
-    <div class="eyebrow">Para lugares y experiencias</div>
-    <h2>Tu lugar, contado como un plan</h2>
-    <p class="lead">Videos de experiencia: cómo llegar, qué hay, cuánto cuesta y cómo se vive, con mi opinión real. Cuando hay colaboración, se publica identificada como tal.</p>
-    <div class="do">
-      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z" fill="#f07a3a"/></svg></div><h3>TikTok "a dónde ir"</h3><p>De 1 minuto o más, con voz, subtítulos, efectos y la ubicación de tu lugar.</p></div>
-      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg></div><h3>Tomas de dron 4K</h3><p>Tu lugar visto desde arriba, donde el espacio aéreo y el clima lo permiten.</p></div>
-      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#f07a3a"/></svg></div><h3>Video largo</h3><p>Un episodio de YouTube con tu lugar como protagonista, cuando la historia da para un video largo.</p></div>
-      <div class="card"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a3a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reporte a 7 días</h3><p>Te mando las capturas reales de vistas, me gusta y comentarios de tu video.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="paquetes">
-  <div class="wrap">
-    <div class="eyebrow">Paquetes</div>
-    <h2>Paquetes para lugares</h2>
-    <p class="lead">Cada propuesta se cotiza según el alcance, la distancia y el uso del material. No prometo vistas, reservas ni viralidad: te entrego lo acordado y un reporte con los resultados reales.</p>
-    <div class="packs">
-      <div class="pack">
-        <h3>Producción vertical</h3>
-        <ul>
-          <li>Video vertical editado de 20 a 60 segundos</li>
-          <li>Una revisión para corregir datos</li>
-          <li>Para publicar en tus propias redes (uso orgánico)</li>
-          <li>No se publica en las cuentas de RickNómada</li>
-        </ul>
-        <a class="btn ghost" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20cotizar%20el%20paquete%20Producci%C3%B3n%20vertical.">Solicitar cotización</a>
-      </div>
-      <div class="pack">
-        <h3>A dónde ir</h3>
-        <ul>
-          <li>Visita y grabación en tu lugar</li>
-          <li>Video de experiencia de ~1 minuto en TikTok</li>
-          <li>Adaptación para Facebook e Instagram</li>
-          <li>Publicación de fotos si hay material y encaja</li>
-          <li>Reporte de resultados a 7 días</li>
-        </ul>
-        <a class="btn ghost" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20cotizar%20el%20paquete%20A%20d%C3%B3nde%20ir.">Solicitar cotización</a>
-      </div>
-      <div class="pack star">
-        <span class="badge">El más completo</span>
-        <h3>Protagonista</h3>
-        <div class="launch">Para lugares con experiencia: cabañas, kayaks, ranchos, eventos</div>
-        <ul>
-          <li><b>Video largo de YouTube</b> cuando la historia lo sostiene</li>
-          <li>TikTok de experiencia</li>
-          <li>Dos cortos adaptados para YouTube, Facebook e Instagram</li>
-          <li>Reporte de resultados a 7 y a 30 días</li>
-        </ul>
-        <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20cotizar%20el%20paquete%20Protagonista.">Solicitar cotización</a>
-      </div>
-      <div class="pack">
-        <h3>A tu medida</h3>
-        <ul>
-          <li>Directo en vivo, temporadas o varios lugares</li>
-          <li>Material para tu página o tus anuncios (licencia aparte)</li>
-          <li>Dron, tomas crudas, artículo o recorrido 360: se cotizan aparte</li>
-        </ul>
-        <a class="btn ghost" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20quiero%20cotizar%20el%20paquete%20A%20tu%20medida.">Solicitar cotización</a>
-      </div>
-    </div>
-    <div class="why">
-      <div class="whynum num">508 h</div>
-      <p><b>Por qué un video largo.</b> Un TikTok se mueve unos días; un video de YouTube se sigue encontrando en búsquedas y recomendaciones por meses. El de Loma Larga sumó 508 horas vistas en sus primeros 5 días.</p>
-    </div>
-    <p class="note">Las colaboraciones se publican marcadas como colaboración, como piden TikTok, YouTube y Facebook. Visita, traslado y consumo se acuerdan en cada propuesta.</p>
-  </div>
-</section>
-
-
-<section id="productos" class="biz">
-  <div class="wrap">
-    <div class="eyebrow">Para marcas y productos</div>
-    <h2>Tu producto en mis aventuras</h2>
-    <p class="lead">Imagínate un mirador en la sierra. Abro el álbum de Facebook con la mejor vista y, entre las fotos del recorrido, aparece tu bebida recién preparada con las montañas de fondo. En el video se ve cómo la preparo y la disfruto al llegar.</p>
-    <div class="packs">
-      <div class="pack">
-        <h3>Presencia</h3>
-        <ul><li>Foto del producto preparado en un álbum de paisajes de Facebook, con tu logo y tu usuario</li><li>Mención en el texto del álbum</li><li>Aparición de 8 a 12 segundos en una aventura de TikTok, también en Reels de Facebook e Instagram</li><li>Reporte a los 7 días</li></ul>
-        <a class="btn ghost" aria-label="Cotizar Presencia para productos por WhatsApp" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Presencia%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F">Cotizar por WhatsApp</a>
-      </div>
-      <div class="pack star">
-        <span class="badge">Recomendado</span><h3>Aventura</h3>
-        <ul><li>Todo lo de Presencia</li><li>De 25 a 40 segundos en un video largo de YouTube para mostrar cómo preparo o uso tu producto</li><li>Enlace de pedidos en la descripción</li><li>3 fotos para tus redes orgánicas</li><li>Reportes a los 7 y 30 días</li></ul>
-        <a class="btn" aria-label="Cotizar Aventura para productos por WhatsApp" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Aventura%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F">Cotizar por WhatsApp</a>
-      </div>
-      <div class="pack">
-        <h3>Protagonista</h3>
-        <ul><li>Todo lo de Aventura</li><li>Un video adicional de 20 a 40 segundos dedicado a tu producto en TikTok, Facebook e Instagram</li><li>Te entrego ese video y 5 fotos en total para tus redes orgánicas</li></ul>
-        <a class="btn ghost" aria-label="Cotizar Protagonista para productos por WhatsApp" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Protagonista%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F">Cotizar por WhatsApp</a>
-      </div>
-      <div class="pack">
-        <h3>Patrocinio mensual</h3>
-        <ul><li>3 aventuras en lugares distintos</li><li>3 álbumes de Facebook y 3 integraciones en videos largos de YouTube</li><li>3 videos de aventura, cada uno en TikTok, Facebook e Instagram</li><li>6 fotos para tus redes orgánicas y un reporte mensual</li></ul>
-        <a class="btn ghost" aria-label="Cotizar Patrocinio mensual para productos por WhatsApp" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20la%20opci%C3%B3n%20Patrocinio%20mensual%20para%20mi%20producto.%20%C2%BFMe%20compartes%20una%20cotizaci%C3%B3n%3F">Cotizar por WhatsApp</a>
-      </div>
-    </div>
-    <p class="note">La marca aporta el producto. Acordamos el lugar, las fechas y el costo antes de grabar. Identifico la colaboración en cada publicación. Traslados especiales, anuncios pagados y exclusividad se cotizan aparte. Las vistas y ventas pueden variar.</p>
-  </div>
-</section>
-
-<section id="cabana-en-linea" class="soon">
-  <div class="wrap">
-    <div class="eyebrow">Próximamente · Para cabañas y quintas</div>
-    <h2>Tu cabaña en línea, con recorrido 360</h2>
-    <p class="lead">Que tus clientes recorran tu cabaña desde el celular antes de reservar: entran a la sala, pasan a las recámaras, salen a la terraza. Y que aparten fecha en tu propia página, sin intermediarios.</p>
-    <div class="soongrid">
-      <div class="tourmock" aria-hidden="true">
-        <div class="pano"></div>
-        <div class="hs h1"><span>›</span> Terraza</div>
-        <div class="hs h2"><span>›</span> Recámara</div>
-        <div class="scenes"><i class="on">Sala</i><i>Cocina</i><i>Recámara</i><i>Terraza</i><i>Alberca</i></div>
-        <div class="deg">360°</div>
-        <div class="ej">Vista de ejemplo</div>
-      </div>
-      <div class="soonpacks">
-        <div class="pack">
-          <span class="badge soonb">Próximamente</span>
-          <h3>Recorrido 360</h3>
-          
-          <ul>
-            <li>Fotos 360 de cada espacio, unidas con flechas para moverse</li>
-            <li>Un link para tu WhatsApp, Facebook, Instagram o página web</li>
-            <li>Opcional, se cotiza aparte de los paquetes</li>
-          </ul>
-        </div>
-        <div class="pack">
-          <span class="badge soonb">Próximamente</span>
-          <h3>Página con agenda</h3>
-          
-          <ul>
-            <li>Tu propia página con tu dominio, fotos, mapa y precios</li>
-            <li>Recorrido 360 opcional</li>
-            <li>Calendario de fechas disponibles y solicitudes de reserva</li>
-            <li>Servidor, dominio y cambios incluidos en la mensualidad</li>
-          </ul>
-        </div>
-        <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20me%20interesa%20el%20recorrido%20360%20para%20mi%20caba%C3%B1a.">Quiero apartar mi lugar</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Cómo trabajamos</div>
-    <h2>De un mensaje a tu video publicado</h2>
-    <div class="steps">
-      <div class="step"><div class="n num">01</div><h3>Platicamos</h3><p>Me cuentas qué ofrece tu lugar o producto y qué quieres que la gente sepa.</p></div>
-      <div class="step"><div class="n num">02</div><h3>Grabamos</h3><p>Grabo la visita o el uso de tu producto en una salida acordada.</p></div>
-      <div class="step"><div class="n num">03</div><h3>Revisas</h3><p>Te enseño el video antes de publicarlo para corregir datos y precios.</p></div>
-      <div class="step"><div class="n num">04</div><h3>Publicamos</h3><p>Si el paquete incluye difusión, publico y te envío los resultados. Si es solo producción, te entrego el video.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contacto">
-  <div class="wrap contact">
-    <div>
-      <div class="eyebrow">Contacto</div>
-      <h2>Hablemos de tu proyecto</h2>
-      <div class="phone num">81 2443 0038</div>
-      <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20de%20Rickn%C3%B3mada%20y%20me%20interesa%20un%20video%20para%20mi%20negocio.">Escribir por WhatsApp</a>
-      <div class="socials">
-        <a class="chip" href="https://www.tiktok.com/@ricknomada">TikTok</a>
-        <a class="chip" href="https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw">YouTube</a>
-        <a class="chip" href="https://www.facebook.com/ricknomadamx">Facebook</a>
-        <a class="chip" href="https://www.instagram.com/ricknomada/">Instagram</a>
-      </div>
-    </div>
-    <figure class="photo" style="margin:0">
-      <img src="img/ricardo.jpg" alt="Ricardo, de RickNómada, grabando en Doctor González, Nuevo León" loading="lazy">
-      <figcaption>Ricardo · Doctor González, N.L.</figcaption>
-    </figure>
-  </div>
+<section id="contacto" class="contact block wrap">
+<div><div class="tag kicker">Contacto</div><h2>¿Qué tienes en mente?</h2>
+<p>Cuéntame qué lugar o producto quieres mostrar, en qué municipio y para cuándo. Te propongo un plan y te paso la cotización por WhatsApp.</p>
+<a class="cta" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20y%20quiero%20platicarte%20de%20mi%20proyecto.">Escribir por WhatsApp ↗</a></div>
+<div class="process"><div><b>Definimos el plan</b><p>Elegimos formatos, fechas y derechos de uso.</p></div><div><b>Grabo la experiencia</b><p>Antes de publicar, revisamos los datos del negocio.</p></div><div><b>Te comparto los resultados</b><p>Recibes los enlaces y las métricas según el plan. Si contrataste solo producción, te entrego el archivo.</p></div></div>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">RickNómada · Monterrey, Nuevo León · Actualizado el 21 de diciembre de 2026 · Meta Business Suite, Metricool y vidIQ</div>
-</footer>
+<footer><div class="wrap"><b>RickNómada · Monterrey, N.L.</b><nav class="links" aria-label="Redes sociales"><a href="https://www.facebook.com/ricknomadamx">Facebook</a>
+<a href="https://www.tiktok.com/@ricknomada">TikTok</a>
+<a href="https://www.instagram.com/ricknomada/">Instagram</a>
+<a href="https://www.youtube.com/channel/UC19cDx2hOtuPdsCaMixwXbw">YouTube</a></nav><small>Actualizado el 21 dic 2026</small></div></footer>
+<script>
+const mobile=matchMedia('(max-width:590px)')
+for (const button of document.querySelectorAll('.toggle')) {
+  const items=document.getElementById(button.getAttribute('aria-controls'))
+  function expand(open) {
+    items.hidden=!open
+    button.textContent=open?'Ocultar detalles −':'Ver qué incluye +'
+    button.setAttribute('aria-expanded',String(open))
+  }
+  function resize() {
+    button.hidden=!mobile.matches
+    expand(!mobile.matches)
+  }
+  resize()
+  mobile.addEventListener('change',resize)
+  button.addEventListener('click',()=>expand(items.hidden))
+}
+const links = document.querySelectorAll('.switch a')
+function selectPlan(scroll) {
+  const hash = location.hash
+  const selected = hash === '#productos' ? hash : '#lugares'
+  for (const link of links) {
+    const active = link.hash === selected
+    document.querySelector(link.hash).hidden = !active
+    if (active) link.setAttribute('aria-current','true')
+    else link.removeAttribute('aria-current')
+  }
+  if (scroll && (hash === '#lugares' || hash === '#productos')) {
+    document.getElementById('paquetes').scrollIntoView()
+  }
+  if (hash === '#dream-lagoons' || hash.startsWith('#caso-')) {
+    const target = document.getElementById(hash.slice(1))
+    const details = target?.closest('details')
+    if (details) details.open = true
+    if (scroll && target) target.scrollIntoView()
+  }
+}
+selectPlan(false)
+window.addEventListener('load',()=>selectPlan(true))
+window.addEventListener('hashchange',()=>selectPlan(true))
+for (const link of links) link.addEventListener('click',e=>{
+  if (link.hash===location.hash) { e.preventDefault();selectPlan(true) }
+})
+</script>
 </body>
 </html>
