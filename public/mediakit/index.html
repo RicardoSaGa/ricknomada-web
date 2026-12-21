@@ -211,7 +211,18 @@ html,body{overflow-x:clip}
 .bignums div:not(:first-child) b{font-size:clamp(25px,7vw,40px)}
 @media (max-width:380px){.stats,.bignums{grid-template-columns:1fr}.bignums div:first-child b{font-size:48px}}
 </style>
-</head>
+<style>
+.rutas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:32px 0}
+.rutas img{width:100%;height:auto;border-radius:12px;aspect-ratio:16/9}
+.rutas h3{font:400 1.65rem/1.25 var(--display);margin:10px 0}
+.rutas small,.rutas a,.guia a{color:#70d5d0;font-weight:700}
+.rutas small{display:block;margin-top:16px}
+.rutas p{margin:0 0 12px}
+.corte{border-top:1px solid var(--line);padding-top:22px;margin-top:26px;color:var(--mute)}
+.corte strong{color:var(--stone)}
+.feat .photo img,.contact .photo img,.case img{aspect-ratio:auto;height:auto;object-fit:contain}
+@media(max-width:800px){.rutas{grid-template-columns:1fr;gap:32px}.hero .bg{background-position:68% center}}
+</style></head>
 <body>
 
 <header class="hero">
@@ -227,11 +238,21 @@ html,body{overflow-x:clip}
       <a class="chip" href="https://www.instagram.com/ricknomada/">Instagram @ricknomada</a>
     </div>
     <a class="btn" href="https://wa.me/528124430038?text=Hola%20Ricardo%2C%20vi%20tu%20media%20kit%20de%20Rickn%C3%B3mada%20y%20me%20interesa%20un%20video%20para%20mi%20negocio.">Hablemos de tu lugar <small>WhatsApp 81 2443 0038</small></a>
-    <div class="stamp">Actualizado el 14 de diciembre de 2026 · Meta Business Suite y Metricool</div>
+    <div class="stamp">Actualizado el 21 de diciembre de 2026 · Meta Business Suite, Metricool y vidIQ</div>
   </div>
 </header>
 
 <main>
+<section id="colaboraciones"><div class="wrap">
+<h2>Tres experiencias que grabé en Nuevo León</h2>
+<p class="lead">En Santiago junté dos paradas en un solo video. En Apodaca entré a un departamento para responder la pregunta que me hicieron después de ver la laguna desde el aire.</p>
+<div class="rutas">
+<article><img src="img/kayak.jpg" alt="En kayak por la presa La Boca" width="960" height="540"><small>Santiago · Kayak</small><h3>Fishing Depot</h3><p>Así se ve la presa desde el agua. Grabé la salida en kayak y el recorrido entre las montañas.</p><a href="https://youtu.be/8FfPebjGUYk?t=61">Ver la salida en kayak →</a></article>
+<article><img src="img/flotante.jpg" alt="Terraza sobre la presa y plato de pulpo" width="960" height="540"><small>Santiago · Restaurante</small><h3>El Flotante</h3><p>Después de remar, me senté a comer sobre la presa. Enseñé la vista desde la mesa y el pulpo que me sirvieron.</p><a href="https://youtu.be/8FfPebjGUYk?t=497">Ir al restaurante →</a></article>
+<article><img src="img/olivo.jpg" alt="Comedor del departamento en Dream Lagoons" width="960" height="540"><small>Apodaca · Hospedaje</small><h3>Olivo House</h3><p>¿Cómo es por dentro un departamento en Dream Lagoons? Recorrí los espacios y mostré cómo se accede a la laguna.</p><a href="https://youtu.be/NGgdByrkS0U">Ver el recorrido →</a></article>
+</div><p class="guia">También puedes agregar una guía en RickNomada.com a tu paquete. <a href="https://ricknomada.com/posts/dream-lagoons-apodaca/">Leer la guía de Dream Lagoons →</a></p>
+<div class="corte"><strong>Comunidad en diciembre de 2026</strong><p>TikTok · 2,703 seguidores e Instagram · 44 seguidores (19 dic). Facebook · 1,536 seguidores (20 dic). YouTube · 1,240 suscriptores y 302,720 vistas acumuladas (21 dic).</p><p>Del 13 al 19 de diciembre, Facebook registró 201 mil visualizaciones y 105 mil espectadores únicos.</p></div>
+</div></section>
 <section class="feat" id="dream-lagoons">
   <div class="wrap">
     <div class="eyebrow">Publicación orgánica · 28 de noviembre de 2026 · no fue colaboración</div>
@@ -252,11 +273,7 @@ html,body{overflow-x:clip}
         <p class="ask">La pregunta que más se repitió fue <b>«¿Cómo se entra?»</b> Para responderla, grabé la experiencia desde un alojamiento en Dream Lagoons.</p>
       </div>
     </div>
-    <div class="dlstrip">
-      <img src="img/dl_portada.jpg" alt="Laguna de Dream Lagoons con muelle, playa de arena y palapas" loading="lazy">
-      <img src="img/dl_arriba.jpg" alt="Laguna de Dream Lagoons vista desde arriba con dron" loading="lazy">
-      <img src="img/dl_torres.jpg" alt="Dream Lagoons rodeado de torres y casas de Apodaca" loading="lazy">
-    </div>
+
   </div>
 </section>
 
@@ -515,7 +532,7 @@ html,body{overflow-x:clip}
 </main>
 
 <footer>
-  <div class="wrap">RickNómada · Monterrey, Nuevo León · Actualizado el 14 de diciembre de 2026 · Meta Business Suite (Facebook e Instagram) y Metricool (TikTok y YouTube).</div>
+  <div class="wrap">RickNómada · Monterrey, Nuevo León · Actualizado el 21 de diciembre de 2026 · Meta Business Suite, Metricool y vidIQ</div>
 </footer>
 </body>
 </html>
