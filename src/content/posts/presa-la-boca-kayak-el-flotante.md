@@ -3,11 +3,12 @@ title: "Presa La Boca en kayak y comida en El Flotante: cuánto gastas en un dí
 description: "Remé en kayak hasta la isla del fondo de la Presa La Boca y comí sobre el agua en El Flotante. Te cuento cuánto cuesta la entrada, el kayak y la comida, los horarios y cómo evitar el aire fuerte."
 tipo: lugar
 pubDatetime: 2026-12-23T19:30:00-06:00
+modDatetime: 2026-12-23T20:15:00-06:00
 draft: false
 featured: false
 tags: ["presas", "planes", "santiago", "kayak"]
-portada: ../../assets/rutas/presa-la-boca-kayak/kayak.jpg
-portadaAlt: "Ricardo remando en un kayak azul en la Presa La Boca con las montañas de Santiago al fondo"
+portada: ../../assets/rutas/presa-la-boca-kayak/puente-de-la-isla.jpg
+portadaAlt: "El puentecito de piedra escondido detrás de la isla de la Presa La Boca, visto desde la punta de un kayak azul"
 municipio: "Santiago, N.L."
 comoLlegar: "Por la Carretera Nacional rumbo a Santiago. Fishing Depot (renta de kayaks) está en la Carretera Nacional, col. San Javier; el malecón de La Boca queda a unos minutos."
 costo: "Entrada a la presa: $50 por auto. Kayak individual desde $200 la hora. Comida en El Flotante: $1,230 para dos en mi caso (sin propina)"
@@ -17,8 +18,16 @@ dificultad: "Fácil si nunca has remado; te dan chaleco y explicación. Con aire
 mapa: "https://www.google.com/maps/search/?api=1&query=Presa+La+Boca+Santiago+Nuevo+Leon"
 video: { id: "8FfPebjGUYk", titulo: "El puente ESCONDIDO tras la isla de la Presa La Boca" }
 galeria:
+  - { src: ../../assets/rutas/presa-la-boca-kayak/bajo-el-puente.jpg, alt: "Ricardo remando en kayak con chaleco naranja justo debajo del arco del puente escondido, en la Presa La Boca" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/llegando-a-la-isla.jpg, alt: "El canal junto a la isla de la Presa La Boca, con palmas de un lado y árboles secos saliendo del agua" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/dron-kayak-montanas.jpg, alt: "Vista de dron: Ricardo en un kayak azul en medio de la Presa La Boca, con la sierra de Santiago al fondo" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/remando-en-la-presa.jpg, alt: "Remando en kayak en la Presa La Boca con el agua ya tranquila, por la tarde" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/brazos-abiertos-kayak.jpg, alt: "Con los brazos abiertos arriba del kayak, a media presa y con el cielo despejándose" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/muelle-el-flotante.jpg, alt: "El muelle del malecón de donde sale la lancha a El Flotante" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/lancha-a-el-flotante.jpg, alt: "Llegando en lancha a El Flotante, el restaurante de dos pisos que está sobre la presa" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/el-flotante-desde-la-lancha.jpg, alt: "El Flotante sobre el agua con las montañas de Santiago alrededor" }
   - { src: ../../assets/rutas/presa-la-boca-kayak/flotante-terraza-pulpo.jpg, alt: "La terraza de El Flotante con la sierra de fondo y el pulpo zarandeado que me sirvieron" }
-  - { src: ../../assets/rutas/presas-nuevo-leon/04_la_boca_2024.jpg, alt: "El malecón de la Presa La Boca con el agua cubriendo los postes, en noviembre de 2024" }
+  - { src: ../../assets/rutas/presa-la-boca-kayak/patos-malecon.jpg, alt: "Patos descansando en el malecón de la Presa La Boca, frente a los barcos y restaurantes" }
 cerca:
   - { nombre: "Fishing Depot", tipo: "Renta de kayaks y tienda de pesca", nota: "WhatsApp 81 1783 2511 · IG @fishing.depot.mx", url: "https://fishingdepot.mx" }
   - { nombre: "El Flotante", tipo: "Restaurante sobre la presa", nota: "IG @elflotante_rest · la lancha va por ti si vas a comer", url: "https://elflotanterestaurante.com.mx" }

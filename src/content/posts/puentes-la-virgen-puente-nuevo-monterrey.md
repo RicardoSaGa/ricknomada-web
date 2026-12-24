@@ -3,6 +3,7 @@ title: "Crucé los 2 puentes nuevos de Monterrey: Puente La Virgen y Puente Nuev
 description: "Fui a los dos puentes peatonales nuevos sobre el río Santa Catarina: medidas, cuánto costaron según la prensa, por dónde se sube, cuánta gente pasa y cómo está la estación del metro."
 tipo: lugar
 pubDatetime: 2026-12-23T19:45:00-06:00
+modDatetime: 2026-12-23T20:15:00-06:00
 draft: false
 featured: false
 tags: ["monterrey", "miradores", "gratis", "planes"]
@@ -15,12 +16,18 @@ horario: "No encontré un horario oficial publicado. Fui de día y al anochecer 
 tiempo: "Cruzar cada uno toma unos minutos; para los dos con fotos, 1 a 2 horas"
 dificultad: "Fácil arriba del puente. Lo difícil es llegar: del lado de Constitución no encontré un paso peatonal seguro"
 mapa: "https://www.google.com/maps/search/?api=1&query=Torre+Rise+Monterrey"
+video: { id: "S-cLYCzPCR0", titulo: "¿900 MILLONES para esto? Crucé los 2 puentes de Monterrey" }
 galeria:
   - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/puente-la-virgen.jpg, alt: "El Puente La Virgen con su estructura en forma de X y la escultura de la Virgen en medio, con el Cerro de la Silla al fondo" }
   - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/la-virgen.jpg, alt: "La escultura dorada de la Virgen de Guadalupe en medio del puente, con flores y una persona sentada a sus pies" }
-  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/puente-nuevo-atardecer.jpg, alt: "El arco del Puente Nuevo al atardecer, con la escultura naranja del león en medio y el tráfico de Constitución a un lado" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/virgen-desde-la-pasarela.jpg, alt: "La Virgen a contraluz desde la pasarela, con la estructura en X del puente arriba y flores blancas a los lados" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/arco-puente-nuevo-dron.jpg, alt: "El arco completo del Puente Nuevo desde el dron: el león en medio, casi sin gente, y el Puente La Virgen al fondo" }
   - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/escultura-leon.jpg, alt: "La escultura naranja del león arriba del Puente Nuevo, bajo los cables del arco" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/puente-nuevo-atardecer.jpg, alt: "El arco del Puente Nuevo al atardecer, con la escultura naranja del león en medio y el tráfico de Constitución a un lado" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/pasarela-vacia.jpg, alt: "La pasarela del Puente La Virgen vacía a media mañana, con jardineras y bancas" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/torres-desde-el-puente.jpg, alt: "La Torre Rise y la Torre BBVA vistas desde la pasarela del Puente Nuevo" }
   - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/estacion-obispado-obra.jpg, alt: "La estación Obispado de la Línea 4 del metro todavía en obra, con grúas y maquinaria, de noche" }
+  - { src: ../../assets/rutas/puentes-la-virgen-puente-nuevo/acceso-en-obra.jpg, alt: "Paso cerrado con valla y letrero de solo personal autorizado, junto a la estación del metro en obra" }
 fuentes:
   - { nombre: "Publimetro: Puente La Virgen, ubicación y características (13 dic 2026)", url: "https://www.publimetro.com.mx/nuevo-leon/2026/12/13/nuevo-puente-la-virgen-de-monterrey-ubicacion-y-caracteristicas/" }
   - { nombre: "Excélsior: inauguran el puente peatonal La Virgen", url: "https://www.excelsior.com.mx/nacional/inaugura-samuel-garcia-puente-peatonal-virgen-nuevo-leon" }
