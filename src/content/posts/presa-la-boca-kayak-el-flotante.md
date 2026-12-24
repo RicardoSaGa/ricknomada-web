@@ -3,15 +3,15 @@ title: "Presa La Boca en kayak y comida en El Flotante: cuánto gastas en un dí
 description: "Remé en kayak hasta la isla del fondo de la Presa La Boca y comí sobre el agua en El Flotante. Te cuento cuánto cuesta la entrada, el kayak y la comida, los horarios y cómo evitar el aire fuerte."
 tipo: lugar
 pubDatetime: 2026-12-23T19:30:00-06:00
-draft: true
+draft: false
 featured: false
 tags: ["presas", "planes", "santiago", "kayak"]
 portada: ../../assets/rutas/presa-la-boca-kayak/kayak.jpg
 portadaAlt: "Ricardo remando en un kayak azul en la Presa La Boca con las montañas de Santiago al fondo"
 municipio: "Santiago, N.L."
 comoLlegar: "Por la Carretera Nacional rumbo a Santiago. Fishing Depot (renta de kayaks) está en la Carretera Nacional, col. San Javier; el malecón de La Boca queda a unos minutos."
-costo: "Entrada a la presa: $50 por auto. Kayak individual desde ~$200 la hora (lista de 2023, confirma al reservar). Comida en El Flotante: ~$1,230 para dos en mi caso"
-horario: "Fishing Depot: lun, mié, jue y vie 10:00–18:00; sáb y dom 7:00–15:00; martes cerrado. El Flotante: todos los días 12:00–21:00 (puede variar en fiestas)"
+costo: "Entrada a la presa: $50 por auto. Kayak individual desde $200 la hora. Comida en El Flotante: $1,230 para dos en mi caso (sin propina)"
+horario: "Fishing Depot: lun, mié, jue y vie 10:00–18:00; sáb y dom 7:00–15:00; martes cerrado. El Flotante: lunes cerrado; mar y mié 12:00–24:00; jue a sáb 12:00–2:00; dom 12:00–22:00"
 tiempo: "Medio día: 1 a 2 horas de kayak + comida"
 dificultad: "Fácil si nunca has remado; te dan chaleco y explicación. Con aire fuerte se pone pesado"
 mapa: "https://www.google.com/maps/search/?api=1&query=Presa+La+Boca+Santiago+Nuevo+Leon"
@@ -26,7 +26,8 @@ fuentes:
   - { nombre: "Fishing Depot — sitio oficial (dirección, WhatsApp y horario de renta de kayaks)", url: "https://fishingdepot.mx" }
   - { nombre: "El Mañana: cuánto cuesta entrar a la Presa La Boca ($50 por auto, abril 2025)", url: "https://elmanana.com.mx/nacional/2025/4/14/semana-santa-2025-esto-es-lo-que-cuesta-entrar-la-presa-la-boca-en-estas-vacaciones-147299.html" }
   - { nombre: "ABC Noticias: La Boca lidera el nivel de llenado (Conagua, 13 dic 2026)", url: "https://abcnoticias.mx/local/2026/12/14/presas-en-nl-la-boca-lidera-el-nivel-de-llenado-en-el-estado-298489.html" }
-  - { nombre: "El Flotante — menú oficial (precios consultados el 19 dic 2026)", url: "https://elflotanterestaurante.com.mx/menu.html" }
+  - { nombre: "El Flotante — sucursales y horario oficial", url: "https://elflotanterestaurante.com.mx/eventos.html" }
+  - { nombre: "El Flotante — menú oficial (precios consultados el 23 dic 2026)", url: "https://elflotanterestaurante.com.mx/menu.html" }
 ---
 
 Esto es un día normal en Santiago: **remar en kayak entre montañas, cruzar por debajo de un puente escondido detrás de una isla y comer sobre el agua**. El 17 de diciembre de 2026 me fui a la Presa La Boca y aquí te dejo todo lo que gasté, los horarios y lo que me hubiera gustado saber antes.
@@ -41,7 +42,7 @@ La Boca está **prácticamente llena**: Conagua la reportó en **98.94 %** al 13
 
 Empezamos en **Fishing Depot**, una tienda de pesca sobre la Carretera Nacional (col. San Javier, Santiago) que también renta kayaks y paddle boards para meterte a La Boca. Te dan **chaleco y una explicación de cómo remar y qué hacer si te volteas**.
 
-**Precios de referencia** (de su lista "a partir de abril de 2023"; pueden haber cambiado, confírmalos por WhatsApp al reservar):
+**Precios** (los que tienen vigentes; igual pregunta al reservar por si cambian):
 
 | Qué | 1 hora | 2 horas |
 |---|---|---|
@@ -74,7 +75,7 @@ En el malecón puedes caminar, ver los patos y esperar la lancha del restaurante
 
 **El Flotante** es un restaurante que está literal sobre la presa. **Si vas a comer, la lancha va por ti al malecón sin costo.** Desde la terraza tienes la sierra de Santiago enfrente; es de las mejores vistas para comer cerca de Monterrey.
 
-Lo que pedimos y lo que cuesta según su menú oficial (consultado el 19 de diciembre de 2026):
+Lo que pedimos y lo que cuesta según su menú oficial (consultado el 23 de diciembre de 2026):
 
 - Pulpo zarandeado: **$680**
 - Arrachera: **$450**
@@ -82,7 +83,7 @@ Lo que pedimos y lo que cuesta según su menú oficial (consultado el 19 de dici
 
 **Total: $1,230 para dos, sin propina.** Otros precios de referencia: aguachile de $270 a $350, cóctel de camarón desde $145, taco gobernador $115 y torre de mariscos $500.
 
-**Horario:** todos los días de 12:00 a 21:00 (en fiestas puede variar; mejor confirma en sus redes).
+**Horario (según su sitio oficial):** lunes cerrado; martes y miércoles de 12:00 a 24:00; jueves a sábado de 12:00 a 2:00; domingo de 12:00 a 22:00. En Google Maps aparece otro horario, así que si vas en fechas de fiesta confírmalo en sus redes o al (81) 1771 0186.
 
 ## ¿Cuánto gastas en total?
 
@@ -103,7 +104,7 @@ Si quieres gastar menos, la comida es lo que más pesa: con un aguachile y un c�
 
 ## Consejos rápidos
 
-1. **Ve entre semana y temprano** (pero no en martes si quieres kayak).
+1. **Ve entre semana y temprano**, pero ojo: Fishing Depot cierra los **martes** y El Flotante los **lunes**. Para hacer las dos cosas, de miércoles a viernes.
 2. Reserva el kayak por WhatsApp y pregunta cómo está el viento antes de salir de Monterrey.
 3. Lleva funda o correa para el celular: si te caes del kayak, lo pierdes.
 4. Bloqueador y gorra: en el agua el sol pega doble.
