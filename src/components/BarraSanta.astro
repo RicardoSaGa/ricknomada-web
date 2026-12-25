@@ -1,0 +1,29 @@
+---
+// Barra de Nochebuena (24 dic 2026). Se quita sola el 25 a mediodía. Se puede borrar después.
+const { pathname } = Astro.url;
+---
+{!pathname.startsWith("/santa") && (
+  <a class="bs" href="/santa/" data-evento="barra-santa" data-eta="2026-12-25T01:44:00-06:00" data-fin="2026-12-25T12:00:00-06:00" hidden>
+    <span aria-hidden="true">🎅</span><span class="bs-t">Sigue a Santa en vivo</span><b>Síguelo →</b>
+  </a>
+)}
+<script is:inline>
+(() => {
+  const pinta = () => document.querySelectorAll(".bs[data-eta]").forEach(b => {
+    const t = Date.now(), eta = Date.parse(b.dataset.eta), m = Math.ceil((eta - t) / 60000);
+    b.hidden = t > Date.parse(b.dataset.fin);
+    b.querySelector(".bs-t").textContent = m > 0
+      ? "Santa llega a Monterrey: " + (m >= 60 ? Math.floor(m / 60) + " h " : "") + (m % 60) + " min"
+      : t < eta + 60000 ? "¡Santa está en Monterrey!" : "Santa ya pasó por Monterrey";
+  });
+  pinta();
+  if (!window.__barraSanta) { window.__barraSanta = setInterval(pinta, 15000); }
+})();
+</script>
+<style>
+  .bs { display: flex; align-items: center; justify-content: center; gap: .55rem; height: 46px; padding: 0 10px; white-space: nowrap; background: #b3202a; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  @media (max-width: 420px) { .bs { font-size: 15px; gap: .4rem; } }
+  .bs[hidden] { display: none; }
+  .bs b { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+  .bs:hover { background: #98161f; }
+</style>

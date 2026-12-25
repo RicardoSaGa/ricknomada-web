@@ -6,6 +6,7 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import BarraSanta from "@/components/BarraSanta.astro";
 
 type Props = { sobreFoto?: boolean };
 const { sobreFoto = false } = Astro.props;
@@ -24,6 +25,8 @@ const activo = (h: string) => ruta.startsWith(h);
 ---
 
 <a id="skip-to-content" href="#main-content" class="saltar">{t.a11y.skipToContent}</a>
+
+<BarraSanta />
 
 <header class:list={["cab", { sobre: sobreFoto }]}>
   <div class="cab-in max-w-sitio">
@@ -62,6 +65,7 @@ const activo = (h: string) => ruta.startsWith(h);
   .saltar:focus { top: 1rem; }
   .cab { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
   .cab.sobre { position: absolute; inset-inline: 0; background: linear-gradient(rgba(10,15,21,.55), transparent); border: 0; color: #fff; backdrop-filter: none; }
+  :global(.bs[data-eta]:not([hidden])) ~ .cab.sobre { top: 46px; }
   .cab-in { margin: 0 auto; display: flex; align-items: center; gap: 1rem; padding: .7rem max(4vw, 16px); }
   .marca { display: flex; align-items: center; gap: .55rem; font-family: var(--font-titulo); font-weight: 900; font-size: 27px; letter-spacing: .01em; white-space: nowrap; }
   nav { margin-inline-start: auto; }

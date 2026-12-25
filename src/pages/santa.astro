@@ -1,0 +1,232 @@
+---
+// Rastreador de Santa para Monterrey (Nochebuena 2026).
+// Ruta y horarios: Google Santa Tracker (src/data/santa.json, minutos desde el despegue). Mapa: Natural Earth (dominio público).
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Nieve from "@/components/Nieve.astro";
+import foto from "@/assets/santa/santa-cerro-de-la-silla.jpg";
+import datos from "@/data/santa.json";
+
+const GOOGLE = "https://santatracker.google.com/intl/es/";
+const quiero = ["Londres", "Buenos Aires", "Nueva York", "Dallas", "Monterrey", "Guadalajara", "Ciudad de México"];
+const t0 = Date.parse(datos.despegue);
+const hora = (min: number) => new Date(t0 + min * 60000).toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Monterrey" });
+const lista = quiero.map(n => datos.paradas.find(p => p[0] === n)!).map(p => ({ n: p[0] as string, min: p[4] as number }));
+const wa = `https://wa.me/?text=${encodeURIComponent("🎅 Santa llega a Monterrey a la 1:44 a. m. Síguelo en vivo aquí: https://ricknomada.com/santa/?utm_source=whatsapp&utm_campaign=santa")}`;
+const compacto = { t0, p: datos.paradas };
+---
+
+<Layout
+  title="¿Dónde está Santa? Síguelo en vivo rumbo a Monterrey | RickNómada"
+  description="Santa llega a Monterrey a la 1:44 a. m. Mira en vivo por dónde va, cuánto le falta y cuál es su próxima parada."
+  ogImage="/santa-og.jpg"
+  noindex
+>
+  <Header />
+  <main id="main-content" class="sa">
+    <section class="cab-s">
+      <Image src={foto} alt="Santa y sus renos volando frente a la luna, sobre Monterrey y el Cerro de la Silla de noche" widths={[640, 1000, 1800]} sizes="100vw" loading="eager" fetchpriority="high" class="foto" />
+      <div class="tx max-w-sitio">
+        <h1>¿Dónde está Santa?</h1>
+        <p class="llega" id="s-titulo">Llega a Monterrey en</p>
+        <div class="reloj" id="s-reloj" role="timer">
+          <span><b id="s-h">--</b>horas</span><span><b id="s-m">--</b>min</span><span><b id="s-s">--</b>seg</span>
+        </div>
+        <p class="hora" id="s-hora">Llega a la <strong>1:44 a. m.</strong> Para esa hora, ¡todos dormidos! 😴</p>
+      </div>
+    </section>
+
+    <div class="cuerpo max-w-sitio">
+      <section aria-labelledby="ahorita">
+        <h2 id="ahorita">Ahorita</h2>
+        <p class="estado" id="s-estado">Buscando a Santa…</p>
+        <div class="mapa">
+          <svg id="s-mapa" viewBox="60 20 160 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa con la posición de Santa y Monterrey">
+            <path d={datos.tierra} class="tierra" />
+            <path d={datos.mexico} class="mx" />
+            <path d={datos.fronteras} class="fr" />
+            <path id="s-hecho" class="hecho" />
+            <path id="s-falta" class="falta" />
+            <g id="s-mty"><circle r="6" class="pin" /><text y="25" text-anchor="middle" class="et">Monterrey</text></g>
+            <g id="s-santa"><circle r="23" class="aro" /><text y="10" text-anchor="middle" font-size="29">🎅</text></g>
+          </svg>
+        </div>
+        <dl class="datos">
+          <div><dt>Próxima parada</dt><dd id="s-prox">—</dd></div>
+          <div><dt>Está a</dt><dd id="s-km">—</dd></div>
+          <div><dt id="s-pt">Paradas antes de Monterrey</dt><dd id="s-par">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="bts">
+        <a class="b verde" href={wa} target="_blank" rel="noopener" data-evento="santa-whatsapp">Mándalo al grupo de la familia</a>
+        <button type="button" class="b azul" data-hacer-nevar>❄ Toca aquí para hacer nevar</button>
+      </div>
+
+      <section aria-labelledby="ruta">
+        <h2 id="ruta">Su ruta de esta noche</h2>
+        <p class="nota">Hora de Monterrey.</p>
+        <ol class="ruta">
+          {lista.map(x => <li data-min={x.min} class:list={{ mty: x.n === "Monterrey" }}><span>{x.n}</span><b>{hora(x.min)}</b></li>)}
+        </ol>
+      </section>
+
+      <section aria-labelledby="google">
+        <h2 id="google">El mapa de Google</h2>
+        <p>Es el Santa Tracker oficial, con fotos de cada ciudad y juegos para los niños.</p>
+        <div class="goo" id="s-goo">
+          <button type="button" class="b rojo" id="s-abrir" data-evento="santa-google-aqui">Abrir el mapa aquí</button>
+        </div>
+        <p><a class="lk" href={GOOGLE} target="_blank" rel="noopener" data-evento="santa-google">Verlo en la página de Google →</a></p>
+      </section>
+
+      <section aria-labelledby="dudas">
+        <h2 id="dudas">Dudas rápidas</h2>
+        <h3>¿Y si vivo en Apodaca, Guadalupe o San Nicolás?</h3>
+        <p>El mapa marca una sola parada para toda la zona: Monterrey, 1:44 a. m. Tómala como referencia.</p>
+        <h3>¿A dónde se va después?</h3>
+        <p>A Guadalajara, a la 1:48, y luego a la Ciudad de México, a la 1:52. Regresa al Polo Norte a las 5:00 a. m.</p>
+        <p><a class="lk" href="/posts/macro-navidad-vs-regia-navidad-monterrey-2026/">Las Navidades gratis de la Macroplaza →</a></p>
+      </section>
+
+      <p class="cred">Ruta y horarios: Google Santa Tracker. Esta página es de RickNómada y no tiene relación con Google. Imagen: foto de dron de RickNómada con ilustración de Santa.</p>
+    </div>
+    <script type="application/json" id="s-datos" set:html={JSON.stringify(compacto)} />
+  </main>
+  <Nieve />
+  <Footer />
+</Layout>
+
+<script>
+  type Parada = [string, string, number, number, number];
+  let reloj = 0;
+  function iniciar() {
+    clearInterval(reloj);
+    const nodo = document.getElementById("s-datos");
+    if (!nodo) return;
+    const { t0, p } = JSON.parse(nodo.textContent!) as { t0: number; p: Parada[] };
+    const $ = (id: string) => document.getElementById(id)!;
+    const iM = p.findIndex(x => x[0] === "Monterrey"), M = p[iM], fin = p.length - 1;
+    const eta = t0 + M[4] * 60000;
+    const nombre = (x: Parada) => (x[1] && x[1] !== x[0] ? `${x[0]}, ${x[1].split(", ").pop()}` : x[0]);
+    const X = (lng: number) => lng + 180, Y = (lat: number) => 90 - lat;
+    const km = (a: number, b: number, c: number, d: number) => {
+      const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+      return 12742 * Math.asin(Math.sqrt(h));
+    };
+    const svg = $("s-mapa"), texto = (id: string, t: string) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+    const linea = (a: number[][]) => a.map((q, i) => `${i && Math.abs(q[0] - a[i - 1][0]) < 180 ? "L" : "M"}${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join("");
+
+    const pinta = () => {
+      const ahora = Date.now(), min = (ahora - t0) / 60000;
+      const falta = Math.max(0, Math.ceil((eta - ahora) / 1000));
+      const z = (n: number) => String(n).padStart(2, "0");
+      texto("s-h", String(Math.floor(falta / 3600))); texto("s-m", z(Math.floor(falta / 60) % 60)); texto("s-s", z(falta % 60));
+
+      // i = última parada a la que ya llegó; se queda 1 minuto y sigue volando
+      let i = 0; while (i < fin && p[i + 1][4] <= min) i++;
+      const termino = i === fin, a = p[i], b = p[Math.min(i + 1, fin)];
+      const sale = i === 0 ? 0 : a[4] + 1, enCiudad = !termino && min < sale;
+      const f = termino || enCiudad ? 0 : Math.min(1, Math.max(0, (min - sale) / (b[4] - sale)));
+      let dl = b[3] - a[3]; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+      const lat = a[2] + (b[2] - a[2]) * f; let lng = a[3] + dl * f; if (lng > 180) lng -= 360; if (lng < -180) lng += 360;
+
+      const paso = ahora >= eta + 60000, aqui = ahora >= eta && !paso;
+      $("s-reloj").hidden = ahora >= eta;
+      if (aqui) { texto("s-titulo", "¡Está en Monterrey ahorita! 🎁"); texto("s-hora", "Shhh… que no te vea despierto."); }
+      else if (termino) { texto("s-titulo", "Ya regresó al Polo Norte"); texto("s-hora", "Pasó por Monterrey a la 1:44 a. m. ¡Feliz Navidad!"); }
+      else if (paso) { texto("s-titulo", "¡Ya pasó por Monterrey! 🎁"); texto("s-hora", "Pasó a la 1:44 a. m. ¡Feliz Navidad!"); }
+
+      const estado = termino ? "Santa ya terminó de repartir y está descansando en el Polo Norte."
+        : enCiudad ? `Santa está dejando regalos en ${nombre(a)}.`
+        : `Santa va volando de ${a[0]} a ${b[0]}.`;
+      texto("s-estado", estado.replace("..", "."));
+      const seg = Math.max(0, Math.ceil((b[4] - min) * 60));
+      texto("s-prox", termino ? "Hasta la próxima Navidad" : `${nombre(b)}, en ${seg >= 60 ? Math.ceil(seg / 60) + " min" : seg + " s"}`);
+      texto("s-km", Math.round(km(lat, lng, M[2], M[3])).toLocaleString("es-MX") + " km de Monterrey");
+      texto("s-pt", i < iM ? "Paradas antes de Monterrey" : "Paradas después de Monterrey");
+      texto("s-par", String(i < iM ? iM - i - 1 : Math.max(0, fin - 1 - i)));
+      document.querySelectorAll<HTMLElement>(".ruta li").forEach(l => l.classList.toggle("ya", min >= Number(l.dataset.min) + 1));
+
+      // Mapa: siempre caben Santa y Monterrey
+      const sx = X(lng), sy = Y(lat), mx = X(M[3]), my = Y(M[2]);
+      const r = svg.getBoundingClientRect(), asp = (r.width || 4) / (r.height || 3);
+      let w = Math.max(30, Math.abs(sx - mx) * 1.35), h = Math.max(w / asp, Math.abs(sy - my) * 1.6); w = h * asp;
+      if (h > 180) { h = 180; w = h * asp; }
+      const cx = (sx + mx) / 2, cy = Math.min(180 - h / 2, Math.max(h / 2, (sy + my) / 2));
+      svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+      const k = w / (r.width || 360);
+      $("s-santa").setAttribute("transform", `translate(${sx} ${sy}) scale(${k})`);
+      $("s-mty").querySelector("text")!.setAttribute("y", Math.hypot(sx - mx, sy - my) / k < 45 ? "44" : "25");
+      $("s-mty").setAttribute("transform", `translate(${mx} ${my}) scale(${k})`);
+      const pt = (q: Parada) => [X(q[3]), Y(q[2])];
+      $("s-hecho").setAttribute("d", linea([...p.slice(1, i + 1).map(pt), [sx, sy]]));
+      $("s-falta").setAttribute("d", i < iM ? linea([[sx, sy], ...p.slice(i + 1, iM + 1).map(pt)]) : "");
+    };
+    pinta();
+    reloj = window.setInterval(pinta, 1000);
+
+    $("s-abrir").addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = "https://santatracker.google.com/intl/es/"; f.title = "Santa Tracker de Google"; f.allow = "fullscreen; autoplay";
+      $("s-goo").replaceChildren(f);
+    }, { once: true });
+  }
+  document.addEventListener("astro:page-load", iniciar);
+</script>
+
+<style>
+  .sa { background: #0b1430; color: #f3f1ea; }
+  .cab-s { position: relative; overflow: hidden; }
+  .foto { display: block; width: 100%; height: min(72svh, 700px); object-fit: cover; object-position: 50% 0; }
+  .cab-s::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(11,20,48,.86) 72%, #0b1430); }
+  .tx { position: absolute; z-index: 2; inset: auto 0 0; margin: 0 auto; padding: 0 max(4vw, 16px) 8px; }
+  h1 { font-size: clamp(44px, 7vw, 84px); margin: 0; color: #fff; }
+  .tx .llega { margin: .5rem 0 .3rem; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; color: #ffd76a; line-height: 1.2; }
+  .reloj { display: flex; gap: clamp(18px, 4vw, 40px); }
+  .reloj[hidden] { display: none; }
+  .reloj span { display: grid; font-size: 16px; color: #d5d9e6; line-height: 1.2; }
+  .reloj b { font-family: var(--font-titulo); font-size: clamp(60px, 10vw, 116px); line-height: .95; color: #fff; font-variant-numeric: tabular-nums; min-width: 1.05em; }
+  .tx .hora { margin: .7rem 0 0; font-size: 18px; line-height: 1.4; }
+  .cuerpo { margin: 0 auto; padding: 32px max(4vw, 16px) 56px; display: grid; gap: 40px; }
+  .cuerpo > * { min-width: 0; }
+  h2 { font-size: clamp(32px, 4vw, 46px); margin: 0 0 .5rem; color: #fff; }
+  h3 { font-family: inherit; font-size: 19px; font-weight: 700; line-height: 1.3; margin: 1.1rem 0 .2rem; }
+  section p { margin: 0 0 .9rem; max-width: 62ch; }
+  .estado { font-size: 20px; line-height: 1.35; }
+  .mapa { border-radius: 18px; overflow: hidden; background: #16306b; }
+  .mapa svg { display: block; width: 100%; height: clamp(300px, 56vw, 540px); }
+  .tierra { fill: #e9eef5; } .mx { fill: #ffd76a; } .fr { fill: none; stroke: #aebbd0; stroke-width: .7px; vector-effect: non-scaling-stroke; }
+  .hecho, .falta { fill: none; stroke-width: 2.4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .hecho { stroke: #1f8a4c; } .falta { stroke: #c8202c; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .pin { fill: #c8202c; stroke: #fff; stroke-width: 2.5; }
+  .et { font: 700 16px var(--font-app, sans-serif); fill: #0b1430; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .aro { fill: #fff; stroke: #c8202c; stroke-width: 3; }
+  .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1.2rem 0 0; }
+  .datos dt { font-size: 15px; color: #b9c1d8; line-height: 1.3; } .datos dd { margin: .1rem 0 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .b { display: inline-flex; justify-content: center; align-items: center; min-height: 54px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 18px; color: #fff; }
+  .bts { display: flex; flex-wrap: wrap; gap: .8rem; } .azul { background: #28478f; } .azul:hover { background: #1f3a78; }
+  :global(#nieve-btn[aria-pressed="false"]) { display: none; }
+  .verde { background: #157a43; } .verde:hover { background: #10683a; } .rojo { background: #c8202c; } .rojo:hover { background: #a91822; }
+  section .nota { color: #b9c1d8; font-size: 16px; }
+  .ruta { list-style: none; padding: 0; margin: 0; max-width: 560px; }
+  .ruta li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #2a3765; font-size: 18px; }
+  .ruta b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ruta .ya span::after { content: " ✓"; color: #63d391; } .ruta .ya { color: #aab3cc; }
+  .ruta .mty { color: #ffd76a; font-size: 22px; font-weight: 700; }
+  .goo { display: grid; place-items: center; min-height: 130px; border-radius: 18px; overflow: hidden; background: #16306b; margin-bottom: .9rem; }
+  .goo :global(iframe) { width: 100%; height: min(82svh, 760px); border: 0; display: block; }
+  .lk { color: #ffd76a; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .cred { font-size: 15px; color: #aab3cc; margin: 0; max-width: 70ch; }
+  @media (max-width: 640px) {
+    .cab-s { padding-top: 0; }
+    .foto { height: 300px; object-position: 46% 0; }
+    .cab-s::after { height: 301px; bottom: auto; background: linear-gradient(transparent 60%, #0b1430); }
+    .tx { position: relative; margin-top: -40px; }
+    .datos { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+    .bts .b { width: 100%; }
+    .estado { min-height: 2.7em; }
+  }
+</style>
