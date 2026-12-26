@@ -1,0 +1,113 @@
+---
+// La Nave de los Deseos: conteo a Año Nuevo 2027 y cartas de la gente. Datos: /api/deseos. Revisar: /panel/deseos/
+import { getImage } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import foto from "@/assets/deseos/cerro-noche.jpg";
+import { TURNSTILE_SITEKEY } from "@/data/turnstile";
+const img = await getImage({ src: foto, width: 1800, format: "webp", quality: 78 });
+const colores = ["Amarillo", "Naranja", "Verde", "Azul", "Rosa"], hex = ["#ffd45e", "#ff8a5c", "#7ee0a8", "#8cc4ff", "#f3a6d8"];
+const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para 2027 y mándalo en la nave. Despega a medianoche: https://ricknomada.com/deseos/?utm_source=whatsapp&utm_campaign=deseos")}`;
+---
+<Layout title="La Nave de los Deseos: manda el tuyo a 2027 | RickNómada" description="Escribe tu deseo o agradecimiento, abierto o secreto. A medianoche de Año Nuevo la nave despega con todas las cartas." ogImage="/deseos-og.jpg">
+  <Header />
+  <main id="main-content">
+    <div id="nave" data-foto={img.src} data-sitekey={TURNSTILE_SITEKEY}>
+      <section class="esc" aria-label="La nave y las cartas">
+        <canvas id="nv-fondo" aria-hidden="true"></canvas>
+        <canvas id="nv-cv" role="img" aria-label="Un cohete en su plataforma frente al Cerro de la Silla, rodeado de cartas de colores. Los mensajes abiertos se pueden leer más abajo."></canvas>
+        <div class="arr">
+          <h1 id="nv-titulo">La Nave de los Deseos</h1>
+          <p id="nv-frase">El 31 a medianoche despega con las cartas de todos.</p>
+          <div id="nv-reloj" class="rel" role="timer"><span><b id="nv-d">-</b>días</span><span><b id="nv-h">--</b>horas</span><span><b id="nv-m">--</b>min</span><span><b id="nv-s">--</b>seg</span></div>
+          <p id="nv-etapa" class="eta"></p>
+        </div>
+        <div id="nv-grande" class="gra" hidden></div>
+        <p class="ens">Ensayo</p>
+        <div class="aba"><button type="button" class="b pri" data-escribir data-evento="deseo-abrir">Escribir mi carta</button></div>
+      </section>
+
+      <div class="cue max-w-sitio">
+        <section class="tot"><p><b id="nv-total">0</b> <span id="nv-sub">cartas listas para despegar.</span></p><button type="button" class="b sec" id="nv-ensayo" data-evento="deseo-ensayo">Ver un ensayo del despegue</button></section>
+        <section><h2>Cómo funciona</h2>
+          <ol class="pas">
+            <li><b>Escribe tu carta.</b> Un deseo para 2027 o un agradecimiento por este año.</li>
+            <li><b>Elige si se puede leer.</b> Abierta, para que cualquiera la vea, o secreta, solo para ti.</li>
+            <li><b>Vuelve el 31.</b> A medianoche, hora de Monterrey, la nave despega y cada carta se vuelve una estrella.</li>
+          </ol>
+        </section>
+        <section><h2>Cartas abiertas</h2><p id="nv-vacio">Todavía no hay cartas publicadas. Revisamos cada una antes de mostrarla.</p><ul id="nv-lista" class="lis"></ul><button type="button" class="b sec" id="nv-mas" hidden>Ver más cartas</button></section>
+        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
+      </div>
+
+      <dialog id="nv-hoja" aria-labelledby="nf-h">
+        <form id="nv-form" novalidate>
+          <div class="cab-d"><h2 id="nf-h">Tu carta para la nave</h2><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div>
+          <fieldset class="seg"><legend>¿Qué quieres mandar?</legend><label><input type="radio" name="tipo" value="deseo" checked /><span>Un deseo</span></label><label><input type="radio" name="tipo" value="gracias" /><span>Un agradecimiento</span></label></fieldset>
+          <label class="cam">Tu nombre o apodo<input name="nombre" maxlength="24" autocomplete="nickname" /></label>
+          <label class="cam">Tu mensaje<textarea name="mensaje" maxlength="200" rows="4" aria-describedby="nf-cuenta"></textarea></label><p id="nf-cuenta" class="cta">0/200</p>
+          <p id="nf-apoyo" class="apo" hidden>Si la estás pasando mal, no tienes que cargarlo a solas. En México puedes llamar gratis a la Línea de la Vida, a cualquier hora: <a href="tel:8009112000">800 911 2000</a>.</p>
+          <fieldset class="seg"><legend>¿Quién la puede leer?</legend><label><input type="radio" name="priv" value="a" checked /><span>🔓 Todos</span></label><label><input type="radio" name="priv" value="s" /><span>🔒 Es secreta</span></label></fieldset>
+          <p id="nf-ayuda" class="ayu"></p>
+          <label class="che" id="nf-permiso"><input type="checkbox" name="permiso" /> <span>RickNómada puede leerla en un video.</span></label>
+          <fieldset class="col"><legend>Color de la carta</legend>{colores.map((c, i) => <label style={`--c:${hex[i]}`}><input type="radio" name="color" value={i} checked={i === 0} aria-label={c} /><span></span></label>)}</fieldset>
+          <input name="web" class="tra" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div id="nf-ts"></div>
+          <p id="nf-error" class="err" role="alert"></p>
+          <button class="b pri" id="nf-enviar">Mandar a la nave</button>
+        </form>
+      </dialog>
+
+      <dialog id="nv-carta" aria-labelledby="nc-tipo"><div class="hoj"><div class="cab-d"><p id="nc-tipo"></p><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><p id="nc-msg" class="msg"></p><p id="nc-de" class="de"></p><p id="nc-num" class="nu"></p><p id="nc-nota" class="nu"></p><button type="button" class="b osc" id="nc-pase">Ver mi pase de abordar</button><button type="button" class="rep" id="nc-rep">Reportar</button></div></dialog>
+
+      <dialog id="nv-pase" aria-labelledby="np-h"><div class="cab-d"><h2 id="np-h">Tu carta ya está en la nave</h2><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><canvas id="np-cv" role="img"></canvas><p class="ayu">Súbelo a tus historias para que otros manden el suyo.</p><div class="bts"><button type="button" class="b pri" id="np-compartir" data-evento="pase-compartir">Compartir</button><button type="button" class="b osc" id="np-bajar" data-evento="pase-bajar">Guardar imagen</button></div></dialog>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  import { iniciarNave } from "@/scripts/nave";
+  document.addEventListener("astro:page-load", iniciarNave);
+</script>
+<style is:global>
+  #nave { background: #0b1430; color: #f3f1ea; }
+  #nave [hidden] { display: none !important; }
+  #nave .esc { position: relative; height: calc(100svh - 66px); min-height: 600px; max-height: 1000px; overflow: hidden; }
+  #nave .esc canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #nv-cv { cursor: pointer; touch-action: manipulation; }
+  #nave .arr { position: absolute; inset: 0 0 auto; padding: clamp(18px, 4vh, 44px) 16px 0; text-align: center; pointer-events: none; }
+  #nave h1 { transition: opacity .5s; margin: 0; font-size: clamp(40px, 6vw, 76px); color: #fff; line-height: 1; } #nave h2 { margin: 0 0 .6rem; font-size: clamp(30px, 4vw, 44px); color: #fff; }
+  #nv-frase { margin: .5rem 0 .7rem; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
+  #nave .rel { display: flex; justify-content: center; gap: clamp(12px, 3vw, 34px); } #nave .rel span { display: grid; font-size: 15px; line-height: 1.2; color: #d5d9e6; min-width: 58px; }
+  #nave .rel b { font-family: var(--font-titulo); font-size: clamp(46px, 7vw, 80px); line-height: 1; color: #ffd76a; font-variant-numeric: tabular-nums; }
+  #nave .eta { margin: .5rem 0 0; font-weight: 700; font-size: 16px; color: #ffb08c; }
+  #nave .gra { position: absolute; inset: 14% 0 auto; text-align: center; font: 900 clamp(110px, 24vh, 230px)/1 var(--font-titulo); color: #ffd76a; pointer-events: none; text-shadow: 0 6px 40px #050b1f; } 
+  #nave.vuela .gra:not(:empty) { font-size: clamp(76px, 17vw, 200px); }
+  #nave .ens { display: none; position: absolute; left: 12px; bottom: 12px; margin: 0; padding: .2rem .8rem; border-radius: 99px; background: #fff; color: #14204a; font-weight: 700; font-size: 15px; } #nave.ensayo .ens { display: block; }
+  #nave .aba { position: absolute; inset: auto 0 clamp(14px, 3vh, 30px); text-align: center; pointer-events: none; } #nave .aba .b { pointer-events: auto; } #nave.vuela .aba, #nave.ya [data-escribir] { display: none; }
+  #nave .b { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .7rem 1.7rem; border-radius: 999px; font-weight: 700; font-size: 19px; line-height: 1.2; color: #fff; border: 0; cursor: pointer; }
+  #nave .pri { background: #c9430f; } #nave .pri:hover { background: #a8360a; } #nave .pri:disabled { opacity: .6; } #nave .sec { border: 2px solid #8b98c4; } #nave .sec:hover { background: #1b2c66; } #nave .ver { background: #157a43; } #nave .osc { background: #14204a; }
+  #nave :is(button, a, input, textarea):focus-visible { outline: 3px solid #ffd76a; outline-offset: 3px; }
+  #nave .cue { margin: 0 auto; padding: 36px max(4vw, 16px) 64px; display: grid; gap: 52px; } #nave .cue > * { min-width: 0; }
+  #nave .tot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; } #nave .tot p { margin: 0; font-size: 21px; } #nave .tot p b { font: 900 64px/1 var(--font-titulo); color: #ffd76a; vertical-align: -.1em; margin-right: .2rem; }
+  #nave .pas { list-style: decimal; padding-left: 1.4rem; margin: 0; display: grid; gap: .8rem; font-size: 18px; max-width: 62ch; } #nave .pas ::marker { color: #ffd76a; font-weight: 700; }
+  #nave .lis { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+  #nave .lis button { width: 100%; height: 100%; min-height: 110px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: .7rem; padding: 16px 18px; border-radius: 12px; background: var(--c); color: #14204a; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; }
+  #nave .chi { font-size: 16px; color: #b9c1d8; margin: 1rem 0 0; } #nave .chi a { text-decoration: underline; color: #ffd76a; }
+  #nave dialog { margin: auto; width: min(520px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow: auto; border: 0; border-radius: 20px; padding: 20px; background: #f6f2e8; color: #14204a; }
+  #nave dialog::backdrop { background: #050b1fd0; } #nave dialog h2 { color: #14204a; font-size: 32px; margin: 0; } #nave dialog[open] { animation: nvsube .28s ease-out; } @keyframes nvsube { from { transform: translateY(30px); opacity: 0; } }
+  #nave .cab-d { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .8rem; } #nave .cab-d p { margin: 0; font-weight: 700; font-size: 17px; } #nave .x { flex: none; width: 46px; height: 46px; border-radius: 99px; background: #14204a18; font-size: 20px; cursor: pointer; }
+  #nv-form { display: grid; gap: .85rem; } #nv-form > * { min-width: 0; margin: 0; } #nv-form fieldset { border: 0; padding: 0; } #nv-form legend, #nave .cam { font-weight: 700; font-size: 17px; } #nv-form legend { margin-bottom: .35rem; }
+  #nave .cam { display: grid; gap: .35rem; } #nave .cam :is(input, textarea) { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 18px; font-weight: 400; line-height: 1.4; padding: .7rem .9rem; border: 1.5px solid #8b93ab; border-radius: 12px; background: #fff; color: #14204a; resize: vertical; }
+  #nave .cta { text-align: right; font-size: 15px; margin-top: -.6rem !important; } #nave .ayu { font-size: 16px; line-height: 1.4; } #nave .err { color: #a3161f; font-weight: 700; } #nave .err:empty { display: none; }
+  #nave .apo { padding: .8rem 1rem; border-radius: 12px; background: #dfe8ff; font-size: 17px; } #nave .apo a { font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  #nave .seg label { display: inline-block; margin-right: .5rem; } #nave .seg input, #nave .col input { position: absolute; opacity: 0; } #nave .seg span { display: flex; align-items: center; min-height: 46px; padding: 0 1rem; border-radius: 99px; border: 1.5px solid #8b93ab; font-weight: 600; font-size: 17px; cursor: pointer; } #nave .seg input:checked + span { background: #14204a; color: #fff; border-color: #14204a; }
+  #nave .che { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-size: 17px; } #nave .che input { width: 22px; height: 22px; accent-color: #14204a; }
+  #nave .col label { display: inline-block; margin-right: .7rem; } #nave .col span { display: block; width: 44px; height: 44px; border-radius: 99px; background: var(--c); cursor: pointer; } #nave .col input:checked + span { box-shadow: 0 0 0 3px #f6f2e8, 0 0 0 6px #14204a; } #nave :is(.seg, .col) input:focus-visible + span { outline: 3px solid #2b62d9; outline-offset: 6px; }
+  #nave .tra { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  #nave #nv-carta { background: var(--c); } #nave .msg { margin: .6rem 0 1rem; font-size: 25px; line-height: 1.4; overflow-wrap: anywhere; } #nave .de { margin: 0 0 1rem; font-weight: 700; font-size: 20px; overflow-wrap: anywhere; } #nave .nu { margin: 0 0 .5rem; font-size: 16px; } #nave .rep { min-height: 44px; text-decoration: underline; font-size: 16px; cursor: pointer; }
+  #nv-pase { text-align: center; } #nv-pase h2 { text-align: left; } #np-cv { display: block; margin: 0 auto; height: min(56dvh, 560px); width: auto; border-radius: 14px; } #nave .bts { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+  #nave dialog .ayu { margin: .8rem 0; }
+  @media (max-width: 600px) { #nave .tot .b, #nave .inv .b, #nv-form .b { width: 100%; } }
+  @media (max-height: 640px) and (min-width: 700px) { #nv-frase, #nave .eta { display: none; } }
+</style>

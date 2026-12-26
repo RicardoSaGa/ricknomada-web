@@ -118,7 +118,7 @@ const mh = Math.max(1, ...horas);
 ) : (
   <>
     <div class="top">
-      <h1>Panel · ricknomada.com</h1><a href="/admin/" style="color:var(--ac);font-weight:700">Editar contenido →</a>
+      <h1>Panel · ricknomada.com</h1><a href="/panel/deseos/" style="color:var(--ac);font-weight:700">Revisar deseos →</a> <a href="/admin/" style="color:var(--ac);font-weight:700">Editar contenido →</a>
       <nav class="rangos">{[1, 7, 30, 90].map(d => <a href={`?d=${d}`} class:list={{ on: d === dias }}>{d === 1 ? "24 h" : `${d} días`}</a>)}</nav>
     </div>
     <div class="kpis">

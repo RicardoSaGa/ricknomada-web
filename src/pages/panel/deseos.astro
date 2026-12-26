@@ -1,0 +1,47 @@
+---
+// Revisar las cartas de La Nave de los Deseos. Usa la misma clave y sesión que /panel.
+import { env } from "cloudflare:workers";
+export const prerender = false;
+const E = env as unknown as { DB: D1Database; PANEL_CLAVE?: string };
+const hash = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rn-panel" + s)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const esperado = E.PANEL_CLAVE ? await hash(E.PANEL_CLAVE) : null;
+const dentro = !!esperado && Astro.cookies.get("rn_panel")?.value === esperado;
+if (!dentro) return Astro.redirect("/panel/");
+if (Astro.request.method === "POST") {
+  const f = await Astro.request.formData();
+  const estado = { aprobar: "aprobado", ocultar: "oculto" }[String(f.get("accion"))];
+  const ids = f.getAll("id").map(Number).filter(n => n > 0).slice(0, 50);
+  if (estado) for (const id of ids) {
+    await E.DB.prepare("UPDATE deseos SET estado=?, revisado=datetime('now') WHERE id=?").bind(estado, id).run();
+    if (estado === "aprobado") await E.DB.prepare("DELETE FROM deseos_reportes WHERE deseo=?").bind(id).run();
+  }
+  return Astro.redirect("/panel/deseos/");
+}
+type F = { id: number; nombre: string; mensaje: string; tipo: string; permiso_video: number; estado: string; rep: number };
+const q = (w: string, n: number) => E.DB.prepare(`SELECT id, nombre, mensaje, tipo, permiso_video, estado, (SELECT COUNT(*) FROM deseos_reportes r WHERE r.deseo=deseos.id) rep FROM deseos WHERE secreto=0 AND ${w} ORDER BY id DESC LIMIT ${n}`).all<F>().then(r => r.results);
+const pend = await q("estado='pendiente'", 50), apr = await q("estado='aprobado'", 100);
+const t = await E.DB.prepare("SELECT COUNT(*) total, COALESCE(SUM(secreto),0) sec, COALESCE(SUM(estado='pendiente'),0) pen FROM deseos WHERE estado!='oculto'").first<{ total: number; sec: number; pen: number }>();
+---
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Revisar deseos</title></head>
+<body>
+  <p><a href="/panel/">← Panel</a></p>
+  <h1>Cartas por revisar: {t?.pen ?? 0}</h1>
+  <p>{t?.total ?? 0} cartas en la nave, {t?.sec ?? 0} secretas.</p>
+  {pend.length > 1 && <form method="post">{pend.map(d => <input type="hidden" name="id" value={d.id} />)}<button name="accion" value="aprobar" class="si">Aprobar las {pend.length} de esta lista</button></form>}
+  {[["", pend], ["Ya publicadas", apr]].map(([tit, l]) => <section>
+    {tit && <h2>{tit as string}</h2>}
+    {(l as F[]).map(d => <form method="post" class="c">
+      <input type="hidden" name="id" value={d.id} />
+      <p><b>{d.nombre}</b> · {d.tipo === "gracias" ? "Agradecimiento" : "Deseo"} #{d.id}{d.permiso_video ? " · 🎬 da permiso para video" : ""}{d.rep ? ` · ${d.rep} reportes` : ""}</p>
+      <p class="m">{d.mensaje}</p>
+      {d.estado === "pendiente" && <button name="accion" value="aprobar" class="si">Aprobar</button>}
+      <button name="accion" value="ocultar">Ocultar</button>
+    </form>)}
+  </section>)}
+  <style>
+    body { font: 18px/1.5 system-ui, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; background: #0f1a3d; color: #f3f1ea; overflow-wrap: anywhere; }
+    a { color: #ffd76a; } h1 { font-size: 28px; line-height: 1.2; } .c { border-top: 1px solid #33426f; padding: 14px 0; } .c p { margin: 0 0 8px; } .m { font-size: 20px; }
+    button { min-height: 48px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid #8b98c4; background: none; color: inherit; font: inherit; font-weight: 700; margin-right: 8px; } .si { background: #157a43; border-color: #157a43; }
+  </style>
+</body></html>

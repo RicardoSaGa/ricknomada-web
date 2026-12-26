@@ -6,7 +6,7 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
-import BarraSanta from "@/components/BarraSanta.astro";
+import BarraDeseos from "@/components/BarraDeseos.astro";
 
 type Props = { sobreFoto?: boolean };
 const { sobreFoto = false } = Astro.props;
@@ -26,7 +26,7 @@ const activo = (h: string) => ruta.startsWith(h);
 
 <a id="skip-to-content" href="#main-content" class="saltar">{t.a11y.skipToContent}</a>
 
-<BarraSanta />
+<BarraDeseos />
 
 <header class:list={["cab", { sobre: sobreFoto }]}>
   <div class="cab-in max-w-sitio">

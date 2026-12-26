@@ -1,0 +1,28 @@
+---
+// Barra de Año Nuevo 2027. Se quita sola el 2 de enero.
+const { pathname } = Astro.url;
+---
+{!/^\/(deseos|santa)/.test(pathname) && (
+  <a class="bs" href="/deseos/" data-evento="barra-deseos" data-eta="2027-01-01T00:00:00-06:00" data-fin="2027-01-02T12:00:00-06:00" hidden>
+    <span aria-hidden="true">🚀</span><span class="bs-t">La Nave de los Deseos</span><b>Escribe el tuyo →</b>
+  </a>
+)}
+<script is:inline>
+(() => {
+  const pinta = () => document.querySelectorAll(".bs[data-eta]").forEach(b => {
+    const t = Date.now(), m = Math.ceil((Date.parse(b.dataset.eta) - t) / 60000);
+    b.hidden = t > Date.parse(b.dataset.fin);
+    b.querySelector(".bs-t").textContent = m <= 0 ? "¡Feliz 2027!" : "Despega en " + (m >= 1440 ? Math.floor(m / 1440) + " d " + Math.floor(m % 1440 / 60) + " h" : Math.floor(m / 60) + " h " + (m % 60) + " min");
+    b.querySelector("b").textContent = m <= 0 ? "Mira los deseos →" : "Escribe tu deseo →";
+  });
+  pinta();
+  if (!window.__barraDeseos) window.__barraDeseos = setInterval(pinta, 15000);
+})();
+</script>
+<style>
+  .bs { display: flex; align-items: center; justify-content: center; gap: .55rem; height: 46px; padding: 0 10px; white-space: nowrap; background: #1b2c66; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; }
+  @media (max-width: 420px) { .bs { font-size: 15px; gap: .4rem; } }
+  .bs[hidden] { display: none; }
+  .bs b { text-decoration: underline; text-underline-offset: 3px; color: #ffd76a; }
+  .bs:hover { background: #243a82; }
+</style>
