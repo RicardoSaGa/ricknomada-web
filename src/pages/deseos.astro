@@ -12,7 +12,6 @@ const colores = ["Amarillo", "Naranja", "Verde", "Azul", "Rosa"], hex = ["#ffd45
 // Nombre del negocio que patrocina (sale en la avioneta y en el pase). Vacío = "Tu negocio aquí"
 const PATROCINADOR = "";
 const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Hola Rick, quiero anunciar mi negocio en La Nave de los Deseos")}`;
-const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para 2027 y mándalo en la nave. Despega a medianoche: https://ricknomada.com/deseos/?utm_source=whatsapp&utm_campaign=deseos")}`;
 ---
 <Layout title="La Nave de los Deseos: manda el tuyo a 2027 | RickNómada" description="Escribe tu deseo o agradecimiento, abierto o secreto. A medianoche de Año Nuevo la nave despega con todas las cartas." ogImage="/deseos-og.jpg">
   <Header />
@@ -43,7 +42,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
           </ol>
         </section>
         <section><h2>Cartas abiertas</h2><p id="nv-vacio">Todavía no hay cartas publicadas. Revisamos cada una antes de mostrarla.</p><ul id="nv-lista" class="lis"></ul><button type="button" class="b sec" id="nv-mas" hidden>Ver más cartas</button></section>
-        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
+        <section class="inv"><h2>Invita a tu familia</h2><button type="button" class="b ver" id="nv-compartir" data-evento="deseos-compartir">Compartir</button><p id="nv-copiado" class="chi" role="status"></p><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
         <section id="nv-anuncio" class="anu"><div><h2>Tu negocio en la nave</h2>
           <p>Tu nombre cruza el cielo en la avioneta y sale en el pase de abordar que la gente sube a sus historias. Escribe el tuyo y míralo volar:</p>
           <form id="na-form"><label class="cam">Nombre de tu negocio<input id="na-nombre" maxlength="26" autocomplete="organization" /></label><button class="b pri" data-evento="anuncio-probar">Ver mi anuncio</button></form>
@@ -108,6 +107,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
   #nave .pas { list-style: decimal; padding-left: 1.4rem; margin: 0; display: grid; gap: .8rem; font-size: 18px; max-width: 62ch; } #nave .pas ::marker { color: #ffd76a; font-weight: 700; }
   #nave .lis { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
   #nave .lis button { width: 100%; height: 100%; min-height: 110px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: .7rem; padding: 16px 18px; border-radius: 12px; background: var(--c); color: #14204a; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; }
+  #nv-copiado:empty { display: none; }
   #nave .chi { font-size: 16px; color: #b9c1d8; margin: 1rem 0 0; } #nave .chi a { text-decoration: underline; color: #ffd76a; }
   #nave dialog { margin: auto; width: min(520px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow: auto; border: 0; border-radius: 20px; padding: 20px; background: #f6f2e8; color: #14204a; }
   #nave dialog::backdrop { background: #050b1fd0; } #nave dialog h2 { color: #14204a; font-size: 32px; margin: 0; } #nave dialog[open] { animation: nvsube .28s ease-out; } @keyframes nvsube { from { transform: translateY(30px); opacity: 0; } }

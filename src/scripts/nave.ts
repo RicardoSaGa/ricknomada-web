@@ -304,6 +304,13 @@ export function iniciarNave() {
   $("nv-ensayo").addEventListener("click", ensayo, on);
   if (/[?&]ensayo\b/.test(location.search)) setTimeout(ensayo, 1200);
 
+  /* compartir: menú del celular con todas sus apps; en computadora sin ese menú, copia el enlace */
+  $("nv-compartir").addEventListener("click", async () => {
+    const url = `https://${SITIO}/?utm_source=compartir&utm_campaign=deseos`, text = "🚀 Escribe tu deseo para 2027 y mándalo en la nave. Despega el 31 a medianoche:";
+    if (navigator.share) { try { await navigator.share({ title: "La Nave de los Deseos", text, url }); return; } catch (e) { if ((e as Error).name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); texto("nv-copiado", "Enlace copiado. Pégalo donde quieras."); } catch { texto("nv-copiado", `Copia este enlace: ${SITIO}`); }
+  }, on);
+
   /* anuncio de ejemplo: el negocio escribe su nombre y lo ve volar; no se guarda ni se publica */
   const cp = $<HTMLCanvasElement>("na-cv"), ejemplo = (n: string) => pintaPase(cp, { id: 2027, c: 0, t: "deseo", e: "a", n: "Tu cliente" }, n);
   void ejemplo("Tu negocio");
