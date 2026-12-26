@@ -21,10 +21,10 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
         <canvas id="nv-fondo" aria-hidden="true"></canvas>
         <canvas id="nv-cv" role="img" aria-label="Un cohete en su plataforma frente al Cerro de la Silla, rodeado de cartas de colores. Los mensajes abiertos se pueden leer más abajo."></canvas>
         <div class="arr">
+          <p id="nv-etapa" class="eta">Esperando el 2027</p>
           <h1 id="nv-titulo">La Nave de los Deseos</h1>
-          <p id="nv-frase">El 31 a medianoche despega con las cartas de todos.</p>
+          <p id="nv-frase">Despega el 31 a medianoche con tu deseo.</p>
           <div id="nv-reloj" class="rel" role="timer"><span><b id="nv-d">-</b>días</span><span><b id="nv-h">--</b>horas</span><span><b id="nv-m">--</b>min</span><span><b id="nv-s">--</b>seg</span></div>
-          <p id="nv-etapa" class="eta"></p>
         </div>
         <div id="nv-grande" class="gra" hidden></div>
         <p class="ens">Ensayo</p>
@@ -87,12 +87,12 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
   @media (max-width: 760px) { #nave .anu { grid-template-columns: minmax(0, 1fr); } #nave .anu .b { width: 100%; } }
   #nave .esc { background: #050b1f; position: relative; height: calc(100svh - 66px); min-height: 600px; max-height: 1000px; overflow: hidden; }
   #nave .esc canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #nv-cv { cursor: pointer; touch-action: manipulation; }
-  #nave .arr { position: absolute; inset: 0 0 auto; padding: clamp(18px, 4vh, 44px) 16px 0; text-align: center; pointer-events: none; }
+  #nave .arr { position: absolute; inset: 0 0 auto; padding: clamp(12px, 2.4vh, 28px) 16px 0; text-align: center; pointer-events: none; }
   #nave h1 { transition: opacity .4s; margin: 0; font-size: clamp(40px, 6vw, 76px); color: #fff; line-height: 1; } #nave h2 { margin: 0 0 .6rem; font-size: clamp(30px, 4vw, 44px); color: #fff; }
   #nv-frase { margin: .5rem 0 .7rem; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
   #nave .rel { display: flex; justify-content: center; gap: clamp(12px, 3vw, 34px); } #nave .rel span { display: grid; font-size: 15px; line-height: 1.2; color: #d5d9e6; min-width: 58px; }
   #nave .rel b { font-family: var(--font-titulo); font-size: clamp(46px, 7vw, 80px); line-height: 1; color: #ffd76a; font-variant-numeric: tabular-nums; }
-  #nave .eta { margin: .5rem 0 0; font-weight: 700; font-size: 16px; color: #ffb08c; }
+  #nave .eta { display: inline-block; margin: 0 0 .55rem; padding: .28rem 1.1rem .32rem; border-radius: 99px; font: 800 clamp(20px, 2.2vw, 26px)/1.15 var(--font-titulo); color: #3b2500; background: linear-gradient(105deg, #d9971b, #ffe48a 28%, #f3b93a 52%, #fff0ae 74%, #d08c14); box-shadow: 0 0 0 1.5px #fff3c4 inset, 0 4px 20px #ffbf3a50; }
   #nave .gra { position: absolute; inset: 14% 0 auto; text-align: center; font: 900 clamp(110px, 24vh, 230px)/1 var(--font-titulo); color: #ffd76a; pointer-events: none; text-shadow: 0 6px 40px #050b1f; } 
   #nave.vuela .gra:not(:empty) { font-size: clamp(76px, 17vw, 200px); }
   #nave .ens { display: none; position: absolute; left: 12px; bottom: 12px; margin: 0; padding: .2rem .8rem; border-radius: 99px; background: #fff; color: #14204a; font-weight: 700; font-size: 15px; } #nave.ensayo .ens { display: block; }

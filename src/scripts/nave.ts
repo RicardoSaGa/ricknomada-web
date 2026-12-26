@@ -68,6 +68,25 @@ function bocanada(g: CanvasRenderingContext2D, x: number, y: number, r: number) 
   g.drawImage(nube, x - r, y - r, r * 2, r * 2);
 }
 
+// Globos metálicos con forma de número
+const NUM: Record<string, string> = { "2": "M13 27 C14 6 47 6 47 28 C47 46 15 57 13 78 L48 78", "0": "M30 14 C10 14 10 78 30 78 C50 78 50 14 30 14 Z", "7": "M12 16 L48 16 C40 36 29 54 26 79" };
+const hechos = new Map<string, HTMLCanvasElement>();
+function globoNumero(g: CanvasRenderingContext2D, n: string, x: number, y: number, alto: number, rot: number) {
+  let o = hechos.get(n);
+  if (!o) {
+    o = document.createElement("canvas"); o.width = 240; o.height = 368; const q = o.getContext("2d")!, p = new Path2D(NUM[n]); q.scale(4, 4); q.lineCap = q.lineJoin = "round";
+    const d = q.createLinearGradient(0, 4, 60, 90); for (const [k, c] of [[0, "#fff2b0"], [.25, "#ffd55a"], [.5, "#e9a51e"], [.68, "#ffdf7a"], [1, "#b87410"]] as const) d.addColorStop(k, c);
+    for (const [w, c] of [[23.5, "#7d4d08"], [21, "#c98614"], [18.5, d]] as const) { q.lineWidth = w; q.strokeStyle = c; q.stroke(p); }
+    q.save(); q.translate(1.6, 2.2); q.lineWidth = 9; q.strokeStyle = "#ffe89a90"; q.stroke(p); q.restore(); q.save(); q.translate(-3.4, -3.6); q.lineWidth = 3.4; q.strokeStyle = "#fffbe6d0"; q.setLineDash([26, 13, 9, 30]); q.stroke(p); q.restore();
+    hechos.set(n, o);
+  }
+  const w = alto * 240 / 368; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(o, -w / 2, -alto / 2, w, alto); g.restore();
+}
+function globito(g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string, o: string) {
+  g.strokeStyle = "#dfe4f260"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y + r * 1.2); g.quadraticCurveTo(x + r * .4, y + r * 2.4, x - r * .1, y + r * 3.6); g.stroke();
+  const d = g.createRadialGradient(x - r * .35, y - r * .45, r * .1, x, y, r * 1.25); d.addColorStop(0, "#fff"); d.addColorStop(.25, c); d.addColorStop(1, o); g.fillStyle = d; g.beginPath(); g.ellipse(x, y, r, r * 1.2, 0, 0, 7); g.fill();
+}
+
 // Avioneta con manta: el espacio para anunciantes
 function avioneta(g: CanvasRenderingContext2D, x: number, y: number, u: number, texto: string, fuente: string, t: number) {
   g.save(); g.translate(x, y); g.scale(u, u);
@@ -97,7 +116,7 @@ export function iniciarNave() {
   let W = 0, H = 0, suelo = 0, alto = 0, raf = 0, desfase = 0, sim: number | null = null, visible = true;
   let cartas: Carta[] = [], pos: P2[] = [], cielo: P2[] = [], ancho = 30, total = 0, tiembla = -1, tTiembla = 0;
   let nueva: { id: number; t: number } | null = null;
-  let cam = 0, camAntes = 0, mio: string | null = null, vuelo0 = performance.now() - 5000, caja: { x: number; y: number; w: number; h: number } | null = null, destello = 0, lluvia = 0;
+  let tope = 0, cam = 0, camAntes = 0, mio: string | null = null, vuelo0 = performance.now() - 5000, caja: { x: number; y: number; w: number; h: number } | null = null, destello = 0, lluvia = 0;
   let letras: { x: number; y: number; c: string; r: number }[] = [];
   const cohetones: { x: number; y: number; y1: number; v: number; c: string; tipo: number }[] = [];
   const fuente = () => getComputedStyle(raiz).getPropertyValue("--font-titulo") || "sans-serif";
@@ -145,7 +164,7 @@ export function iniciarNave() {
     cielo = cartas.map(k => { const x = W * (.04 + az(k.id * 5 + 2) * .92), a = H * .36, b = Math.max(a + 10, cima(x) - 26); return { x, y: a + (b - a) * az(k.id * 7 + 3) }; }); letrero();
   }
   function mide() {
-    const r = cv.parentElement!.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; suelo = H * .765; alto = Math.min(H * .38, W * .78, 380);
+    const r = cv.parentElement!.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; suelo = H * .765; { const q = $("nv-reloj").getBoundingClientRect(); if (q.height) tope = q.bottom - r.top; } alto = Math.max(120, Math.min(H * .38, W * .78, 380, suelo - (tope || H * .36) - (W < 700 ? 62 : 26)));
     const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); pintaFondo(); acomoda();
   }
 
@@ -157,7 +176,7 @@ export function iniciarNave() {
     texto("nv-sonido", audio ? "Quitar sonido" : "Con sonido"); $("nv-sonido").setAttribute("aria-pressed", String(!!audio));
   }, on);
 
-  void document.fonts.load(`900 40px ${fuente()}`).then(() => letrero()).catch(() => {});
+  void document.fonts.load(`900 40px ${fuente()}`).then(() => mide()).catch(() => {});
 
   /* datos */
   function mezcla(l: Carta[]) {
@@ -324,8 +343,7 @@ export function iniciarNave() {
     r.hidden = s <= 10; $("nv-frase").hidden = s <= 10 && T < 3.4 || T > 9.8 && T < 20; $("nv-etapa").hidden = s <= 10; $("nv-titulo").style.opacity = T > 0 ? "0" : "1"; d.hidden = s > 10 || T >= 2.4; if (s <= 10) texto("nv-grande", T >= 0 ? "¡Despegue!" : String(s));
     texto("nv-d", String(Math.floor(s / 86400))); texto("nv-h", z(Math.floor(s / 3600) % 24)); texto("nv-m", z(Math.floor(s / 60) % 60)); texto("nv-s", z(s % 60));
     texto("nv-titulo", T >= 11 ? "¡Feliz Año Nuevo 2027!" : "La Nave de los Deseos"); if (sim === null) texto("nv-ensayo", T >= 0 ? "Ver el despegue otra vez" : "Ver un ensayo del despegue");
-    texto("nv-frase", T >= 11 ? (cartas.length ? "Cada carta ya es una estrella. Toca una para leerla." : "Que se te cumpla todo.") : T >= 0 ? (total > 1 ? `${total} cartas a bordo, rumbo a las estrellas` : "Rumbo a las estrellas") : "El 31 a medianoche despega con las cartas de todos.");
-    const e = etapa(T); texto("nv-etapa", T >= 0 ? "" : ["Hoy: armando el cohete", "Hoy: cargando combustible", "Hoy: probando motores", "Hoy: listos para despegar"][e]);
+    texto("nv-frase", T >= 11 ? (cartas.length ? "Cada carta ya es una estrella. Toca una para leerla." : "Que se te cumpla todo.") : T >= 0 ? (total > 1 ? `${total} cartas a bordo, rumbo a las estrellas` : "Rumbo a las estrellas") : "Despega el 31 a medianoche con tu deseo.");
   }
   const etapa = (T: number) => { if (sim !== null) return 3; const d = -T / 86400; return d > 4 ? 0 : d > 2 ? 1 : d > 1 ? 2 : 3; };
 
@@ -363,8 +381,15 @@ export function iniciarNave() {
     }
 
     // avioneta del anunciante
-    caja = null; if (!quieto && (T < -11 || T > 27)) { const v = ((ms - vuelo0) / 1000) % 30, u = W < 700 ? .82 : 1.15, txt = mio ?? (raiz!.dataset.patrocinador || "Tu negocio aquí"); if (v < 17) caja = avioneta(g, -40 + (W + 420 * u) * v / 17, H * (T > 0 ? .4 : W < 700 ? .345 : .47) + Math.sin(t * 1.3) * 5, u, txt, fuente(), t); }
+    caja = null; if (!quieto && (T < -11 || T > 27)) { const v = ((ms - vuelo0) / 1000) % 30, u = W < 700 ? .82 : 1.15, txt = mio ?? (raiz!.dataset.patrocinador || "Tu negocio aquí"); if (v < 17) caja = avioneta(g, -40 + (W + 420 * u) * v / 17, (T > 0 ? H * .4 : W < 700 ? suelo - alto - 30 : H * .47) + Math.sin(t * 1.3) * 5, u, txt, fuente(), t); }
 
+    // globos y confeti dorado de Año Nuevo
+    const fiesta = T < 0 ? 1 : T > 17 ? lim((T - 17) / 2) : 0, GL = [["#ffd45e", "#b9770f"], ["#fff3d0", "#c9b27a"], ["#ff9a63", "#b8420f"], ["#ffd45e", "#b9770f"]];
+    if (fiesta && !quieto) {
+      for (let i = 0; i < (W < 700 ? 9 : 16); i++) { const v = .018 + az(i + 21) * .02, y = suelo - ((t * v + az(i + 31)) % 1) * (suelo + 80), x = az(i + 41) * W + Math.sin(t * .6 + i * 2) * 12, r = (W < 700 ? 8 : 11) + az(i + 51) * 7, [c, o] = GL[i % 4]; g.globalAlpha = fiesta * lim((suelo - y) / 60) * lim((y - H * .36) / (H * .1)) * .95; if (g.globalAlpha < .02) continue; globito(g, x, y, r, c, o); }
+      for (let i = 0; i < 46; i++) { const y = ((t * (.03 + az(i + 61) * .04) + az(i + 71)) % 1) * suelo, x = az(i + 81) * W + Math.sin(t + i) * 14, gi = t * (1 + az(i) * 2) + i; g.globalAlpha = fiesta * .8; g.fillStyle = i % 3 ? "#ffd45e" : "#fff3d0"; g.save(); g.translate(x, y); g.rotate(gi); g.scale(1, Math.cos(gi * 1.7)); g.fillRect(-2.6, -1.6, 5.2, 3.2); g.restore(); }
+      g.globalAlpha = 1;
+    }
     // cohete
     const sale = T > 9.6 ? suave(lim((T - 9.6) / 1.4)) : 0, sube = altura(T) * H - (T < 10 ? cam : 0), base = T < 9.6 ? suelo - sube : (suelo - altura(9.6) * H + camara(9.6) * H) * (1 - sale) + H * .2 * sale, tam = alto * (1 - sale * .97), puerta = { x: cx, y: suelo - alto * .61 }, piso = suelo + cam;
     if (T < 3.6 && piso < H + alto) torre(g, cx, piso, alto, e, T > -9 ? suave(lim((T + 4) / 2.5)) : 0, t);
@@ -372,6 +397,14 @@ export function iniciarNave() {
     if (T > -3 && T < 3) echa(quieto ? 1 : Math.random() < .6 ? 2 : 1, 1.5); else if (T < -9 && e >= 2 && Math.random() < .12) humo.push({ x: cx + alto * .13, y: suelo - alto * .2, vx: 16 + Math.random() * 14, vy: -6, r: 3, a: .3 });
     if (T > 0 && T < 9.6 && base > -60) humo.push({ x: cx + (Math.random() - .5) * 16, y: Math.min(piso, base + alto * .3), vx: (Math.random() - .5) * 34, vy: 40, r: 9 + Math.random() * 10, a: T > 4 ? .4 : .55 });
     if (T < 11 && base > -alto * .5) { if (T > 3 && T < 11) for (let i = 0; i < 2; i++) chispas.push({ x: cx + (Math.random() - .5) * tam * .2, y: base + tam * .2, vx: (Math.random() - .5) * 90, vy: 120 + Math.random() * 160, a: .9, c: COL[Math.floor(Math.random() * 5)], f: 1.1, g: 0 }); cohete(g, cx, base, tam, T > -3 ? (T < 0 ? lim((T + 3) / 3) * .28 : .28 + lim(T / 1.6) * 1.35) : 0, e >= 3 ? 1 : 0, t); }
+    // 2027: flotan amarrados a los lados del cohete; al despegar se sueltan y al final vuelven a la plataforma
+    if (T < 6 || T > 17.4) {
+      const fin = T > 17.4, ga = fin ? Math.min(W * .27, H * .2) : W < 700 ? Math.min(W * .19, H * .1) : H * .17, an = ga * .6, aire = fin ? 0 : Math.max(0, T) ** 2 * H * .02, q = fin ? suave(lim((T - 17.4) / 1.4)) : 1;
+      "2027".split("").forEach((n, i) => { const lado = i < 2 ? -1 : 1, sep = W < 700 ? W / 2 - an * 1.12 : Math.max(alto * .95, W * .2), x0 = fin ? cx + (i - 1.5) * an * 1.08 : cx + lado * sep + ((i % 2) - .5) * an * 1.04, ys = suelo + cam, y0 = (fin ? suelo - ga * .72 + (1 - q) * ga * 1.6 : suelo - ga * .86) + cam - aire * (1 + i * .12), x = x0 + Math.sin(t * .9 + i * 1.3) * 3, y = y0 + Math.sin(t * 1.4 + i) * 4;
+        if (T < 0 || fin) { g.globalAlpha = q; g.strokeStyle = "#ffe9a0a0"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y + ga * .4); g.quadraticCurveTo(x + 5, y + ga * .7, x0, ys + 8); g.stroke(); }
+        g.globalAlpha = q; globoNumero(g, n, x, y, ga, Math.sin(t * .8 + i) * .06); }); g.globalAlpha = 1;
+    }
+
     const baja = cam - camAntes;
     for (let i = humo.length - 1; i >= 0; i--) { const h = humo[i]; h.x += h.vx * dt; h.y += h.vy * dt + baja; h.vx *= .985; h.r += dt * 24; h.a -= dt * .26; if (h.a <= 0 || h.y > H * 1.4) { humo.splice(i, 1); continue; } g.globalAlpha = h.a; bocanada(g, h.x, h.y, h.r * 1.7); } g.globalAlpha = 1;
 
