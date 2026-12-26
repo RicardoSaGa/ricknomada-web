@@ -10,7 +10,8 @@ const suave = (t: number) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const lim = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* ---------- dibujos ---------- */
-export function cohete(g: CanvasRenderingContext2D, x: number, base: number, h: number, llama = 0, luces = 0, t = 0) {
+import { encaja, logoVacio, preparaLogo, type Logo } from "./logoNave";
+export function cohete(g: CanvasRenderingContext2D, x: number, base: number, h: number, llama = 0, luces = 0, t = 0, logo: Logo | null = null) {
   g.save(); g.translate(x, base); g.scale(h / 100, h / 100);
   if (llama > 0) {
     const L = (26 + Math.sin(t * 40) * 4 + Math.sin(t * 23) * 3) * llama;
@@ -28,12 +29,16 @@ export function cohete(g: CanvasRenderingContext2D, x: number, base: number, h: 
   const p = g.createLinearGradient(-18, 0, 18, 0); p.addColorStop(0, "#ff8a55"); p.addColorStop(1, "#c9430f");
   g.fillStyle = p; g.fillRect(-20, -102, 40, 23.5); g.fillRect(-20, -27, 40, 6);
   g.restore();
-  g.fillStyle = "#39435f"; g.beginPath(); g.arc(0, -61, 8.6, 0, 7); g.fill();
-  const v = g.createRadialGradient(-2, -64, 1, 0, -61, 7); v.addColorStop(0, "#fff6cf"); v.addColorStop(1, luces ? "#ffc93d" : "#6fa8e8");
-  g.fillStyle = v; g.beginPath(); g.arc(0, -61, 6.4, 0, 7); g.fill();
+  // con patrocinador: la ventana sube, el logo ocupa el fuselaje y los cerros pasan a la punta
+  const vy = logo ? -69.5 : -61, vr = logo ? 5.8 : 8.6;
+  g.fillStyle = "#39435f"; g.beginPath(); g.arc(0, vy, vr, 0, 7); g.fill();
+  const v = g.createRadialGradient(-2, vy - 3, 1, 0, vy, vr * .82); v.addColorStop(0, "#fff6cf"); v.addColorStop(1, luces ? "#ffc93d" : "#6fa8e8");
+  g.fillStyle = v; g.beginPath(); g.arc(0, vy, vr * .75, 0, 7); g.fill();
+  if (logo) encaja(g, logo, 0, -45.2, logo.width > logo.height * 1.6 ? 32.5 : 29, 31);
   // cerros del logo
-  g.fillStyle = "#1b2c66"; g.beginPath(); g.moveTo(-10, -34); g.lineTo(-4, -44); g.lineTo(-1, -39.5); g.lineTo(3, -46); g.lineTo(10, -34); g.fill();
-  g.fillStyle = "#ff7a45"; g.beginPath(); g.arc(7.4, -44, 1.7, 0, 7); g.fill();
+  g.save(); if (logo) { g.translate(0, -64); g.scale(.55, .55); }
+  g.fillStyle = logo ? "#fff" : "#1b2c66"; g.beginPath(); g.moveTo(-10, -34); g.lineTo(-4, -44); g.lineTo(-1, -39.5); g.lineTo(3, -46); g.lineTo(10, -34); g.fill();
+  g.fillStyle = logo ? "#ffd45e" : "#ff7a45"; g.beginPath(); g.arc(7.4, -44, 1.7, 0, 7); g.fill(); g.restore();
   g.fillStyle = "#d9501f"; g.beginPath(); g.moveTo(-2.6, -24); g.lineTo(2.6, -24); g.lineTo(3.4, 1); g.lineTo(-3.4, 1); g.fill();
   if (luces) for (let i = 0; i < 5; i++) { g.fillStyle = COL[(i + Math.floor(t * 2)) % 5]; g.beginPath(); g.arc(-12 + i * 6, -24, 1.4, 0, 7); g.fill(); }
   g.restore();
@@ -88,17 +93,17 @@ function globito(g: CanvasRenderingContext2D, x: number, y: number, r: number, c
 }
 
 // Avioneta con manta: el espacio para anunciantes
-function avioneta(g: CanvasRenderingContext2D, x: number, y: number, u: number, texto: string, fuente: string, t: number) {
+function avioneta(g: CanvasRenderingContext2D, x: number, y: number, u: number, texto: string, fuente: string, t: number, logo: Logo | null = null) {
   g.save(); g.translate(x, y); g.scale(u, u);
-  g.font = `800 25px ${fuente}`; const w = g.measureText(texto).width + 34, x0 = -44 - w, on = (i: number) => Math.sin(i * .045 - t * 5) * 3;
+  g.font = `800 25px ${fuente}`; const al = logo ? 29 : 18, lh = logo ? 46 : 0, lw = logo ? Math.min(150, lh * logo.width / logo.height) : 0, tw = texto ? g.measureText(texto).width : 0, w = tw + lw + (tw && lw ? 14 : 0) + 34, x0 = -44 - w, on = (i: number) => Math.sin(i * .045 - t * 5) * 3;
   g.strokeStyle = "#cfd6ea"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-22, 1); g.lineTo(-44, on(-44)); g.stroke();
-  g.fillStyle = "#fff4d6"; g.beginPath(); for (let i = 0; i <= w; i += 6) g.lineTo(x0 + i, -18 + on(x0 + i)); for (let i = w; i >= 0; i -= 6) g.lineTo(x0 + i, 18 + on(x0 + i)); g.fill();
-  g.fillStyle = "#14204a"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(texto, x0 + w / 2, 1 + on(x0 + w / 2));
+  g.fillStyle = "#fff4d6"; g.beginPath(); for (let i = 0; i <= w; i += 6) g.lineTo(x0 + i, -al + on(x0 + i)); for (let i = w; i >= 0; i -= 6) g.lineTo(x0 + i, al + on(x0 + i)); g.fill();
+  g.fillStyle = "#14204a"; g.textAlign = "center"; g.textBaseline = "middle"; const xt = x0 + w - 17 - tw / 2; if (texto) g.fillText(texto, xt, 1 + on(xt)); if (logo) encaja(g, logo, x0 + 17 + lw / 2, on(x0 + 17 + lw / 2), lw, lh);
   g.fillStyle = "#e4572e"; g.beginPath(); g.moveTo(24, 0); g.bezierCurveTo(22, -9, 6, -10, -4, -7); g.lineTo(-24, -4); g.lineTo(-30, -14); g.lineTo(-22, -14); g.lineTo(-14, -4); g.lineTo(-24, 3); g.bezierCurveTo(0, 9, 22, 9, 24, 0); g.fill();
   g.fillStyle = "#bfe0ff"; g.beginPath(); g.ellipse(6, -7, 7, 5, 0, Math.PI, 0); g.fill();
   g.fillStyle = "#ffd45e"; g.beginPath(); g.roundRect(-6, -1, 20, 5, 2.5); g.fill();
   g.strokeStyle = "#e9edfa"; g.lineWidth = 1.6; const h = Math.abs(Math.sin(t * 38)) * 13 + 2; g.beginPath(); g.moveTo(26, -h); g.lineTo(26, h); g.stroke();
-  g.restore(); return { x: x + x0 * u, y: y - 26 * u, w: (w + 72) * u, h: 52 * u };
+  g.restore(); return { x: x + x0 * u, y: y - (al + 8) * u, w: (w + 72) * u, h: (al + 8) * 2 * u };
 }
 
 /* ---------- página ---------- */
@@ -116,7 +121,7 @@ export function iniciarNave() {
   let W = 0, H = 0, suelo = 0, alto = 0, raf = 0, desfase = 0, sim: number | null = null, visible = true;
   let cartas: Carta[] = [], pos: P2[] = [], cielo: P2[] = [], ancho = 30, total = 0, tiembla = -1, tTiembla = 0;
   let nueva: { id: number; t: number } | null = null;
-  let tope = 0, cam = 0, camAntes = 0, mio: string | null = null, vuelo0 = performance.now() - 5000, caja: { x: number; y: number; w: number; h: number } | null = null, destello = 0, lluvia = 0;
+  let tope = 0, cam = 0, camAntes = 0, mio: string | null = null, prueba: Logo | null = null, real: Logo | null = null, vuelo0 = performance.now() - 5000, caja: { x: number; y: number; w: number; h: number } | null = null, destello = 0, lluvia = 0;
   let letras: { x: number; y: number; c: string; r: number }[] = [];
   const cohetones: { x: number; y: number; y1: number; v: number; c: string; tipo: number }[] = [];
   const fuente = () => getComputedStyle(raiz).getPropertyValue("--font-titulo") || "sans-serif";
@@ -260,20 +265,24 @@ export function iniciarNave() {
   }, on);
 
   /* pase de abordar */
-  async function pintaPase(c: HTMLCanvasElement, k: Carta, patro: string) {
+  async function pintaPase(c: HTMLCanvasElement, k: Carta, patro: string, logo: Logo | null = null) {
     const q = c.getContext("2d")!; c.width = 1080; c.height = 1920;
     await Promise.all(["900 100px 'Big Shoulders Display'", getComputedStyle(raiz!).getPropertyValue("--font-titulo") && `900 100px ${getComputedStyle(raiz!).getPropertyValue("--font-titulo")}`].filter(Boolean).map(x => document.fonts.load(x as string).catch(() => {})));
     const F = getComputedStyle(raiz!).getPropertyValue("--font-titulo") || "sans-serif", let_ = (s: string, x: number, y: number, t: number, col = "#fff", al: CanvasTextAlign = "center", max = 940) => { q.font = `800 ${t}px ${F}`; while (q.measureText(s).width > max && t > 24) q.font = `800 ${--t}px ${F}`; q.fillStyle = col; q.textAlign = al; q.fillText(s, x, y); };
     const d = q.createLinearGradient(0, 0, 0, 1920); d.addColorStop(0, "#050b1f"); d.addColorStop(.6, "#1b2c66"); d.addColorStop(1, "#0b1430"); q.fillStyle = d; q.fillRect(0, 0, 1080, 1920);
     for (let i = 0; i < 150; i++) { q.globalAlpha = .25 + az(i) * .6; q.fillStyle = "#fff"; q.beginPath(); q.arc(az(i + 50) * 1080, az(i + 90) * 1920, 1 + az(i + 70) * 2.4, 0, 7); q.fill(); } q.globalAlpha = 1;
-    let_("Mi deseo ya va en la nave", 540, 350, 110); q.save(); q.translate(540, 660); q.rotate(.5); cohete(q, 0, 190, 390, 1, 1, .3); q.restore();
+    let_("Mi deseo ya va en la nave", 540, 350, 110); q.save(); q.translate(540, 660); q.rotate(.5); cohete(q, 0, 190, 390, 1, 1, .3, logo); q.restore();
     q.fillStyle = "#f6f2e8"; q.beginPath(); q.roundRect(90, 960, 900, 590, 36); q.fill(); q.fillStyle = COL[k.c]; q.beginPath(); q.roundRect(90, 960, 900, 118, [36, 36, 0, 0]); q.fill();
     let_("Pase de abordar", 140, 1042, 66, "#14204a", "left"); let_(`#${k.id}`, 940, 1042, 66, "#14204a", "right", 300);
     let_("Tripulante", 140, 1145, 38, "#56628c", "left"); let_(k.n ?? "", 140, 1232, 92, "#14204a", "left", 800);
     let_("Sale", 140, 1325, 38, "#56628c", "left"); let_("1 ene, 12:00 a. m.", 140, 1395, 62, "#14204a", "left", 430); let_("Destino", 620, 1325, 38, "#56628c", "left"); let_("Las estrellas", 620, 1395, 62, "#14204a", "left", 330);
     q.strokeStyle = "#b8bccb"; q.lineWidth = 4; q.setLineDash([14, 14]); q.beginPath(); q.moveTo(130, 1440); q.lineTo(950, 1440); q.stroke(); q.setLineDash([]);
     let_(k.e === "s" ? "Lleva un deseo secreto" : k.t === "gracias" ? "Lleva un agradecimiento" : "Lleva un deseo para 2027", 540, 1512, 50, "#14204a");
-    let_(SITIO, 540, 1650, 72, "#ffd76a"); if (patro) { let_("Este viaje lo patrocina", 540, 1735, 38, "#cfd6ea"); let_(patro, 540, 1800, 62, "#fff"); }
+    let_(SITIO, 540, 1650, 72, "#ffd76a"); if (patro || logo) {
+      let_("Este viaje lo patrocina", 540, 1725, 38, "#cfd6ea");
+      if (!logo) let_(patro, 540, 1795, 62, "#fff");
+      else { const lw = Math.min(300, 116 * logo.width / logo.height), mx = 860 - lw; let z = 62; q.font = `800 ${z}px ${F}`; while (patro && q.measureText(patro).width > mx && z > 24) q.font = `800 ${--z}px ${F}`; const tw = patro ? q.measureText(patro).width : 0, an = lw + 48, x = 540 - (an + (tw ? tw + 28 : 0)) / 2; q.fillStyle = "#f6f2e8"; q.beginPath(); q.roundRect(x, 1750, an, 140, 24); q.fill(); encaja(q, logo, x + an / 2, 1820, lw, 116); if (tw) let_(patro, x + an + 28, 1820 + z * .34, z, "#fff", "left", mx); }
+    }
   }
   let archivo: File | null = null;
   async function haceme(k: Carta, recien = false) {
@@ -281,7 +290,7 @@ export function iniciarNave() {
     texto("np-h", recien ? "Tu carta ya está en la nave" : "Tu carta"); $("np-carta").style.setProperty("--c", COL[k.c]);
     texto("np-tipo", k.t === "gracias" ? "Tu agradecimiento" : "Tu deseo para 2027"); texto("np-msg", k.m ?? ""); texto("np-de", k.n ? `— ${k.n}` : "");
     texto("np-nota", k.e === "s" ? "🔒 Secreta: solo tú la puedes leer, en este celular o computadora." : k.e === "r" ? "🔓 Abierta: los demás la verán cuando la revisemos." : "🔓 Abierta: ya la pueden leer todos.");
-    const c = $<HTMLCanvasElement>("np-cv"); await pintaPase(c, k, raiz!.dataset.patrocinador || "");
+    const c = $<HTMLCanvasElement>("np-cv"); await pintaPase(c, k, raiz!.dataset.patrocinador || "", real);
     c.setAttribute("aria-label", `Pase de abordar de ${k.n}, tripulante ${k.id}`);
     archivo = await new Promise<File | null>(r => c.toBlob(b => r(b ? new File([b], "pase-nave-de-los-deseos.jpg", { type: "image/jpeg" }) : null), "image/jpeg", .92));
     $("np-compartir").hidden = !(archivo && navigator.canShare?.({ files: [archivo] })); pase.showModal(); pase.scrollTop = 0;
@@ -330,10 +339,22 @@ export function iniciarNave() {
     try { await navigator.clipboard.writeText(`${text} ${url}`); texto("nv-copiado", "Enlace copiado. Pégalo donde quieras."); } catch { texto("nv-copiado", `Copia este enlace: ${SITIO}`); }
   }, on);
 
-  /* anuncio de ejemplo: el negocio escribe su nombre y lo ve volar; no se guarda ni se publica */
-  const cp = $<HTMLCanvasElement>("na-cv"), ejemplo = (n: string) => pintaPase(cp, { id: 2027, c: 0, t: "deseo", e: "a", n: "Tu cliente" }, n);
-  void ejemplo("Tu negocio");
-  $<HTMLFormElement>("na-form").addEventListener("submit", e => { e.preventDefault(); const n = limpiar($<HTMLInputElement>("na-nombre").value, 26); if (!n) return; mio = n; vuelo0 = performance.now(); void ejemplo(n); scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); }, on);
+  /* prueba de anuncio: el negocio ve su nombre y logo en la nave; no sale de su pantalla */
+  const cp = $<HTMLCanvasElement>("na-cv"), nombreN = $<HTMLInputElement>("na-nombre"), archivoN = $<HTMLInputElement>("na-logo"); let turno = 0;
+  const ejemplo = async () => { const v = ++turno, n = limpiar(nombreN.value, 26); await document.fonts.load(`800 60px ${fuente()}`).catch(() => {}); if (v !== turno) return; void pintaPase(cp, { id: 2027, c: 0, t: "deseo", e: "a", n: "Tu cliente" }, n || (prueba ? "" : "Tu negocio"), prueba ?? logoVacio(fuente())); };
+  const enlaces = () => document.querySelectorAll<HTMLAnchorElement>("#nave a[data-wa]").forEach(a => { const n = limpiar(nombreN.value, 26), u = new URL(a.href); u.searchParams.set("text", `Hola Rick, quiero anunciar mi negocio en La Nave de los Deseos.${n ? ` Se llama ${n}.` : ""} Me gustaría salir estos días: `); a.href = u.href; });
+  void ejemplo(); enlaces();
+  if (raiz.dataset.logo) preparaLogo(raiz.dataset.logo).then(l => { real = l; }).catch(() => {});
+  nombreN.addEventListener("input", () => { enlaces(); void ejemplo(); }, on);
+  archivoN.addEventListener("change", async () => {
+    const a = archivoN.files?.[0]; if (!a) return; texto("na-error", ""); if (a.size > 15e6) return texto("na-error", "Ese archivo pesa mucho. Usa uno de menos de 15 MB.");
+    const u = URL.createObjectURL(a) + (a.type.includes("svg") ? "#svg" : "");
+    try { prueba = await preparaLogo(u); mio ??= limpiar(nombreN.value, 26); texto("na-boton", "Cambiar logo"); await ejemplo(); } catch { texto("na-error", "No pude abrir esa imagen. Prueba con un PNG o JPG."); } finally { URL.revokeObjectURL(u.split("#")[0]); archivoN.value = ""; }
+  }, on);
+  $<HTMLFormElement>("na-form").addEventListener("submit", e => {
+    e.preventDefault(); const n = limpiar(nombreN.value, 26); if (!n && !prueba) return texto("na-error", "Sube tu logo o escribe el nombre de tu negocio."); texto("na-error", "");
+    mio = n; vuelo0 = performance.now() - 2500; raiz!.classList.add("prueba"); scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
+  }, on);
 
   /* textos del reloj */
   let conto = 0;
@@ -381,7 +402,7 @@ export function iniciarNave() {
     }
 
     // avioneta del anunciante
-    caja = null; if (!quieto && (T < -11 || T > 27)) { const v = ((ms - vuelo0) / 1000) % 30, u = W < 700 ? .82 : 1.15, txt = mio ?? (raiz!.dataset.patrocinador || "Tu negocio aquí"); if (v < 17) caja = avioneta(g, -40 + (W + 420 * u) * v / 17, (T > 0 ? H * .4 : W < 700 ? suelo - alto - 30 : H * .47) + Math.sin(t * 1.3) * 5, u, txt, fuente(), t); }
+    caja = null; if (!quieto && (T < -11 || T > 27)) { const v = ((ms - vuelo0) / 1000) % 30, u = W < 700 ? .82 : 1.15, txt = mio ?? (raiz!.dataset.patrocinador || "Tu negocio aquí"); if (v < 17) caja = avioneta(g, -40 + (W + 420 * u) * v / 17, (T > 0 ? H * .4 : W < 700 ? suelo - alto - 30 : Math.max(H * .47, tope + 46 * u)) + Math.sin(t * 1.3) * 5, u, txt, fuente(), t, prueba ?? (mio === null ? real : null)); }
 
     // globos y confeti dorado de Año Nuevo
     const fiesta = T < 0 ? 1 : T > 17 ? lim((T - 17) / 2) : 0, GL = [["#ffd45e", "#b9770f"], ["#fff3d0", "#c9b27a"], ["#ff9a63", "#b8420f"], ["#ffd45e", "#b9770f"]];
@@ -396,7 +417,7 @@ export function iniciarNave() {
     const echa = (n: number, f: number) => { for (let i = 0; i < n; i++) humo.push({ x: cx + (Math.random() - .5) * alto * .2, y: piso - 4, vx: (Math.random() - .5) * alto * f, vy: -Math.random() * 22 * f, r: 9 + Math.random() * 14, a: .62 }); };
     if (T > -3 && T < 3) echa(quieto ? 1 : Math.random() < .6 ? 2 : 1, 1.5); else if (T < -9 && e >= 2 && Math.random() < .12) humo.push({ x: cx + alto * .13, y: suelo - alto * .2, vx: 16 + Math.random() * 14, vy: -6, r: 3, a: .3 });
     if (T > 0 && T < 9.6 && base > -60) humo.push({ x: cx + (Math.random() - .5) * 16, y: Math.min(piso, base + alto * .3), vx: (Math.random() - .5) * 34, vy: 40, r: 9 + Math.random() * 10, a: T > 4 ? .4 : .55 });
-    if (T < 11 && base > -alto * .5) { if (T > 3 && T < 11) for (let i = 0; i < 2; i++) chispas.push({ x: cx + (Math.random() - .5) * tam * .2, y: base + tam * .2, vx: (Math.random() - .5) * 90, vy: 120 + Math.random() * 160, a: .9, c: COL[Math.floor(Math.random() * 5)], f: 1.1, g: 0 }); cohete(g, cx, base, tam, T > -3 ? (T < 0 ? lim((T + 3) / 3) * .28 : .28 + lim(T / 1.6) * 1.35) : 0, e >= 3 ? 1 : 0, t); }
+    if (T < 11 && base > -alto * .5) { if (T > 3 && T < 11) for (let i = 0; i < 2; i++) chispas.push({ x: cx + (Math.random() - .5) * tam * .2, y: base + tam * .2, vx: (Math.random() - .5) * 90, vy: 120 + Math.random() * 160, a: .9, c: COL[Math.floor(Math.random() * 5)], f: 1.1, g: 0 }); cohete(g, cx, base, tam, T > -3 ? (T < 0 ? lim((T + 3) / 3) * .28 : .28 + lim(T / 1.6) * 1.35) : 0, e >= 3 ? 1 : 0, t, prueba ?? (mio === null ? real : null)); }
     // 2027: flotan amarrados a los lados del cohete; al despegar se sueltan y al final vuelven a la plataforma
     if (T < 6 || T > 17.4) {
       const fin = T > 17.4, ga = fin ? Math.min(W * .27, H * .2) : W < 700 ? Math.min(W * .19, H * .1) : H * .17, an = ga * .6, aire = fin ? 0 : Math.max(0, T) ** 2 * H * .02, q = fin ? suave(lim((T - 17.4) / 1.4)) : 1;

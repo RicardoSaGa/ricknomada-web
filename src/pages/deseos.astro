@@ -11,12 +11,14 @@ const img = await getImage({ src: foto, width: 1800, format: "webp", quality: 78
 const colores = ["Amarillo", "Naranja", "Verde", "Azul", "Rosa"], hex = ["#ffd45e", "#ff8a5c", "#7ee0a8", "#8cc4ff", "#f3a6d8"];
 // Nombre del negocio que patrocina (sale en la avioneta y en el pase). Vacío = "Tu negocio aquí"
 const PATROCINADOR = "";
+// Logo del patrocinador: archivo en public/ (por ejemplo "/patrocinador.png"). Sale en el cohete, la avioneta y el pase
+const PATROCINADOR_LOGO = "";
 const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Hola Rick, quiero anunciar mi negocio en La Nave de los Deseos")}`;
 ---
 <Layout title="La Nave de los Deseos: manda el tuyo a 2027 | RickNómada" description="Escribe tu deseo o agradecimiento, abierto o secreto. A medianoche de Año Nuevo la nave despega con todas las cartas." ogImage="/deseos-og.jpg">
   <Header />
   <main id="main-content">
-    <div id="nave" data-foto={img.src} data-sitekey={TURNSTILE_SITEKEY} data-patrocinador={PATROCINADOR}>
+    <div id="nave" data-foto={img.src} data-sitekey={TURNSTILE_SITEKEY} data-patrocinador={PATROCINADOR} data-logo={PATROCINADOR_LOGO}>
       <section class="esc" aria-label="La nave y las cartas">
         <canvas id="nv-fondo" aria-hidden="true"></canvas>
         <canvas id="nv-cv" role="img" aria-label="Un cohete en su plataforma frente al Cerro de la Silla, rodeado de cartas de colores. Los mensajes abiertos se pueden leer más abajo."></canvas>
@@ -29,7 +31,7 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
         <div id="nv-grande" class="gra" hidden></div>
         <p class="ens">Ensayo</p>
         <button type="button" id="nv-sonido" class="son" aria-pressed="false">Con sonido</button>
-        <div class="aba"><button type="button" class="b pri" data-escribir data-evento="deseo-abrir">Escribir mi carta</button><button type="button" class="b sec" id="nv-bengala" data-evento="bengala">Bengala</button><p class="tip">Mueve el dedo y escribe en el aire</p></div>
+        <div class="aba"><button type="button" class="b pri" data-escribir data-evento="deseo-abrir">Escribir mi carta</button><button type="button" class="b sec" id="nv-bengala" data-evento="bengala">Bengala</button><a class="b ver neg" href={waNegocio} target="_blank" rel="noopener" data-wa data-evento="anuncio-whatsapp-nave">Quiero anunciarme</a><p class="tip">Mueve el dedo y escribe en el aire</p></div>
       </section>
 
       <div class="cue max-w-sitio">
@@ -44,10 +46,15 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
         <section><h2>Cartas abiertas</h2><p id="nv-vacio">Todavía no hay cartas publicadas. Revisamos cada una antes de mostrarla.</p><ul id="nv-lista" class="lis"></ul><button type="button" class="b sec" id="nv-mas" hidden>Ver más cartas</button></section>
         <section class="inv"><h2>Invita a tu familia</h2><button type="button" class="b ver" id="nv-compartir" data-evento="deseos-compartir">Compartir</button><p id="nv-copiado" class="chi" role="status"></p><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
         <section id="nv-anuncio" class="anu"><div><h2>Tu negocio en la nave</h2>
-          <p>Tu nombre cruza el cielo en la avioneta y sale en el pase de abordar que la gente sube a sus historias. Escribe el tuyo y míralo volar:</p>
-          <form id="na-form"><label class="cam">Nombre de tu negocio<input id="na-nombre" maxlength="26" autocomplete="organization" /></label><button class="b pri" data-evento="anuncio-probar">Ver mi anuncio</button></form>
-          <p class="chi">Es solo una prueba en tu pantalla. Para que lo vean todos: <a href={waNegocio} target="_blank" rel="noopener" data-evento="anuncio-whatsapp">escríbeme por WhatsApp</a> o <a href="/anunciate/">mira los paquetes</a>.</p></div>
-          <figure><canvas id="na-cv" role="img" aria-label="Ejemplo de pase de abordar con el nombre de un negocio patrocinador"></canvas><figcaption>Así sale en el pase de abordar</figcaption></figure></section>
+          <p>Tu logo va pintado en el cohete, cruza el cielo en la avioneta y sale en el pase de abordar que la gente sube a sus historias. Pruébalo con el tuyo:</p>
+          <form id="na-form">
+            <label class="b sec sube"><input id="na-logo" type="file" accept="image/*" /><span id="na-boton">Subir mi logo</span></label>
+            <label class="cam">Nombre, si tu logo no lo trae<input id="na-nombre" maxlength="26" autocomplete="organization" /></label>
+            <button class="b pri" data-evento="anuncio-probar">Verlo en la nave</button>
+          </form>
+          <p id="na-error" class="err" role="alert"></p>
+          <p class="chi">Tu logo no se sube al sitio: la prueba solo se ve en tu pantalla. ¿Te gustó? <a href={waNegocio} target="_blank" rel="noopener" data-wa data-evento="anuncio-whatsapp">Escríbeme por WhatsApp</a>, dime cuántos días quieres salir y te paso los costos.</p></div>
+          <figure><canvas id="na-cv" role="img" aria-label="Ejemplo de pase de abordar con el logo de un negocio patrocinador"></canvas><figcaption>Así sale en el pase de abordar</figcaption></figure></section>
       </div>
 
       <dialog id="nv-hoja" aria-labelledby="nf-h">
@@ -95,6 +102,9 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
   #nave .eta { display: inline-block; margin: 0 0 .55rem; padding: .28rem 1.1rem .32rem; border-radius: 99px; font: 800 clamp(20px, 2.2vw, 26px)/1.15 var(--font-titulo); color: #3b2500; background: linear-gradient(105deg, #d9971b, #ffe48a 28%, #f3b93a 52%, #fff0ae 74%, #d08c14); box-shadow: 0 0 0 1.5px #fff3c4 inset, 0 4px 20px #ffbf3a50; }
   #nave .gra { position: absolute; inset: 14% 0 auto; text-align: center; font: 900 clamp(110px, 24vh, 230px)/1 var(--font-titulo); color: #ffd76a; pointer-events: none; text-shadow: 0 6px 40px #050b1f; } 
   #nave.vuela .gra:not(:empty) { font-size: clamp(76px, 17vw, 200px); }
+  #nave .anu .sube { position: relative; flex: 1 1 100%; border: 2px dashed #8e9ac0; border-radius: 16px; } #nave .sube input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; } #nave .sube:focus-within { outline: 3px solid #ffd76a; outline-offset: 3px; }
+  #nave .anu .chi { margin-top: 1rem; } @media (max-width: 600px) { #nave.prueba .aba { flex-wrap: nowrap; } #nave.prueba .aba .b { padding: .7rem .9rem; font-size: 16.5px; white-space: nowrap; } }
+  #nave .anu .err { margin: .7rem 0 0; font-weight: 700; color: #ffb59a; } #nave .anu .err:empty { display: none; } #nave .aba .b.neg { display: none; } #nave.prueba:not(.vuela) .aba .neg { display: inline-flex; } #nave.prueba:not(.vuela) .aba .b:not(.neg):not(.pri) { display: none; }
   #nv-ensayo[hidden] { display: none !important; }
   #nave .ens { display: none; position: absolute; left: 12px; bottom: 12px; margin: 0; padding: .2rem .8rem; border-radius: 99px; background: #fff; color: #14204a; font-weight: 700; font-size: 15px; } #nave.ensayo .ens { display: block; }
   #nave .tip { display: none; margin: 0; align-self: center; order: -1; font-weight: 700; padding: .25rem 1rem; border-radius: 99px; background: #050b1fd9; } #nave.ben .tip { display: block; } #nave.ben .aba [data-escribir] { display: none; } #nave.ben #nv-cv { touch-action: none; }
