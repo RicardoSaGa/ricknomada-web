@@ -68,6 +68,20 @@ function bocanada(g: CanvasRenderingContext2D, x: number, y: number, r: number) 
   g.drawImage(nube, x - r, y - r, r * 2, r * 2);
 }
 
+// Avioneta con manta: el espacio para anunciantes
+function avioneta(g: CanvasRenderingContext2D, x: number, y: number, u: number, texto: string, fuente: string, t: number) {
+  g.save(); g.translate(x, y); g.scale(u, u);
+  g.font = `800 25px ${fuente}`; const w = g.measureText(texto).width + 34, x0 = -44 - w, on = (i: number) => Math.sin(i * .045 - t * 5) * 3;
+  g.strokeStyle = "#cfd6ea"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-22, 1); g.lineTo(-44, on(-44)); g.stroke();
+  g.fillStyle = "#fff4d6"; g.beginPath(); for (let i = 0; i <= w; i += 6) g.lineTo(x0 + i, -18 + on(x0 + i)); for (let i = w; i >= 0; i -= 6) g.lineTo(x0 + i, 18 + on(x0 + i)); g.fill();
+  g.fillStyle = "#14204a"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(texto, x0 + w / 2, 1 + on(x0 + w / 2));
+  g.fillStyle = "#e4572e"; g.beginPath(); g.moveTo(24, 0); g.bezierCurveTo(22, -9, 6, -10, -4, -7); g.lineTo(-24, -4); g.lineTo(-30, -14); g.lineTo(-22, -14); g.lineTo(-14, -4); g.lineTo(-24, 3); g.bezierCurveTo(0, 9, 22, 9, 24, 0); g.fill();
+  g.fillStyle = "#bfe0ff"; g.beginPath(); g.ellipse(6, -7, 7, 5, 0, Math.PI, 0); g.fill();
+  g.fillStyle = "#ffd45e"; g.beginPath(); g.roundRect(-6, -1, 20, 5, 2.5); g.fill();
+  g.strokeStyle = "#e9edfa"; g.lineWidth = 1.6; const h = Math.abs(Math.sin(t * 38)) * 13 + 2; g.beginPath(); g.moveTo(26, -h); g.lineTo(26, h); g.stroke();
+  g.restore(); return { x: x + x0 * u, y: y - 26 * u, w: (w + 72) * u, h: 52 * u };
+}
+
 /* ---------- página ---------- */
 let cortar = () => {};
 export function iniciarNave() {
@@ -83,8 +97,20 @@ export function iniciarNave() {
   let W = 0, H = 0, suelo = 0, alto = 0, raf = 0, desfase = 0, sim: number | null = null, visible = true;
   let cartas: Carta[] = [], pos: P2[] = [], cielo: P2[] = [], ancho = 30, total = 0, tiembla = -1, tTiembla = 0;
   let nueva: { id: number; t: number } | null = null;
+  let cam = 0, camAntes = 0, mio: string | null = null, vuelo0 = performance.now() - 5000, caja: { x: number; y: number; w: number; h: number } | null = null, destello = 0, lluvia = 0;
+  let letras: { x: number; y: number; c: string; r: number }[] = [];
+  const cohetones: { x: number; y: number; y1: number; v: number; c: string; tipo: number }[] = [];
+  const fuente = () => getComputedStyle(raiz).getPropertyValue("--font-titulo") || "sans-serif";
+  // Letrero de luces: se arma con los puntos del texto
+  function letrero() {
+    const o = document.createElement("canvas"); o.width = Math.ceil(W); o.height = Math.ceil(H * .32); const q = o.getContext("2d", { willReadFrequently: true })!; if (!o.width || !o.height) return;
+    const ren = W < 700 ? ["¡Feliz Año", "Nuevo 2027!"] : ["¡Feliz Año Nuevo", "2027!"]; let t = Math.min(H * .14, 170); q.font = `900 ${t}px ${fuente()}`; const an = Math.max(...ren.map(r => q.measureText(r).width)); t *= Math.min(1, W * .9 / an);
+    q.font = `900 ${t}px ${fuente()}`; q.textAlign = "center"; q.textBaseline = "top"; ren.forEach((r, i) => { q.fillStyle = i ? "#f00" : "#fff"; q.fillText(r, W / 2, H * .03 + i * t * .98); });
+    const d = q.getImageData(0, 0, o.width, o.height).data, paso = Math.max(3, t / 24); letras = [];
+    for (let y = 0; y < o.height; y += paso) for (let x = 0; x < o.width; x += paso) { const j = (Math.floor(y) * o.width + Math.floor(x)) * 4; if (d[j + 3] > 120) letras.push({ x, y, c: d[j + 1] > 120 ? "#fffbe8" : "#ffc93d", r: paso * .45 }); }
+  }
   const humo: { x: number; y: number; vx: number; vy: number; r: number; a: number }[] = [];
-  const chispas: { x: number; y: number; vx: number; vy: number; a: number; c: string }[] = [];
+  const chispas: { x: number; y: number; vx: number; vy: number; a: number; c: string; f?: number; g?: number }[] = [];
   const img = new Image(); img.src = raiz.dataset.foto!; img.onload = () => pintaFondo();
 
   /* memoria del celular */
@@ -94,13 +120,17 @@ export function iniciarNave() {
 
   const ahora = () => (sim !== null ? (performance.now() - sim) / 1000 - 11 : (Date.now() + desfase - T0) / 1000); // segundos; 0 = despegue
 
+  // Contorno del Cerro de la Silla en la foto: las estrellas nunca caen encima
+  const CIMA = [[0, 498], [580, 500], [700, 478], [800, 428], [920, 368], [1010, 318], [1065, 306], [1145, 338], [1240, 288], [1290, 294], [1360, 312], [1440, 336], [1540, 380], [1630, 415], [1800, 436]];
+  const foto = () => { const px = W < 700 ? .76 : .77, s = Math.max(px * W / 1240, (1 - px) * W / 560, H * .5 / 880); return { s, x: px * W - 1240 * s, y: H * .64 - 505 * s }; };
+  const cima = (x: number) => { const f = foto(), q = (x - f.x) / f.s; let i = 1; while (i < CIMA.length - 1 && CIMA[i][0] < q) i++; const [a, b] = [CIMA[i - 1], CIMA[i]]; return f.y + f.s * (a[1] + (b[1] - a[1]) * lim((q - a[0]) / (b[0] - a[0]))); };
   function pintaFondo() {
     const d = Math.min(devicePixelRatio || 1, 2); fondo.width = W * d; fondo.height = H * d; gf.setTransform(d, 0, 0, d, 0, 0);
     const c = gf.createLinearGradient(0, 0, 0, H); c.addColorStop(0, "#050b1f"); c.addColorStop(.35, "#121d44"); c.addColorStop(.6, "#33405f"); gf.fillStyle = c; gf.fillRect(0, 0, W, H);
     for (let i = 0; i < 130; i++) { gf.globalAlpha = .2 + az(i) * .6; gf.fillStyle = "#fff"; gf.beginPath(); gf.arc(az(i + 200) * W, az(i + 400) * H * .56, .5 + az(i + 600) * 1.1, 0, 7); gf.fill(); } gf.globalAlpha = 1;
     if (img.complete && img.naturalWidth) {
       // el Cerro de la Silla queda a la derecha para que el cohete no lo tape
-      const px = W < 700 ? .76 : .77, s = Math.max(px * W / 1240, (1 - px) * W / 560, H * .5 / 880), x = px * W - 1240 * s, y = H * .64 - 505 * s;
+      const { s, x, y } = foto();
       const o = document.createElement("canvas"); o.width = Math.ceil(W); o.height = Math.ceil(880 * s); const q = o.getContext("2d")!;
       q.drawImage(img, x, 0, 1800 * s, 880 * s); q.globalCompositeOperation = "destination-in"; const m = q.createLinearGradient(0, 0, 0, 260 * s); m.addColorStop(0, "#0000"); m.addColorStop(1, "#000"); q.fillStyle = m; q.fillRect(0, 0, o.width, o.height);
       gf.drawImage(o, 0, y);
@@ -112,12 +142,22 @@ export function iniciarNave() {
   function acomoda() {
     const n = Math.max(1, cartas.length), corto = W < 700; ancho = lim((corto ? 36 : 44) - n * .08, 22, 44);
     pos = cartas.map((k, i) => { const s = az(k.id + 9), lado = i % 2 ? 1 : -1, u = az(k.id * 3 + 1) ** 1.25, ini = alto * .3; return { x: W / 2 + lado * (ini + u * (Math.min(W / 2, 620) - ini - ancho * .6)), y: suelo + 8 + s * (H - suelo) * .42 }; });
-    cielo = cartas.map(k => ({ x: W * (.05 + az(k.id * 5 + 2) * .9), y: H * (.31 + az(k.id * 7 + 3) * .27) }));
+    cielo = cartas.map(k => { const x = W * (.04 + az(k.id * 5 + 2) * .92), a = H * .36, b = Math.max(a + 10, cima(x) - 26); return { x, y: a + (b - a) * az(k.id * 7 + 3) }; }); letrero();
   }
   function mide() {
     const r = cv.parentElement!.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; suelo = H * .765; alto = Math.min(H * .38, W * .78, 380);
     const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); pintaFondo(); acomoda();
   }
+
+  /* sonido: apagado hasta que la persona lo prenda */
+  let audio: AudioContext | null = null, ruido: AudioBuffer | null = null;
+  const suena = (dur: number, hz: number, vol: number, sube = .01) => { if (!audio || !ruido || audio.state !== "running") return; const n = audio.createBufferSource(), k = audio.createBiquadFilter(), v = audio.createGain(), a = audio.currentTime; n.buffer = ruido; n.loop = true; k.type = "lowpass"; k.frequency.value = hz; v.gain.setValueAtTime(.0001, a); v.gain.exponentialRampToValueAtTime(vol, a + sube); v.gain.exponentialRampToValueAtTime(.0001, a + dur); n.connect(k).connect(v).connect(audio.destination); n.start(a, Math.random()); n.stop(a + dur); };
+  $("nv-sonido").addEventListener("click", () => {
+    if (audio) { void audio.close(); audio = null; } else { audio = new AudioContext(); ruido = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; void audio.resume(); }
+    texto("nv-sonido", audio ? "Quitar sonido" : "Con sonido"); $("nv-sonido").setAttribute("aria-pressed", String(!!audio));
+  }, on);
+
+  void document.fonts.load(`900 40px ${fuente()}`).then(() => letrero()).catch(() => {});
 
   /* datos */
   function mezcla(l: Carta[]) {
@@ -158,8 +198,9 @@ export function iniciarNave() {
     carta.showModal();
   }
   cv.addEventListener("click", e => {
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, T = ahora(); if (ben || T > -8.5 && T < 9) return;
-    const l = T >= 9 ? cielo : pos; let j = -1, m = 30; l.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d <= m) { m = d; j = i; } });
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, T = ahora(); if (ben || T > -8.5 && T < 17) return;
+    if (caja && x > caja.x && x < caja.x + caja.w && y > caja.y - 8 && y < caja.y + caja.h + 8) return $("nv-anuncio").scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+    const l = T >= 17 ? cielo : pos; let j = -1, m = 30; l.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d <= m) { m = d; j = i; } });
     if (j < 0) return; const k = cartas[j]; if (k.e === "s" && !k.mia) { tiembla = j; tTiembla = performance.now(); setTimeout(() => abre(k), quieto ? 0 : 420); } else abre(k);
   }, on);
 
@@ -200,13 +241,8 @@ export function iniciarNave() {
   }, on);
 
   /* pase de abordar */
-  let archivo: File | null = null;
-  async function haceme(k: Carta, recien = false) {
-    if (pase.open || hoja.open) return;
-    texto("np-h", recien ? "Tu carta ya está en la nave" : "Tu carta"); $("np-carta").style.setProperty("--c", COL[k.c]);
-    texto("np-tipo", k.t === "gracias" ? "Tu agradecimiento" : "Tu deseo para 2027"); texto("np-msg", k.m ?? ""); texto("np-de", k.n ? `— ${k.n}` : "");
-    texto("np-nota", k.e === "s" ? "🔒 Secreta: solo tú la puedes leer, en este celular o computadora." : k.e === "r" ? "🔓 Abierta: los demás la verán cuando la revisemos." : "🔓 Abierta: ya la pueden leer todos.");
-    const c = $<HTMLCanvasElement>("np-cv"), q = c.getContext("2d")!; c.width = 1080; c.height = 1920;
+  async function pintaPase(c: HTMLCanvasElement, k: Carta, patro: string) {
+    const q = c.getContext("2d")!; c.width = 1080; c.height = 1920;
     await Promise.all(["900 100px 'Big Shoulders Display'", getComputedStyle(raiz!).getPropertyValue("--font-titulo") && `900 100px ${getComputedStyle(raiz!).getPropertyValue("--font-titulo")}`].filter(Boolean).map(x => document.fonts.load(x as string).catch(() => {})));
     const F = getComputedStyle(raiz!).getPropertyValue("--font-titulo") || "sans-serif", let_ = (s: string, x: number, y: number, t: number, col = "#fff", al: CanvasTextAlign = "center", max = 940) => { q.font = `800 ${t}px ${F}`; while (q.measureText(s).width > max && t > 24) q.font = `800 ${--t}px ${F}`; q.fillStyle = col; q.textAlign = al; q.fillText(s, x, y); };
     const d = q.createLinearGradient(0, 0, 0, 1920); d.addColorStop(0, "#050b1f"); d.addColorStop(.6, "#1b2c66"); d.addColorStop(1, "#0b1430"); q.fillStyle = d; q.fillRect(0, 0, 1080, 1920);
@@ -218,7 +254,15 @@ export function iniciarNave() {
     let_("Sale", 140, 1325, 38, "#56628c", "left"); let_("1 ene, 12:00 a. m.", 140, 1395, 62, "#14204a", "left", 430); let_("Destino", 620, 1325, 38, "#56628c", "left"); let_("Las estrellas", 620, 1395, 62, "#14204a", "left", 330);
     q.strokeStyle = "#b8bccb"; q.lineWidth = 4; q.setLineDash([14, 14]); q.beginPath(); q.moveTo(130, 1440); q.lineTo(950, 1440); q.stroke(); q.setLineDash([]);
     let_(k.e === "s" ? "Lleva un deseo secreto" : k.t === "gracias" ? "Lleva un agradecimiento" : "Lleva un deseo para 2027", 540, 1512, 50, "#14204a");
-    let_(SITIO, 540, 1650, 72, "#ffd76a");
+    let_(SITIO, 540, 1650, 72, "#ffd76a"); if (patro) { let_("Este viaje lo patrocina", 540, 1735, 38, "#cfd6ea"); let_(patro, 540, 1800, 62, "#fff"); }
+  }
+  let archivo: File | null = null;
+  async function haceme(k: Carta, recien = false) {
+    if (pase.open || hoja.open) return;
+    texto("np-h", recien ? "Tu carta ya está en la nave" : "Tu carta"); $("np-carta").style.setProperty("--c", COL[k.c]);
+    texto("np-tipo", k.t === "gracias" ? "Tu agradecimiento" : "Tu deseo para 2027"); texto("np-msg", k.m ?? ""); texto("np-de", k.n ? `— ${k.n}` : "");
+    texto("np-nota", k.e === "s" ? "🔒 Secreta: solo tú la puedes leer, en este celular o computadora." : k.e === "r" ? "🔓 Abierta: los demás la verán cuando la revisemos." : "🔓 Abierta: ya la pueden leer todos.");
+    const c = $<HTMLCanvasElement>("np-cv"); await pintaPase(c, k, raiz!.dataset.patrocinador || "");
     c.setAttribute("aria-label", `Pase de abordar de ${k.n}, tripulante ${k.id}`);
     archivo = await new Promise<File | null>(r => c.toBlob(b => r(b ? new File([b], "pase-nave-de-los-deseos.jpg", { type: "image/jpeg" }) : null), "image/jpeg", .92));
     $("np-compartir").hidden = !(archivo && navigator.canShare?.({ files: [archivo] })); pase.showModal(); pase.scrollTop = 0;
@@ -256,41 +300,76 @@ export function iniciarNave() {
   }
 
   /* ensayo */
-  const ensayo = () => { sim = performance.now(); humo.length = chispas.length = 0; scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); };
+  const ensayo = () => { sim = performance.now(); humo.length = chispas.length = cohetones.length = 0; lluvia = 0; scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); };
   $("nv-ensayo").addEventListener("click", ensayo, on);
   if (/[?&]ensayo\b/.test(location.search)) setTimeout(ensayo, 1200);
+
+  /* anuncio de ejemplo: el negocio escribe su nombre y lo ve volar; no se guarda ni se publica */
+  const cp = $<HTMLCanvasElement>("na-cv"), ejemplo = (n: string) => pintaPase(cp, { id: 2027, c: 0, t: "deseo", e: "a", n: "Tu cliente" }, n);
+  void ejemplo("Tu negocio");
+  $<HTMLFormElement>("na-form").addEventListener("submit", e => { e.preventDefault(); const n = limpiar($<HTMLInputElement>("na-nombre").value, 26); if (!n) return; mio = n; vuelo0 = performance.now(); void ejemplo(n); scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); }, on);
 
   /* textos del reloj */
   let conto = 0;
   function reloj(T: number) {
     const r = $("nv-reloj"), d = $("nv-grande"), z = (n: number) => String(n).padStart(2, "0"), s = Math.max(0, Math.ceil(-T));
-    raiz!.classList.toggle("ensayo", sim !== null); raiz!.classList.toggle("vuela", T > -10.5 && T < 9); raiz!.classList.toggle("ya", T >= 0 && sim === null);
-    r.hidden = s <= 10; $("nv-frase").hidden = $("nv-etapa").hidden = s <= 10 && T < 5; $("nv-titulo").style.opacity = T > 0 && T < 5 ? "0" : "1"; d.hidden = s > 10 || T >= 2.4; if (s <= 10) texto("nv-grande", T >= 0 ? "¡Despegue!" : String(s));
+    raiz!.classList.toggle("ensayo", sim !== null); raiz!.classList.toggle("vuela", T > -10.5 && T < 16.5); raiz!.classList.toggle("show", T >= 16.5); raiz!.classList.toggle("ya", T >= 0 && sim === null);
+    r.hidden = s <= 10; $("nv-frase").hidden = s <= 10 && T < 3.4 || T > 9.8 && T < 20; $("nv-etapa").hidden = s <= 10; $("nv-titulo").style.opacity = T > 0 ? "0" : "1"; d.hidden = s > 10 || T >= 2.4; if (s <= 10) texto("nv-grande", T >= 0 ? "¡Despegue!" : String(s));
     texto("nv-d", String(Math.floor(s / 86400))); texto("nv-h", z(Math.floor(s / 3600) % 24)); texto("nv-m", z(Math.floor(s / 60) % 60)); texto("nv-s", z(s % 60));
-    texto("nv-titulo", T >= 5 ? "¡Feliz 2027!" : "La Nave de los Deseos"); texto("nv-frase", T >= 5 ? "Cada carta ya es una estrella. Toca una para leerla." : "El 31 a medianoche despega con las cartas de todos.");
+    texto("nv-titulo", T >= 11 ? "¡Feliz Año Nuevo 2027!" : "La Nave de los Deseos"); if (sim === null) texto("nv-ensayo", T >= 0 ? "Ver el despegue otra vez" : "Ver un ensayo del despegue");
+    texto("nv-frase", T >= 11 ? (cartas.length ? "Cada carta ya es una estrella. Toca una para leerla." : "Que se te cumpla todo.") : T >= 0 ? (total > 1 ? `${total} cartas a bordo, rumbo a las estrellas` : "Rumbo a las estrellas") : "El 31 a medianoche despega con las cartas de todos.");
     const e = etapa(T); texto("nv-etapa", T >= 0 ? "" : ["Hoy: armando el cohete", "Hoy: cargando combustible", "Hoy: probando motores", "Hoy: listos para despegar"][e]);
   }
   const etapa = (T: number) => { if (sim !== null) return 3; const d = -T / 86400; return d > 4 ? 0 : d > 2 ? 1 : d > 1 ? 2 : 3; };
 
-  /* cuadro */
-  let antes = performance.now();
+  /* cuadro. Tiempos (s): 0 despegue · 3–10 sube la cámara · 11 estallan los deseos · 13–16.5 baja al cerro · 17 pirotecnia y letrero */
+  const FIN = 34;
+  const altura = (T: number) => (T <= 0 ? 0 : .05 * T * T + .02 * T); // en pantallas
+  const camara = (T: number): number => { if (quieto || T <= 1) return 0; if (T < 10) return Math.max(0, altura(T) - .13) * suave(lim((T - 1) / 2)) * (T < 9 ? 1 : 1 - (T - 9) * .02); const m = camara(9.99); return T < 13 ? m : m * (1 - suave(lim((T - 13) / 3.5))); };
+  const truena = (x: number, y: number, c: string, tipo: number, n = 1) => {
+    const N = Math.round((tipo === 2 ? 84 : 76) * n), R0 = Math.min(W, H) * (.55 + Math.random() * .3) * (tipo === 1 ? .8 : 1);
+    for (let i = 0; i < N; i++) { const a = i / N * 6.283 + Math.random() * .1, q = tipo === 1 ? 1 : Math.sqrt(Math.random()), v = R0 * q * (tipo === 2 ? .8 : 1); chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, c: tipo === 3 && i % 2 ? "#ffffff" : c, f: tipo === 2 ? .36 : .55, g: tipo === 2 ? 52 : 30 }); }
+    destello = Math.min(.16, destello + .1); suena(1.1, 420, .5);
+  };
+  const lanza = (y1 = H * (.1 + Math.random() * .3), x = W * (.1 + Math.random() * .8)) => { cohetones.push({ x, y: cima(x) + 10, y1, v: H * .75, c: COL[Math.floor(Math.random() * 5)], tipo: Math.floor(Math.random() * 4) }); suena(.5, 1800, .05, .2); };
+  let antes = performance.now(), Tant = -99;
   function cuadro(ms: number) {
     raf = visible ? requestAnimationFrame(cuadro) : 0; const dt = Math.min(.05, (ms - antes) / 1000), t = ms / 1000; antes = ms;
-    if (sim !== null && ahora() > 17) { sim = null; humo.length = chispas.length = 0; }
-    const T = ahora(); if (ms - conto > 100 || T > -11 && T < 9) { conto = ms; reloj(T); }
-    g.clearRect(0, 0, W, H); g.save(); const cx = W / 2, e = etapa(T);
-    if (!quieto && T > -2.5 && T < 3.5) g.translate((Math.random() - .5) * 5 * lim((T + 2.5) / 2.5), (Math.random() - .5) * 4);
-    const sube = T > 0 ? H * .055 * T * T + H * .02 * T : 0, base = suelo - sube, puerta = { x: cx, y: base - alto * .61 };
+    if (sim !== null && ahora() > FIN) { sim = null; humo.length = chispas.length = cohetones.length = 0; Tant = -99; }
+    const T = ahora(), cruza = (x: number) => Tant < x && T >= x && T - x < 1; if (ms - conto > 100 || T > -11 && T < 21) { conto = ms; reloj(T); }
+    if (cruza(-3)) suena(9, 190, .9, 2.6);
+    const cx = W / 2, e = etapa(T); camAntes = cam; cam = camara(T) * H; const vel = dt ? (cam - camAntes) / dt : 0;
+    fondo.style.transform = cam ? `translateY(${Math.min(cam, H * 1.2).toFixed(1)}px)` : "";
+    g.clearRect(0, 0, W, H); g.save();
+    const tiemblo = quieto ? 0 : T > -2.5 && T < 10 ? 5 * lim((T + 2.5) / 2.5) * (T > 3 ? .5 : 1) : 0; if (tiemblo) g.translate((Math.random() - .5) * tiemblo, (Math.random() - .5) * tiemblo);
 
-    if (T < 9) torre(g, cx, suelo, alto, e, T > -9 ? suave(lim((T + 4) / 2.5)) : 0, t);
-    // humo
-    const echa = (n: number, f: number) => { for (let i = 0; i < n; i++) humo.push({ x: cx + (Math.random() - .5) * alto * .2, y: suelo - 4, vx: (Math.random() - .5) * alto * f, vy: -Math.random() * 22 * f, r: 9 + Math.random() * 14, a: .62 }); };
-    if (T > -3 && T < 4) echa(quieto ? 1 : Math.random() < .6 ? 2 : 1, 1.5); else if (T < -9 && e >= 2 && Math.random() < .12) humo.push({ x: cx + alto * .13, y: suelo - alto * .2, vx: 16 + Math.random() * 14, vy: -6, r: 3, a: .3 });
-    if (T > 0 && base > -60 && T < 7) humo.push({ x: cx + (Math.random() - .5) * 16, y: Math.min(suelo, base + alto * .25), vx: (Math.random() - .5) * 30, vy: 20, r: 9 + Math.random() * 10, a: .55 });
-    if (base > -alto * .5 && T < 9) cohete(g, cx, base, alto, T > -3 ? (T < 0 ? lim((T + 3) / 3) * .28 : .28 + lim(T / 1.6) * 1.25) : 0, e >= 3 ? 1 : 0, t);
-    for (let i = humo.length - 1; i >= 0; i--) { const h = humo[i]; h.x += h.vx * dt; h.y += h.vy * dt; h.vx *= .985; h.r += dt * 24; h.a -= dt * .26; if (h.a <= 0) { humo.splice(i, 1); continue; } g.globalAlpha = h.a; bocanada(g, h.x, h.y, h.r * 1.7); } g.globalAlpha = 1;
+    // espacio: aparece conforme sube la cámara
+    if (cam > 2) {
+      const k = lim(cam / H - .35), largo = lim(Math.abs(vel) * .035, 0, H * .16);
+      g.globalAlpha = k * .5; for (const [x, z, r, c] of [[.15, 2.2, .7, "#5a3fb0"], [.9, 3.3, .85, "#1f6fb5"], [.35, 4.6, .9, "#a13f86"]] as const) { const y = H * .5 - (z * H - cam) * .55, d = g.createRadialGradient(x * W, y, 0, x * W, y, r * H * .6); d.addColorStop(0, c + "90"); d.addColorStop(1, c + "00"); g.fillStyle = d; g.fillRect(0, 0, W, H); }
+      // luna
+      const ly = H * .3 - (3.1 * H - cam) * .8, lr = Math.min(W, H) * .17, lx = W * .8; if (ly > -lr * 2 && ly < H + lr * 2) { g.globalAlpha = k; const d = g.createRadialGradient(lx - lr * .3, ly - lr * .3, lr * .1, lx, ly, lr); d.addColorStop(0, "#fffdf3"); d.addColorStop(.75, "#f3e4b8"); d.addColorStop(1, "#cdb57e"); g.shadowColor = "#ffe9b0"; g.shadowBlur = 50; g.fillStyle = d; g.beginPath(); g.arc(lx, ly, lr, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = "#bda56b50"; for (const [a, b, c] of [[-.3, -.2, .2], [.25, .1, .26], [-.1, .45, .15], [.35, -.45, .12]]) { g.beginPath(); g.arc(lx + a * lr, ly + b * lr, c * lr, 0, 7); g.fill(); } }
+      g.lineCap = "round"; for (let i = 0; i < 240; i++) { const p = .25 + az(i + 11) * .9, y = ((az(i + 900) * H * 1.2 + cam * p) % (H * 1.2)) - H * .1, x = az(i + 500) * W; g.globalAlpha = k * (.35 + az(i + 77) * .65); g.strokeStyle = i % 9 ? "#fff" : COL[i % 5]; g.lineWidth = .7 + p * 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - largo * p - .1); g.stroke(); }
+      // nubes que atraviesa
+      for (let i = 0; i < 9; i++) { const y = H * .5 - ((.75 + i * .16) * H - cam) * 1.35; if (y < -H * .3 || y > H * 1.3) continue; g.globalAlpha = .42; for (let j = 0; j < 5; j++) bocanada(g, W * (az(i * 7) * 1.1 - .05) + (j - 2) * H * .1, y + az(i * 5 + j) * H * .05, H * (.09 + az(i + j * 3) * .07)); }
+      g.globalAlpha = 1;
+    }
 
-    // cartas: en el piso, subiendo a la nave o hechas estrella
+    // avioneta del anunciante
+    caja = null; if (!quieto && (T < -11 || T > 27)) { const v = ((ms - vuelo0) / 1000) % 30, u = W < 700 ? .82 : 1.15, txt = mio ?? (raiz!.dataset.patrocinador || "Tu negocio aquí"); if (v < 17) caja = avioneta(g, -40 + (W + 420 * u) * v / 17, H * (T > 0 ? .4 : W < 700 ? .345 : .47) + Math.sin(t * 1.3) * 5, u, txt, fuente(), t); }
+
+    // cohete
+    const sale = T > 9.6 ? suave(lim((T - 9.6) / 1.4)) : 0, sube = altura(T) * H - (T < 10 ? cam : 0), base = T < 9.6 ? suelo - sube : (suelo - altura(9.6) * H + camara(9.6) * H) * (1 - sale) + H * .2 * sale, tam = alto * (1 - sale * .97), puerta = { x: cx, y: suelo - alto * .61 }, piso = suelo + cam;
+    if (T < 3.6 && piso < H + alto) torre(g, cx, piso, alto, e, T > -9 ? suave(lim((T + 4) / 2.5)) : 0, t);
+    const echa = (n: number, f: number) => { for (let i = 0; i < n; i++) humo.push({ x: cx + (Math.random() - .5) * alto * .2, y: piso - 4, vx: (Math.random() - .5) * alto * f, vy: -Math.random() * 22 * f, r: 9 + Math.random() * 14, a: .62 }); };
+    if (T > -3 && T < 3) echa(quieto ? 1 : Math.random() < .6 ? 2 : 1, 1.5); else if (T < -9 && e >= 2 && Math.random() < .12) humo.push({ x: cx + alto * .13, y: suelo - alto * .2, vx: 16 + Math.random() * 14, vy: -6, r: 3, a: .3 });
+    if (T > 0 && T < 9.6 && base > -60) humo.push({ x: cx + (Math.random() - .5) * 16, y: Math.min(piso, base + alto * .3), vx: (Math.random() - .5) * 34, vy: 40, r: 9 + Math.random() * 10, a: T > 4 ? .4 : .55 });
+    if (T < 11 && base > -alto * .5) { if (T > 3 && T < 11) for (let i = 0; i < 2; i++) chispas.push({ x: cx + (Math.random() - .5) * tam * .2, y: base + tam * .2, vx: (Math.random() - .5) * 90, vy: 120 + Math.random() * 160, a: .9, c: COL[Math.floor(Math.random() * 5)], f: 1.1, g: 0 }); cohete(g, cx, base, tam, T > -3 ? (T < 0 ? lim((T + 3) / 3) * .28 : .28 + lim(T / 1.6) * 1.35) : 0, e >= 3 ? 1 : 0, t); }
+    const baja = cam - camAntes;
+    for (let i = humo.length - 1; i >= 0; i--) { const h = humo[i]; h.x += h.vx * dt; h.y += h.vy * dt + baja; h.vx *= .985; h.r += dt * 24; h.a -= dt * .26; if (h.a <= 0 || h.y > H * 1.4) { humo.splice(i, 1); continue; } g.globalAlpha = h.a; bocanada(g, h.x, h.y, h.r * 1.7); } g.globalAlpha = 1;
+
+    // el estallido: cada carta sale volando y se queda como estrella
+    if (cruza(11)) { for (const [c, k] of [["#ffd45e", 0], ["#ff8a5c", 3], ["#8cc4ff", 1], ["#7ee0a8", 0], ["#f3a6d8", 2]] as const) truena(cx, H * .2, c, k, 1.5); destello = 1; suena(2.6, 300, 1); }
     cartas.forEach((k, i) => {
       const p = pos[i], c = cielo[i], r = (az(k.id + 5) - .5) * .7;
       if (T < 0) {
@@ -298,16 +377,33 @@ export function iniciarNave() {
         let x = p.x + (puerta.x - p.x) * q, y = p.y + (puerta.y - p.y) * q - Math.sin(q * Math.PI) * H * .1, w = ancho * (1 - q * .65), gi = r * (1 - q) + q * 5;
         if (nueva && k.id === nueva.id) { const v = lim((ms - nueva.t) / 1900); if (v >= 1) nueva = null; else { const s = suave(v); x = cx + (p.x - cx) * s + Math.sin(v * 9) * 26 * (1 - v); y = H * .3 + (p.y - H * .3) * s; w = ancho * (2.6 - 1.6 * s); gi = Math.sin(v * 9) * .5 * (1 - v) + r * s; } }
         sobre(g, x, y, w, gi, k, tiembla === i && ms - tTiembla < 420 ? Math.sin(ms / 18) * .25 : 0);
-      } else if (T > 4.4) {
-        const q = lim((T - 4.4 - az(k.id + 60) * 2.2) / 1.7); if (!q) return; const s = 1 - (1 - q) ** 3;
-        estrella(g, cx + (c.x - cx) * s, H * .02 + (c.y - H * .02) * s, (k.mia ? 7.5 : 5) * (.85 + Math.sin(t * 2 + k.id) * .15), COL[k.c], .4 + q * .6);
+      } else if (T > 11) {
+        const q = lim((T - 11 - az(k.id + 60) * .5) / 1.8); if (!q) return; const s = 1 - (1 - q) ** 3, x = cx + (c.x - cx) * s, y = H * .2 + (c.y - H * .2) * s;
+        if (q < .7) sobre(g, x, y, ancho * (1 - q) * 1.3, q * 7 + r, k);
+        estrella(g, x, y, (k.mia ? 7.5 : 5) * (.85 + Math.sin(t * 2 + k.id) * .15) * lim(q * 1.6 - .3), COL[k.c], .4 + q * .6);
         if (k.mia && q >= 1) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(c.x, c.y, 14, 0, 7); g.stroke(); }
       }
     });
-    // pirotecnia
-    if (T > 4.6 && T < 40 && !quieto && Math.random() < dt * 1.6) { const x = W * (.12 + Math.random() * .76), y = H * (.3 + Math.random() * .25), c = COL[Math.floor(Math.random() * 5)]; for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, v = 60 + Math.random() * 80; chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, c }); } }
-    for (let i = chispas.length - 1; i >= 0; i--) { const h = chispas[i]; h.x += h.vx * dt; h.y += h.vy * dt; h.vx *= .975; h.vy = h.vy * .975 + 26 * dt; h.a -= dt * .65; if (h.a <= 0) { chispas.splice(i, 1); continue; } g.globalAlpha = h.a; g.fillStyle = h.c; g.beginPath(); g.arc(h.x, h.y, 2, 0, 7); g.fill(); }
-    g.restore(); pintaBengala(ms, dt);
+
+    // pirotecnia: gran final y luego de vez en cuando
+    if (T > 15) { const k = lim((T - 15) / 2); for (let i = 0; i < 90; i++) { const x = az(i + 1300) * W, a = H * .02, b = cima(x) - 14; g.globalAlpha = k * (.35 + .65 * Math.sin(t * (1 + az(i) * 2) + i) ** 2); g.fillStyle = i % 4 ? "#fff" : "#ffe9a0"; g.beginPath(); g.arc(x, a + (b - a) * az(i + 1700), .7 + az(i + 1900) * 1.5, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    if (!quieto && T > 15.4) {
+      const ritmo = T < 30 ? 2.4 : T < 900 ? .9 : .3; lluvia += dt * ritmo; while (lluvia > 1) { lluvia--; lanza(); }
+      if (cruza(17)) for (let i = 0; i < 5; i++) lanza(H * .17, W * (.14 + i * .18)); if (cruza(26)) for (let i = 0; i < 9; i++) lanza(H * (.12 + (i % 3) * .1), W * (.08 + i * .105));
+    }
+    for (let i = cohetones.length - 1; i >= 0; i--) { const h = cohetones[i]; h.y -= h.v * dt; h.v *= .988; g.strokeStyle = "#ffe9a0"; g.lineWidth = 2; g.globalAlpha = .8; g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(h.x + Math.sin(ms / 40) * 1.5, h.y + 22); g.stroke(); g.globalAlpha = 1; if (h.y <= h.y1 || h.v < 60) { truena(h.x, h.y, h.c, h.tipo); cohetones.splice(i, 1); } }
+    if (chispas.length > 1800) chispas.splice(0, chispas.length - 1800);
+    g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineWidth = W < 700 ? 2.4 : 3;
+    for (let i = chispas.length - 1; i >= 0; i--) { const h = chispas[i], fr = .5 ** (dt * 1.5); h.x += h.vx * dt; h.y += h.vy * dt; h.vx *= fr; h.vy = h.vy * fr + (h.g ?? 26) * dt; h.a -= dt * (h.f ?? .65); if (h.a <= 0) { chispas.splice(i, 1); continue; } g.globalAlpha = h.a < .35 && Math.random() < .3 ? h.a * .3 : h.a; g.strokeStyle = h.c; g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(h.x - h.vx * .13, h.y - h.vy * .13); g.stroke(); if (h.a > .55) { g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(h.x - h.vx * .03, h.y - h.vy * .03); g.stroke(); } }
+    if (destello > .01) { g.globalAlpha = destello * .4; g.fillStyle = "#ffe2a8"; g.fillRect(0, 0, W, H); destello *= .5 ** (dt * 6); } g.restore();
+
+    // letrero de luces
+    if (T > 17.6) {
+      const ini = T - 17.6; g.save(); g.globalCompositeOperation = "source-over"; if (ini > 1) { g.globalAlpha = lim(ini - 1) * .5; g.fillStyle = "#050b1f"; const d = g.createLinearGradient(0, 0, 0, H * .36); d.addColorStop(0, "#050b1fd0"); d.addColorStop(1, "#050b1f00"); g.fillStyle = d; g.fillRect(0, 0, W, H * .36); }
+      letras.forEach((l, i) => { const q = quieto ? 1 : lim((ini - az(i) * .7) / 1.1); if (!q) return; const s = 1 - (1 - q) ** 3, x = W * (.14 + (i % 5) * .18), y = H * .17; g.globalAlpha = .78 + .22 * Math.sin(t * 5 + i * 1.7) ** 2; g.fillStyle = l.c; const r = l.r * (1 + (1 - s) * 1.2); g.fillRect(x + (l.x - x) * s - r, y + (l.y - y) * s - r, r * 2, r * 2); }); g.restore();
+    }
+
+    Tant = T; g.restore(); pintaBengala(ms, dt);
   }
   const ro = new ResizeObserver(mide); ro.observe(cv.parentElement!); mide(); trae();
   const io = new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && !raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } }); io.observe(cv);

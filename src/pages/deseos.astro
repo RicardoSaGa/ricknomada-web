@@ -6,14 +6,18 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import foto from "@/assets/deseos/cerro-noche.jpg";
 import { TURNSTILE_SITEKEY } from "@/data/turnstile";
+import { monetizacion } from "@/monetizacion";
 const img = await getImage({ src: foto, width: 1800, format: "webp", quality: 78 });
 const colores = ["Amarillo", "Naranja", "Verde", "Azul", "Rosa"], hex = ["#ffd45e", "#ff8a5c", "#7ee0a8", "#8cc4ff", "#f3a6d8"];
+// Nombre del negocio que patrocina (sale en la avioneta y en el pase). Vacío = "Tu negocio aquí"
+const PATROCINADOR = "";
+const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Hola Rick, quiero anunciar mi negocio en La Nave de los Deseos")}`;
 const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para 2027 y mándalo en la nave. Despega a medianoche: https://ricknomada.com/deseos/?utm_source=whatsapp&utm_campaign=deseos")}`;
 ---
 <Layout title="La Nave de los Deseos: manda el tuyo a 2027 | RickNómada" description="Escribe tu deseo o agradecimiento, abierto o secreto. A medianoche de Año Nuevo la nave despega con todas las cartas." ogImage="/deseos-og.jpg">
   <Header />
   <main id="main-content">
-    <div id="nave" data-foto={img.src} data-sitekey={TURNSTILE_SITEKEY}>
+    <div id="nave" data-foto={img.src} data-sitekey={TURNSTILE_SITEKEY} data-patrocinador={PATROCINADOR}>
       <section class="esc" aria-label="La nave y las cartas">
         <canvas id="nv-fondo" aria-hidden="true"></canvas>
         <canvas id="nv-cv" role="img" aria-label="Un cohete en su plataforma frente al Cerro de la Silla, rodeado de cartas de colores. Los mensajes abiertos se pueden leer más abajo."></canvas>
@@ -25,6 +29,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
         </div>
         <div id="nv-grande" class="gra" hidden></div>
         <p class="ens">Ensayo</p>
+        <button type="button" id="nv-sonido" class="son" aria-pressed="false">Con sonido</button>
         <div class="aba"><button type="button" class="b pri" data-escribir data-evento="deseo-abrir">Escribir mi carta</button><button type="button" class="b sec" id="nv-bengala" data-evento="bengala">Bengala</button><p class="tip">Mueve el dedo y escribe en el aire</p></div>
       </section>
 
@@ -38,7 +43,12 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
           </ol>
         </section>
         <section><h2>Cartas abiertas</h2><p id="nv-vacio">Todavía no hay cartas publicadas. Revisamos cada una antes de mostrarla.</p><ul id="nv-lista" class="lis"></ul><button type="button" class="b sec" id="nv-mas" hidden>Ver más cartas</button></section>
-        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p><p class="chi">¿Tienes un negocio o una marca? <a href="/anunciate/" data-evento="deseos-anunciate">Anúnciate en la nave</a>.</p></section>
+        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
+        <section id="nv-anuncio" class="anu"><div><h2>Tu negocio en la nave</h2>
+          <p>Tu nombre cruza el cielo en la avioneta y sale en el pase de abordar que la gente sube a sus historias. Escribe el tuyo y míralo volar:</p>
+          <form id="na-form"><label class="cam">Nombre de tu negocio<input id="na-nombre" maxlength="26" autocomplete="organization" /></label><button class="b pri" data-evento="anuncio-probar">Ver mi anuncio</button></form>
+          <p class="chi">Es solo una prueba en tu pantalla. Para que lo vean todos: <a href={waNegocio} target="_blank" rel="noopener" data-evento="anuncio-whatsapp">escríbeme por WhatsApp</a> o <a href="/anunciate/">mira los paquetes</a>.</p></div>
+          <figure><canvas id="na-cv" role="img" aria-label="Ejemplo de pase de abordar con el nombre de un negocio patrocinador"></canvas><figcaption>Así sale en el pase de abordar</figcaption></figure></section>
       </div>
 
       <dialog id="nv-hoja" aria-labelledby="nf-h">
@@ -73,10 +83,13 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
 <style is:global>
   #nave { background: #0b1430; color: #f3f1ea; }
   #nave [hidden] { display: none !important; }
-  #nave .esc { position: relative; height: calc(100svh - 66px); min-height: 600px; max-height: 1000px; overflow: hidden; }
+  #nave .son { position: absolute; right: 10px; bottom: 12px; min-height: 44px; padding: 0 1rem; border-radius: 99px; background: #050b1fc0; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; display: none; } #nave:is(.vuela, .ensayo, .ya) .son { display: block; }
+  #nave .anu { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; background: #16235a; border-radius: 22px; padding: clamp(20px, 4vw, 44px); scroll-margin-top: 80px; } #nave .anu p { max-width: 56ch; margin: 0 0 1rem; font-size: 18px; } #nave .anu form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } #nave .anu .cam { flex: 1 1 230px; font-weight: 700; } #nave .anu figure { margin: 0; text-align: center; font-size: 16px; color: #cfd6ea; } #na-cv { display: block; margin: 0 auto .6rem; width: min(100%, 250px); border-radius: 14px; }
+  @media (max-width: 760px) { #nave .anu { grid-template-columns: minmax(0, 1fr); } #nave .anu .b { width: 100%; } }
+  #nave .esc { background: #050b1f; position: relative; height: calc(100svh - 66px); min-height: 600px; max-height: 1000px; overflow: hidden; }
   #nave .esc canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #nv-cv { cursor: pointer; touch-action: manipulation; }
   #nave .arr { position: absolute; inset: 0 0 auto; padding: clamp(18px, 4vh, 44px) 16px 0; text-align: center; pointer-events: none; }
-  #nave h1 { transition: opacity .5s; margin: 0; font-size: clamp(40px, 6vw, 76px); color: #fff; line-height: 1; } #nave h2 { margin: 0 0 .6rem; font-size: clamp(30px, 4vw, 44px); color: #fff; }
+  #nave h1 { transition: opacity .4s; margin: 0; font-size: clamp(40px, 6vw, 76px); color: #fff; line-height: 1; } #nave h2 { margin: 0 0 .6rem; font-size: clamp(30px, 4vw, 44px); color: #fff; }
   #nv-frase { margin: .5rem 0 .7rem; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
   #nave .rel { display: flex; justify-content: center; gap: clamp(12px, 3vw, 34px); } #nave .rel span { display: grid; font-size: 15px; line-height: 1.2; color: #d5d9e6; min-width: 58px; }
   #nave .rel b { font-family: var(--font-titulo); font-size: clamp(46px, 7vw, 80px); line-height: 1; color: #ffd76a; font-variant-numeric: tabular-nums; }
@@ -113,5 +126,6 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
   #nv-pase .bts { margin-top: .9rem; }
   #nave dialog .ayu { margin: .8rem 0; }
   @media (max-width: 600px) { #nave .tot .b, #nave .inv .b, #nv-form .b { width: 100%; } }
+  #nave.show .arr { inset: auto 0 clamp(84px, 13vh, 130px); padding: 0 16px; } #nave.show h1 { display: none; } #nave.show #nv-frase { margin: 0; font-weight: 700; text-shadow: 0 2px 10px #050b1f; } #nave.show.ensayo .arr, #nave.show.ya .arr { bottom: clamp(74px, 12vh, 120px); }
   @media (max-height: 640px) and (min-width: 700px) { #nv-frase, #nave .eta { display: none; } }
 </style>
