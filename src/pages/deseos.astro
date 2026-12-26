@@ -38,7 +38,7 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
           </ol>
         </section>
         <section><h2>Cartas abiertas</h2><p id="nv-vacio">Todavía no hay cartas publicadas. Revisamos cada una antes de mostrarla.</p><ul id="nv-lista" class="lis"></ul><button type="button" class="b sec" id="nv-mas" hidden>Ver más cartas</button></section>
-        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p></section>
+        <section class="inv"><h2>Invita a tu familia</h2><a class="b ver" href={wa} target="_blank" rel="noopener" data-evento="deseos-whatsapp">Mandar por WhatsApp</a><p class="chi">Cómo cuidamos tus datos: <a href="/privacidad/#deseos">aviso de privacidad</a>.</p><p class="chi">¿Tienes un negocio o una marca? <a href="/anunciate/" data-evento="deseos-anunciate">Anúnciate en la nave</a>.</p></section>
       </div>
 
       <dialog id="nv-hoja" aria-labelledby="nf-h">
@@ -59,9 +59,9 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
         </form>
       </dialog>
 
-      <dialog id="nv-carta" aria-labelledby="nc-tipo"><div class="hoj"><div class="cab-d"><p id="nc-tipo"></p><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><p id="nc-msg" class="msg"></p><p id="nc-de" class="de"></p><p id="nc-num" class="nu"></p><p id="nc-nota" class="nu"></p><button type="button" class="b osc" id="nc-pase">Ver mi pase de abordar</button><button type="button" class="rep" id="nc-rep">Reportar</button></div></dialog>
+      <dialog id="nv-carta" aria-labelledby="nc-tipo"><div class="hoj"><div class="cab-d"><p id="nc-tipo"></p><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><p id="nc-msg" class="msg"></p><p id="nc-de" class="de"></p><p id="nc-num" class="nu"></p><button type="button" class="rep" id="nc-rep">Reportar</button></div></dialog>
 
-      <dialog id="nv-pase" aria-labelledby="np-h"><div class="cab-d"><h2 id="np-h">Tu carta ya está en la nave</h2><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><canvas id="np-cv" role="img"></canvas><p class="ayu">Súbelo a tus historias para que otros manden el suyo.</p><div class="bts"><button type="button" class="b pri" id="np-compartir" data-evento="pase-compartir">Compartir</button><button type="button" class="b osc" id="np-bajar" data-evento="pase-bajar">Guardar imagen</button></div></dialog>
+      <dialog id="nv-pase" aria-labelledby="np-h"><div class="cab-d"><h2 id="np-h">Tu carta ya está en la nave</h2><button type="button" class="x" data-cerrar aria-label="Cerrar">✕</button></div><canvas id="np-cv" role="img"></canvas><div class="bts"><button type="button" class="b pri" id="np-compartir" data-evento="pase-compartir">Compartir</button><button type="button" class="b osc" id="np-bajar" data-evento="pase-bajar">Guardar imagen</button></div><p class="ayu">Súbelo a tus historias. Tu mensaje no sale en la imagen.</p><div id="np-carta"><p id="np-tipo" class="nu"></p><p id="np-msg" class="msg"></p><p id="np-de" class="de"></p><p id="np-nota" class="nu"></p></div></dialog>
     </div>
   </main>
   <Footer />
@@ -108,7 +108,9 @@ const wa = `https://wa.me/?text=${encodeURIComponent("🚀 Escribe tu deseo para
   #nave .col label { display: inline-block; margin-right: .7rem; } #nave .col span { display: block; width: 44px; height: 44px; border-radius: 99px; background: var(--c); cursor: pointer; } #nave .col input:checked + span { box-shadow: 0 0 0 3px #f6f2e8, 0 0 0 6px #14204a; } #nave :is(.seg, .col) input:focus-visible + span { outline: 3px solid #2b62d9; outline-offset: 6px; }
   #nave .tra { position: absolute; left: -9999px; width: 1px; height: 1px; }
   #nave #nv-carta { background: var(--c); } #nave .msg { margin: .6rem 0 1rem; font-size: 25px; line-height: 1.4; overflow-wrap: anywhere; } #nave .de { margin: 0 0 1rem; font-weight: 700; font-size: 20px; overflow-wrap: anywhere; } #nave .nu { margin: 0 0 .5rem; font-size: 16px; } #nave .rep { min-height: 44px; text-decoration: underline; font-size: 16px; cursor: pointer; }
-  #nv-pase { text-align: center; } #nv-pase h2 { text-align: left; } #np-cv { display: block; margin: 0 auto; height: min(56dvh, 560px); width: auto; border-radius: 14px; } #nave .bts { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+  #nv-pase { text-align: center; } #nv-pase h2 { text-align: left; } #np-cv { display: block; margin: 0 auto; height: min(46dvh, 480px); width: auto; border-radius: 14px; } #nave .bts { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
+  #np-carta { text-align: left; background: var(--c); border-radius: 14px; padding: 16px 18px 10px; } #np-carta .msg { font-size: 21px; margin: .2rem 0 .6rem; } #np-carta .de { font-size: 18px; margin-bottom: .6rem; } #np-tipo { font-weight: 700; }
+  #nv-pase .bts { margin-top: .9rem; }
   #nave dialog .ayu { margin: .8rem 0; }
   @media (max-width: 600px) { #nave .tot .b, #nave .inv .b, #nv-form .b { width: 100%; } }
   @media (max-height: 640px) and (min-width: 700px) { #nv-frase, #nave .eta { display: none; } }

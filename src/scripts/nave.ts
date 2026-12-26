@@ -147,14 +147,14 @@ export function iniciarNave() {
 
   /* leer una carta */
   function abre(k: Carta) {
+    if (k.mia) return void haceme(k); // la propia: pase y carta en la misma ventana
     const s = k.e === "s"; carta.style.setProperty("--c", COL[k.c]);
     texto("nc-tipo", k.t === "gracias" ? "Agradecimiento" : "Deseo para 2027"); texto("nc-num", `Tripulante #${k.id}`);
-    texto("nc-msg", s && !k.mia ? "Este deseo es secreto 🤫" : k.e === "r" && !k.mia ? "Esta carta acaba de llegar. Se podrá leer cuando la revisemos." : k.m ?? "");
-    texto("nc-de", s && !k.mia ? "Solo quien lo escribió sabe qué pidió." : k.n ? `— ${k.n}` : "");
-    texto("nc-nota", !k.mia ? "" : s ? "Es secreta: solo tú la puedes leer, en este celular o computadora." : k.e === "r" ? "Es tuya. Los demás la verán cuando la revisemos." : "Es tuya y ya la pueden leer todos.");
-    $("nc-pase").hidden = !k.mia; $("nc-rep").hidden = !(k.e === "a" && !k.mia); texto("nc-rep", "Reportar");
+    texto("nc-msg", s ? "Este deseo es secreto 🤫" : k.e === "r" ? "Esta carta acaba de llegar. Se podrá leer cuando la revisemos." : k.m ?? "");
+    texto("nc-de", s ? "Solo quien lo escribió sabe qué pidió." : k.n ? `— ${k.n}` : "");
+    $("nc-rep").hidden = k.e !== "a"; texto("nc-rep", "Reportar");
     $("nc-rep").onclick = async () => { ($("nc-rep") as HTMLButtonElement).disabled = true; if (!DEMO) await fetch("/api/deseos", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ reportar: k.id }) }).catch(() => {}); texto("nc-rep", "Gracias, lo revisamos"); };
-    ($("nc-rep") as HTMLButtonElement).disabled = false; $("nc-pase").onclick = () => { carta.close(); haceme(k); };
+    ($("nc-rep") as HTMLButtonElement).disabled = false;
     carta.showModal();
   }
   cv.addEventListener("click", e => {
@@ -193,7 +193,7 @@ export function iniciarNave() {
       const k = { id, c, t, e: s ? "s" : "r", n, m, mia: true, d: new Date().toDateString() } as Carta; guarda(k); total++;
       hoja.close(); f.reset(); texto("nf-cuenta", `0/${MAX_MENSAJE}`); $("nf-apoyo").hidden = true;
       const otras = cartas.filter(x => x.id !== id).map(({ mia, ...x }) => (void mia, x) as Carta); mezcla([...otras, k]); nueva = { id, t: performance.now() };
-      scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); setTimeout(() => haceme(k), quieto ? 200 : 2700);
+      scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); setTimeout(() => haceme(k, true), quieto ? 200 : 2700);
       (window as unknown as { rnEvento?: (a: string, b?: string) => void }).rnEvento?.("deseo-enviado", s ? "secreto" : "abierto");
     } catch (x) { texto("nf-error", x instanceof Error ? x.message : "No se pudo enviar. Intenta otra vez."); }
     finally { boton.disabled = false; texto("nf-enviar", "Mandar a la nave"); ficha = ""; if (wid) ts()?.reset(wid); }
@@ -201,7 +201,11 @@ export function iniciarNave() {
 
   /* pase de abordar */
   let archivo: File | null = null;
-  async function haceme(k: Carta) {
+  async function haceme(k: Carta, recien = false) {
+    if (pase.open || hoja.open) return;
+    texto("np-h", recien ? "Tu carta ya está en la nave" : "Tu carta"); $("np-carta").style.setProperty("--c", COL[k.c]);
+    texto("np-tipo", k.t === "gracias" ? "Tu agradecimiento" : "Tu deseo para 2027"); texto("np-msg", k.m ?? ""); texto("np-de", k.n ? `— ${k.n}` : "");
+    texto("np-nota", k.e === "s" ? "🔒 Secreta: solo tú la puedes leer, en este celular o computadora." : k.e === "r" ? "🔓 Abierta: los demás la verán cuando la revisemos." : "🔓 Abierta: ya la pueden leer todos.");
     const c = $<HTMLCanvasElement>("np-cv"), q = c.getContext("2d")!; c.width = 1080; c.height = 1920;
     await Promise.all(["900 100px 'Big Shoulders Display'", getComputedStyle(raiz!).getPropertyValue("--font-titulo") && `900 100px ${getComputedStyle(raiz!).getPropertyValue("--font-titulo")}`].filter(Boolean).map(x => document.fonts.load(x as string).catch(() => {})));
     const F = getComputedStyle(raiz!).getPropertyValue("--font-titulo") || "sans-serif", let_ = (s: string, x: number, y: number, t: number, col = "#fff", al: CanvasTextAlign = "center", max = 940) => { q.font = `800 ${t}px ${F}`; while (q.measureText(s).width > max && t > 24) q.font = `800 ${--t}px ${F}`; q.fillStyle = col; q.textAlign = al; q.fillText(s, x, y); };
@@ -217,7 +221,7 @@ export function iniciarNave() {
     let_(SITIO, 540, 1650, 72, "#ffd76a");
     c.setAttribute("aria-label", `Pase de abordar de ${k.n}, tripulante ${k.id}`);
     archivo = await new Promise<File | null>(r => c.toBlob(b => r(b ? new File([b], "pase-nave-de-los-deseos.jpg", { type: "image/jpeg" }) : null), "image/jpeg", .92));
-    $("np-compartir").hidden = !(archivo && navigator.canShare?.({ files: [archivo] })); pase.showModal();
+    $("np-compartir").hidden = !(archivo && navigator.canShare?.({ files: [archivo] })); pase.showModal(); pase.scrollTop = 0;
   }
   $("np-compartir").addEventListener("click", () => { if (archivo) navigator.share({ files: [archivo], text: `Mi deseo ya va en la nave 🚀 Escribe el tuyo: https://${SITIO}/` }).catch(() => {}); }, on);
   $("np-bajar").addEventListener("click", () => { if (!archivo) return; const a = document.createElement("a"), u = URL.createObjectURL(archivo); a.href = u; a.download = archivo.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }, on);
