@@ -342,7 +342,7 @@ export function iniciarNave() {
     raiz!.classList.toggle("ensayo", sim !== null); raiz!.classList.toggle("vuela", T > -10.5 && T < 16.5); raiz!.classList.toggle("show", T >= 16.5); raiz!.classList.toggle("ya", T >= 0 && sim === null);
     r.hidden = s <= 10; $("nv-frase").hidden = s <= 10 && T < 3.4 || T > 9.8 && T < 20; $("nv-etapa").hidden = s <= 10; $("nv-titulo").style.opacity = T > 0 ? "0" : "1"; d.hidden = s > 10 || T >= 2.4; if (s <= 10) texto("nv-grande", T >= 0 ? "¡Despegue!" : String(s));
     texto("nv-d", String(Math.floor(s / 86400))); texto("nv-h", z(Math.floor(s / 3600) % 24)); texto("nv-m", z(Math.floor(s / 60) % 60)); texto("nv-s", z(s % 60));
-    texto("nv-titulo", T >= 11 ? "¡Feliz Año Nuevo 2027!" : "La Nave de los Deseos"); if (sim === null) texto("nv-ensayo", T >= 0 ? "Ver el despegue otra vez" : "Ver un ensayo del despegue");
+    texto("nv-titulo", T >= 11 ? "¡Feliz Año Nuevo 2027!" : "La Nave de los Deseos"); if (sim === null) $("nv-ensayo").hidden = T < 30;
     texto("nv-frase", T >= 11 ? (cartas.length ? "Cada carta ya es una estrella. Toca una para leerla." : "Que se te cumpla todo.") : T >= 0 ? (total > 1 ? `${total} cartas a bordo, rumbo a las estrellas` : "Rumbo a las estrellas") : "Despega el 31 a medianoche con tu deseo.");
   }
   const etapa = (T: number) => { if (sim !== null) return 3; const d = -T / 86400; return d > 4 ? 0 : d > 2 ? 1 : d > 1 ? 2 : 3; };

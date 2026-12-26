@@ -33,7 +33,7 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
       </section>
 
       <div class="cue max-w-sitio">
-        <section class="tot"><p><b id="nv-total">0</b> <span id="nv-sub">cartas listas para despegar.</span></p><button type="button" class="b sec" id="nv-ensayo" data-evento="deseo-ensayo">Ver un ensayo del despegue</button></section>
+        <section class="tot"><p><b id="nv-total">0</b> <span id="nv-sub">cartas listas para despegar.</span></p><button type="button" class="b sec" id="nv-ensayo" data-evento="deseo-repetir" hidden>Ver el despegue otra vez</button></section>
         <section><h2>Cómo funciona</h2>
           <ol class="pas">
             <li><b>Escribe tu carta.</b> Un deseo para 2027 o un agradecimiento por este año.</li>
@@ -95,6 +95,7 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
   #nave .eta { display: inline-block; margin: 0 0 .55rem; padding: .28rem 1.1rem .32rem; border-radius: 99px; font: 800 clamp(20px, 2.2vw, 26px)/1.15 var(--font-titulo); color: #3b2500; background: linear-gradient(105deg, #d9971b, #ffe48a 28%, #f3b93a 52%, #fff0ae 74%, #d08c14); box-shadow: 0 0 0 1.5px #fff3c4 inset, 0 4px 20px #ffbf3a50; }
   #nave .gra { position: absolute; inset: 14% 0 auto; text-align: center; font: 900 clamp(110px, 24vh, 230px)/1 var(--font-titulo); color: #ffd76a; pointer-events: none; text-shadow: 0 6px 40px #050b1f; } 
   #nave.vuela .gra:not(:empty) { font-size: clamp(76px, 17vw, 200px); }
+  #nv-ensayo[hidden] { display: none !important; }
   #nave .ens { display: none; position: absolute; left: 12px; bottom: 12px; margin: 0; padding: .2rem .8rem; border-radius: 99px; background: #fff; color: #14204a; font-weight: 700; font-size: 15px; } #nave.ensayo .ens { display: block; }
   #nave .tip { display: none; margin: 0; align-self: center; order: -1; font-weight: 700; padding: .25rem 1rem; border-radius: 99px; background: #050b1fd9; } #nave.ben .tip { display: block; } #nave.ben .aba [data-escribir] { display: none; } #nave.ben #nv-cv { touch-action: none; }
   #nv-bengala { background: #1b2c66; }
