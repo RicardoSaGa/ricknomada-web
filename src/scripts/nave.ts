@@ -158,7 +158,7 @@ export function iniciarNave() {
     carta.showModal();
   }
   cv.addEventListener("click", e => {
-    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, T = ahora(); if (T > -8.5 && T < 9) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, T = ahora(); if (ben || T > -8.5 && T < 9) return;
     const l = T >= 9 ? cielo : pos; let j = -1, m = 30; l.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d <= m) { m = d; j = i; } });
     if (j < 0) return; const k = cartas[j]; if (k.e === "s" && !k.mia) { tiembla = j; tTiembla = performance.now(); setTimeout(() => abre(k), quieto ? 0 : 420); } else abre(k);
   }, on);
@@ -224,6 +224,33 @@ export function iniciarNave() {
   document.querySelectorAll<HTMLElement>("[data-cerrar]").forEach(b => b.addEventListener("click", () => b.closest("dialog")?.close(), on));
   [hoja, carta, pase].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }, on));
 
+  /* bengala: dura 30 segundos y sigue el dedo o el mouse; el trazo se queda un momento para escribir en el aire */
+  const DURA = 30; let ben: { t: number; x: number; y: number; mx: number; my: number } | null = null;
+  const rastro: { x: number; y: number; t: number; salto: boolean }[] = [], luz: { x: number; y: number; vx: number; vy: number; a: number }[] = [];
+  const bb = $("nv-bengala"), apaga = () => { ben = null; rastro.length = 0; raiz.classList.remove("ben"); texto("nv-bengala", "Bengala"); };
+  bb.addEventListener("click", () => { if (ben) return apaga(); ben = { t: performance.now(), x: W * .5, y: H * .45, mx: W * .5, my: H * .45 }; luz.length = 0; raiz.classList.add("ben"); }, on);
+  let salto = false;
+  const mueve = (e: PointerEvent) => { if (!ben) return; const c = cv.getBoundingClientRect(); ben.mx = e.clientX - c.left; ben.my = e.clientY - c.top; };
+  cv.addEventListener("pointerdown", e => { if (!ben) return; mueve(e); ben.x = ben.mx; ben.y = ben.my; salto = true; }, on); cv.addEventListener("pointermove", mueve, on);
+  function pintaBengala(ms: number, dt: number) {
+    if (ben) {
+      const q = (ms - ben.t) / 1000 / DURA; if (q >= 1) apaga(); else {
+        texto("nv-bengala", `Apagar (${Math.ceil(DURA * (1 - q))})`);
+        ben.x += (ben.mx - ben.x) * Math.min(1, dt * 26); ben.y += (ben.my - ben.y) * Math.min(1, dt * 26);
+        const u = rastro.at(-1); if (!u || salto || Math.hypot(u.x - ben.x, u.y - ben.y) > 2) { rastro.push({ x: ben.x, y: ben.y, t: ms, salto }); salto = false; }
+        for (let i = 0; i < (quieto ? 1 : 5); i++) { const a = Math.random() * 6.283, v = 50 + Math.random() * 170; luz.push({ x: ben.x, y: ben.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1 }); }
+        // varilla: la parte sin quemar se acorta
+        const L = 110; g.lineCap = "round"; g.lineWidth = 3; g.strokeStyle = "#7c86a8"; g.beginPath(); g.moveTo(ben.x, ben.y); g.lineTo(ben.x + L * .35 * (1 - q * .6), ben.y + L * (1 - q * .6)); g.stroke();
+      }
+    }
+    while (rastro.length && ms - rastro[0].t > 2600) rastro.shift();
+    g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+    for (let i = 1; i < rastro.length; i++) { const a = rastro[i - 1], b = rastro[i], k = 1 - (ms - b.t) / 2600; if (b.salto || k <= 0) continue; for (const [w, c, o] of [[13, "#ff8a2a", .16], [5, "#ffd45e", .55], [2, "#fffbe8", .9]] as const) { g.globalAlpha = k * o; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+    g.lineWidth = 1.6; for (let i = luz.length - 1; i >= 0; i--) { const l = luz[i]; l.x += l.vx * dt; l.y += l.vy * dt; l.vx *= .93; l.vy = l.vy * .93 + 60 * dt; l.a -= dt * 2.6; if (l.a <= 0) { luz.splice(i, 1); continue; } g.globalAlpha = l.a; g.strokeStyle = l.a > .6 ? "#fffbe8" : "#ffc04a"; g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x - l.vx * .045, l.y - l.vy * .045); g.stroke(); }
+    if (ben) { g.globalAlpha = 1; const r = 46 + Math.random() * 10, d = g.createRadialGradient(ben.x, ben.y, 0, ben.x, ben.y, r); d.addColorStop(0, "#fff"); d.addColorStop(.16, "#ffe9a0"); d.addColorStop(1, "#ff8a2a00"); g.fillStyle = d; g.beginPath(); g.arc(ben.x, ben.y, r, 0, 7); g.fill(); }
+    g.restore();
+  }
+
   /* ensayo */
   const ensayo = () => { sim = performance.now(); humo.length = chispas.length = 0; scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); };
   $("nv-ensayo").addEventListener("click", ensayo, on);
@@ -276,7 +303,7 @@ export function iniciarNave() {
     // pirotecnia
     if (T > 4.6 && T < 40 && !quieto && Math.random() < dt * 1.6) { const x = W * (.12 + Math.random() * .76), y = H * (.3 + Math.random() * .25), c = COL[Math.floor(Math.random() * 5)]; for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, v = 60 + Math.random() * 80; chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, c }); } }
     for (let i = chispas.length - 1; i >= 0; i--) { const h = chispas[i]; h.x += h.vx * dt; h.y += h.vy * dt; h.vx *= .975; h.vy = h.vy * .975 + 26 * dt; h.a -= dt * .65; if (h.a <= 0) { chispas.splice(i, 1); continue; } g.globalAlpha = h.a; g.fillStyle = h.c; g.beginPath(); g.arc(h.x, h.y, 2, 0, 7); g.fill(); }
-    g.restore();
+    g.restore(); pintaBengala(ms, dt);
   }
   const ro = new ResizeObserver(mide); ro.observe(cv.parentElement!); mide(); trae();
   const io = new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && !raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } }); io.observe(cv);
