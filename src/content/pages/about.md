@@ -3,7 +3,7 @@ title: "Quién soy"
 description: "Soy Ricardo, RickNómada: recorro Nuevo León a pie, en moto y con dron para contarte qué lugares sí valen la pena."
 ---
 
-![Ricardo, de RickNómada, con chaleco naranja en un kayak en la Presa La Boca, con la sierra de Santiago al fondo](@/assets/site/ricardo.jpg)
+![Ricardo, de RickNómada, sonriendo en la terraza de El Flotante, en la Presa La Boca](@/assets/site/ricardo.jpg)
 
 Soy **Ricardo** y vivo en Apodaca, Nuevo León. Hago **RickNómada**: voy a cerros, cascadas, miradores y pueblos, los grabo con cámara y dron, y te cuento lo que de verdad necesitas saber para ir: **cómo llegar, cuánto cuesta y qué hay**.
 
