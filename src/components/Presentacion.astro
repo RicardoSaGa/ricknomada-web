@@ -47,7 +47,7 @@ const dias = ((sitio.inicio as { presentacion?: Dia[] }).presentacion ?? [])
 )}
 
 <style>
-  .pres { position: relative; height: min(100svh, 860px); min-height: 560px; background: var(--noche); color: #fff; overflow: hidden; }
+  .pres { position: relative; height: min(100svh, 860px); min-height: 560px; background: var(--noche); --accent: var(--marca); color: #fff; overflow: hidden; }
   .pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
   .pista::-webkit-scrollbar { display: none; }
   .dia { position: relative; overflow: hidden; flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: flex-end; padding-bottom: 92px; box-sizing: border-box; }
@@ -60,13 +60,13 @@ const dias = ((sitio.inicio as { presentacion?: Dia[] }).presentacion ?? [])
   .dia.ver .tx > :nth-child(2) { transition-delay: .08s; }
   .dia.ver .tx > :nth-child(3) { transition-delay: .16s; }
   .dia.ver .tx > :nth-child(4) { transition-delay: .24s; }
-  .eti { display: inline-block; margin: 0 0 .7rem; padding: .3rem .8rem; border-radius: 999px; background: var(--accent); font-weight: 700; font-size: 15px; }
-  h1, h2 { font-size: clamp(40px, min(7.5vw, 11svh), 96px); line-height: 1.02; margin: 0; max-width: 14ch; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+  .eti { display: inline-block; margin: 0 0 .7rem; padding: .3rem .8rem; border-radius: 999px; background: var(--marca); font-weight: 700; font-size: 15px; color: var(--tinta); }
+  h1, h2 { font-size: clamp(40px, min(7.5vw, 11svh), 96px); line-height: 1.12; margin: 0; max-width: 14ch; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
   .sub { font-size: clamp(17px, 2vw, 21px); max-width: 580px; margin: 1rem 0 1.5rem; color: #eef1f4; }
   .bs { display: flex; flex-wrap: wrap; gap: .7rem; }
   .b { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: 17px; transition: transform .2s; }
   .b:hover { transform: translateY(-2px); }
-  .b1 { background: var(--accent); color: #fff; }
+  .b1 { background: var(--marca); color: var(--tinta); }
   .b2 { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); }
   .ctl { position: absolute; z-index: 3; left: 0; right: 0; bottom: 28px; margin: 0 auto; padding-inline: max(4vw, 16px); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .puntos { display: flex; gap: .45rem; flex: 1; max-width: 420px; }

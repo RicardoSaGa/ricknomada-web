@@ -89,7 +89,7 @@ const html=`<!doctype html>
 <meta name="description" content="Conoce mis recorridos por Nuevo León, resultados por red y opciones de colaboración para lugares y productos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
 <style>${read('mediakit/estilo.css')}</style>
 </head>
 <body>
@@ -97,7 +97,7 @@ const html=`<!doctype html>
 <img src="img/hero.jpg" alt="La Huasteca al atardecer desde el dron" fetchpriority="high" width="1800" height="1012">
 <div class="wrap">
 <div class="mast">
-<div class="brand"><svg viewBox="0 0 52 36" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 19 5l9 14 7-10 15 23H2Zm17-1 9-12"/></svg>RickNómada</div>
+<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#ffcd00"/><g transform="translate(18.5 18) scale(.64)"><circle cx="52" cy="35" r="11.6" fill="#f4511e" /><path fill="#12181c" fill-rule="evenodd" d="M6 13Q6 6 13 6H57C79 6 91 17 91 35C91 47 85 56 75 60L95 94H70.5L59 72L54 78.5L43.5 57L26 94H6ZM52 23.5A11.5 11.5 0 1 0 52 46.5A11.5 11.5 0 1 0 52 23.5Z" /></g></svg>RickNómada</div>
 <span class="tag">Media kit · ${actualizado.slice(0,4)}</span>
 </div>
 <div class="intro">

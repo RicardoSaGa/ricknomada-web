@@ -190,19 +190,19 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   .pantalla { display: none; max-width: 1100px; margin: 0 auto; padding: 1.5rem max(4vw, 16px) 120px; }
   .pantalla.activa { display: block; }
   #inicio { max-width: none; padding: 0; }
-  .ini { position: relative; min-height: calc(100svh - 64px); display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
+  .ini { position: relative; min-height: calc(100svh - 64px); display: flex; align-items: flex-end; color: #fff; background: var(--noche); --accent: var(--marca); overflow: hidden; }
   .ini-f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.2), rgba(10,15,21,.92)); }
   .ini-tx { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) clamp(40px, 8vh, 80px); }
-  .ante { color: #ff8a5c; font-weight: 700; margin: 0 0 .4rem; }
+  .ante { color: var(--marca); font-weight: 700; margin: 0 0 .4rem; }
   h1 { font-size: clamp(52px, 10vw, 120px); margin: 0; max-width: 9ch; }
   .sub { font-size: clamp(18px, 2vw, 21px); max-width: 580px; color: #e6e9ec; margin: 1rem 0; }
   .chico { color: #c9cfd6; margin: 0 0 1.2rem; }
   .ini-b { display: flex; flex-wrap: wrap; gap: .6rem; }
-  .reto-b { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 16px; background: rgba(217,80,31,.25); border: 1px solid #ff8a5c; max-width: 560px; font-size: 18px; }
+  .reto-b { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 16px; background: rgba(217,80,31,.25); border: 1px solid var(--marca); max-width: 560px; font-size: 18px; }
   h2 { font-size: clamp(32px, 4.5vw, 48px); margin: .2rem 0 .8rem; }
   .paso { color: var(--accent); font-weight: 800; margin: 0; }
-  :global(.btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--accent); color: #fff; border-radius: 999px; padding: .7rem 1.5rem; font-size: 17px; font-weight: 700; cursor: pointer; border: 0; }
+  :global(.btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--marca); color: var(--tinta); border-radius: 999px; padding: .7rem 1.5rem; font-size: 17px; font-weight: 700; cursor: pointer; border: 0; }
   :global(.btn:disabled) { opacity: .4; cursor: not-allowed; }
   :global(.btn.sec) { background: transparent; color: var(--foreground); border: 2px solid var(--border); }
   :global(.btn.sec.claro) { color: #fff; border-color: rgba(255,255,255,.5); }
@@ -219,14 +219,14 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   .priv { color: var(--muted-foreground); }
   .proc { margin: 1rem 0; }
   .barra-p { height: 8px; border-radius: 9px; background: var(--muted); overflow: hidden; }
-  .barra-p i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .barra-p i { display: block; height: 100%; width: 0; background: var(--marca); transition: width .2s; color: var(--tinta); }
   #detectadas { margin: 1rem 0; padding: 1rem; border-radius: 16px; border: 2px solid var(--accent); }
   #detectadas :global(label) { display: flex; gap: .6rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--border); }
   #detectadas :global(input) { width: 22px; height: 22px; min-height: 0; accent-color: var(--accent); flex: none; }
   #detectadas :global(small) { color: var(--muted-foreground); display: block; }
   .chips { display: flex; gap: .4rem; overflow-x: auto; margin: .6rem 0; padding-bottom: 4px; }
   .chip { white-space: nowrap; border: 1px solid var(--border); border-radius: 999px; padding: .45rem .9rem; font-size: 15px; cursor: pointer; background: transparent; color: var(--foreground); }
-  .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip.on { background: var(--marca); color: var(--tinta); border-color: var(--marca); }
   #resultados { display: grid; gap: .6rem; margin-bottom: 1rem; }
   #resultados :global(.cerro) { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
   #resultados :global(.cerro-h) { display: flex; gap: .8rem; align-items: center; padding: .7rem; }
@@ -256,7 +256,7 @@ import fondo from "@/assets/rutas/cerro-de-la-silla-pico-antenas/07.jpg";
   .hoja :global(.lbl) { font-weight: 700; margin: 1rem 0 .4rem; display: block; }
   .hoja :global(.meses) { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; }
   .hoja :global(.meses button), .hoja :global(.tg) { min-height: 42px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--foreground); cursor: pointer; }
-  .hoja :global(.meses button.on), .hoja :global(.tg.on) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hoja :global(.meses button.on), .hoja :global(.tg.on) { background: var(--marca); border-color: var(--marca); color: var(--tinta); }
   .hoja :global(.step) { display: inline-flex; align-items: center; gap: .8rem; }
   .hoja :global(.step button) { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--foreground); font-size: 22px; cursor: pointer; }
   .hoja :global(.step b) { font-size: 26px; min-width: 2ch; text-align: center; }

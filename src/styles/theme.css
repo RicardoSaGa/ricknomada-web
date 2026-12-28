@@ -1,9 +1,9 @@
 /*
-  RickNómada · sistema visual
-  VOICE: amigo que ya fue y te cuenta cómo llegar, sin rodeos.
-  IDEA: bitácora de cumbres — letreros de sendero, curvas de nivel, amanecer sobre un mar de nubes.
-  COLOUR: noche de sierra (#121a24) + naranja de amanecer + turquesa de cascada como acento secundario.
-  TYPE: Big Shoulders Display (letrero de parque) para títulos, Source Sans 3 para leer.
+  RickNómada · sistema visual (marca del 27 dic 2026)
+  COLOUR: solo cuatro: amarillo #FFCD00 (--marca: botones, etiquetas y destacados), noche #12181C, papel #FAF8F0 y atardecer #F4511E (toques: el sol del logo).
+  --accent es para TEXTO: naranja oscuro sobre papel (el amarillo no se lee ahí) y amarillo sobre fondos oscuros.
+  TYPE: Anton para títulos y números, Montserrat para leer. Ninguna otra.
+  EXCEPCIÓN: la nave de los deseos, Santa y las historias del Wrapped conservan su propio estilo.
 */
 @theme inline {
   --color-background: var(--background);
@@ -12,6 +12,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-agua: var(--agua);
   --color-noche: var(--noche);
+  --color-marca: var(--marca);
+  --color-tinta: var(--tinta);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -19,40 +21,51 @@
 }
 
 :root {
-  --font-titulo: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  --font-texto: "Source Sans 3", system-ui, sans-serif;
+  --font-titulo: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-texto: "Montserrat", system-ui, sans-serif;
+  --marca: #ffcd00;
+  --tinta: #12181c;
+  --papel: #faf8f0;
+  --atardecer: #f4511e;
 }
 
 :root,
 [data-theme="light"] {
-  --background: #f6f3ee;
-  --foreground: #17202a;
-  --accent: #d9501f;
+  --background: #faf8f0;
+  --foreground: #12181c;
+  --accent: #b83a0f;
   --accent-foreground: #ffffff;
-  --agua: #0b8580;
-  --noche: #121a24;
-  --muted: #ebe5db;
-  --muted-foreground: #58626d;
-  --border: #dcd3c5;
+  --agua: #b83a0f;
+  --noche: #12181c;
+  --muted: #efebdd;
+  --muted-foreground: #525a60;
+  --border: #dcd6c4;
 }
 
 [data-theme="dark"] {
-  --background: #0f151c;
-  --foreground: #ecebe7;
-  --accent: #ff7a45;
-  --accent-foreground: #1a0f08;
-  --agua: #3cc7bd;
-  --noche: #0a0f15;
-  --muted: #1b242e;
-  --muted-foreground: #a3acb6;
-  --border: #2a3542;
+  --background: #12181c;
+  --foreground: #faf8f0;
+  --accent: #ffcd00;
+  --accent-foreground: #12181c;
+  --agua: #ffcd00;
+  --noche: #0b0f12;
+  --muted: #1e262b;
+  --muted-foreground: #aab1b5;
+  --border: #323c42;
 }
+
+/* Fondos oscuros en cualquier tema: ahí el texto destacado va en amarillo */
+.topo, .sobre-noche { --accent: var(--marca); --agua: var(--marca); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* Fuentes alojadas en la propia página (rápidas y sin depender de Google) */
+@font-face { font-family: "Anton"; font-weight: 400 900; font-display: swap; src: url("/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 100 900; font-display: swap; src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 100 900; font-style: italic; font-display: swap; src: url("/fonts/montserrat-latin-wght-italic.woff2") format("woff2"); }
+/* Las de abajo solo las usan la nave, Santa y el Wrapped */
 @font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-display: swap; src: url("/fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "Big Shoulders Display"; font-weight: 900; font-display: swap; src: url("/fonts/big-shoulders-display-latin-900-normal.woff2") format("woff2"); }
 @font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }

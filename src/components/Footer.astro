@@ -1,5 +1,6 @@
 ---
 import Socials from "./Socials.astro";
+import Marca from "./Marca.astro";
 import Apoyo from "./Apoyo.astro";
 const anio = new Date().getFullYear();
 ---
@@ -7,7 +8,7 @@ const anio = new Date().getFullYear();
 <footer class="pie topo">
   <div class="pie-in max-w-sitio">
     <div class="col">
-      <p class="marca">RickNómada</p>
+      <p class="marca" aria-label="RickNómada"><Marca /></p>
       <p>Lugares de Nuevo León que vale la pena visitar, contados por alguien que ya fue: cómo llegar, cuánto cuesta y qué hay.</p>
       <Socials />
     </div>
@@ -39,6 +40,7 @@ const anio = new Date().getFullYear();
   .pie { margin-top: auto; }
   .pie-in { margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.4fr) repeat(2, minmax(0,1fr)) minmax(0,1.3fr); gap: 2rem; padding: clamp(40px, 6vw, 72px) max(4vw, 16px) 1.5rem; }
   .marca { font-family: var(--font-titulo); font-weight: 900; font-size: 34px; margin: 0 0 .4rem; }
+  .col .marca { color: #fff; }
   .col p { color: #c9cfd6; margin: 0 0 .8rem; }
   .tit { font-weight: 700; color: #fff !important; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }

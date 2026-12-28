@@ -6,6 +6,7 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import Marca from "@/components/Marca.astro";
 import BarraDeseos from "@/components/BarraDeseos.astro";
 
 type Props = { sobreFoto?: boolean };
@@ -31,12 +32,7 @@ const activo = (h: string) => ruta.startsWith(h);
 <header class:list={["cab", { sobre: sobreFoto }]}>
   <div class="cab-in max-w-sitio">
     <a href="/" class="marca" aria-label="RickNómada, inicio">
-      <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true">
-        <path d="M1 27 L14 8 L20 16 L27 4 L39 27 Z" fill="currentColor" opacity=".9" />
-        <path d="M27 4 L23 11 L27 9 L30 12 Z" fill="var(--accent)" />
-        <circle cx="33" cy="7" r="3" fill="var(--accent)" />
-      </svg>
-      <span>RickNómada</span>
+      <Marca />
     </a>
 
     <nav aria-label="Principal">
@@ -84,7 +80,7 @@ const activo = (h: string) => ruta.startsWith(h);
     nav { margin: 0; }
     .acc { margin-inline-start: auto; }
     .movil { display: grid; }
-    .menu { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; padding: .6rem max(4vw, 16px) 1.2rem; background: var(--noche); color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+    .menu { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; padding: .6rem max(4vw, 16px) 1.2rem; background: var(--noche); --accent: var(--marca); color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
     .menu.abierto { display: flex; }
     .menu a { font-size: 20px; padding: .8rem .4rem; border-radius: 10px; font-family: var(--font-titulo); font-weight: 800; }
     .marca { font-size: 24px; }
@@ -92,7 +88,6 @@ const activo = (h: string) => ruta.startsWith(h);
   @media (max-width: 380px) {
     .cab-in { gap: .4rem; padding-inline: 12px; }
     .marca { font-size: 21px; gap: .35rem; }
-    .marca svg { width: 30px; height: 21px; }
     .ico { width: 40px; height: 44px; }
   }
 </style>

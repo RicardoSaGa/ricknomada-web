@@ -87,7 +87,7 @@ const waNegocio = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURICompon
   document.addEventListener("astro:page-load", iniciarNave);
 </script>
 <style is:global>
-  #nave { background: #0b1430; color: #f3f1ea; }
+  #nave { --font-titulo: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif; --font-texto: "Source Sans 3", system-ui, sans-serif; font-family: var(--font-texto); --accent: #d9501f; background: #0b1430; color: #f3f1ea; }
   #nave [hidden] { display: none !important; }
   #nave .son { position: absolute; right: 10px; bottom: 12px; min-height: 44px; padding: 0 1rem; border-radius: 99px; background: #050b1fc0; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; display: none; } #nave:is(.vuela, .ensayo, .ya) .son { display: block; }
   #nave .anu { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; background: #16235a; border-radius: 22px; padding: clamp(20px, 4vw, 44px); scroll-margin-top: 80px; } #nave .anu p { max-width: 56ch; margin: 0 0 1rem; font-size: 18px; } #nave .anu form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } #nave .anu .cam { flex: 1 1 230px; font-weight: 700; } #nave .anu figure { margin: 0; text-align: center; font-size: 16px; color: #cfd6ea; } #na-cv { display: block; margin: 0 auto .6rem; width: min(100%, 250px); border-radius: 14px; }

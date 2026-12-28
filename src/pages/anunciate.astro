@@ -51,7 +51,7 @@ const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, 
 </Layout>
 
 <style>
-  .h { position: relative; min-height: min(80svh, 720px); padding-top: 104px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
+  .h { position: relative; min-height: min(80svh, 720px); padding-top: 104px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; background: var(--noche); --accent: var(--marca); overflow: hidden; }
   .f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .h::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,15,21,.3), rgba(10,15,21,.88)); }
   .h-tx { position: relative; z-index: 1; width: 100%; margin: 0 auto; padding: 0 max(4vw, 16px) clamp(32px, 6vw, 72px); }
@@ -59,9 +59,9 @@ const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, 
   h1 { font-size: clamp(42px, 7vw, 84px); margin: 0; max-width: 14ch; }
   .sub { font-size: clamp(18px, 2vw, 21px); max-width: 580px; color: #e6e9ec; margin: 1rem 0 1.5rem; }
   .b { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; }
-  .b1 { background: var(--accent); color: #fff; }
+  .b1 { background: var(--marca); color: var(--tinta); }
   .b2 { border: 2px solid var(--foreground); width: 100%; margin-top: auto; }
-  .top .b2 { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .top .b2 { background: var(--marca); border-color: var(--marca); color: var(--tinta); }
   .c { margin: 0 auto; padding: clamp(32px, 5vw, 72px) max(4vw, 16px); }
   .n { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .n li { display: grid; gap: .2rem; padding: 1.2rem; border-radius: 16px; background: var(--muted); }
@@ -71,8 +71,8 @@ const paquetes = sitio.anunciate.paquetes.map(x => ({ n: x.nombre, p: x.precio, 
   .lead { font-size: 18px; color: var(--muted-foreground); margin: 0 0 1.5rem; }
   .pq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
   .p { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border); background: var(--background); }
-  .top { border: 2px solid var(--accent); }
-  .tag { position: absolute; top: -13px; left: 1.4rem; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; }
+  .top { border: 2px solid var(--marca); }
+  .tag { position: absolute; top: -13px; left: 1.4rem; background: var(--marca); color: var(--tinta); font-size: 13px; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; }
   h3 { font-size: 32px; margin: 0; }
   .p p { margin: 0; color: var(--muted-foreground); }
   .p ul { padding-left: 1.1rem; margin: .4rem 0 1rem; display: grid; gap: .3rem; }

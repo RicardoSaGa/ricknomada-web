@@ -209,7 +209,7 @@ const ogImage = ogImageUrl
 </PostLayout>
 
 <style>
-  .heroe { position: relative; min-height: min(86svh, 760px); padding-top: 104px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; background: var(--noche); overflow: hidden; }
+  .heroe { position: relative; min-height: min(86svh, 760px); padding-top: 104px; box-sizing: border-box; display: flex; align-items: flex-end; color: #fff; background: var(--noche); --muted-foreground: #e6e9ec; --accent: var(--marca); overflow: hidden; }
   .heroe.sinfoto { min-height: 0; padding-top: 6rem; }
   .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: acercar 18s ease-out both; }
   @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
@@ -228,7 +228,7 @@ const ogImage = ogImageUrl
   .fuentes h2 { font-size: 24px; margin: 0 0 .4rem; }
   .fuentes ul { margin: 0; padding-left: 1.1rem; }
   .fuentes a { color: var(--agua); text-decoration: underline; }
-  .ficha { border-radius: 18px; padding: 1.3rem 1.4rem; margin-bottom: 2rem; background: var(--noche); color: #ecebe7; }
+  .ficha { border-radius: 18px; padding: 1.3rem 1.4rem; margin-bottom: 2rem; background: var(--noche); --accent: var(--marca); color: #ecebe7; }
   .ficha-t { font-family: var(--font-titulo); font-weight: 800; font-size: 24px; margin: 0 0 .7rem; color: var(--accent); }
   dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .8rem 1.4rem; margin: 0; }
   dt { font-size: 14px; color: #9aa3ad; }
