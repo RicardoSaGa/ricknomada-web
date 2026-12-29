@@ -5,6 +5,8 @@ description: "Escríbele a RickNómada: correcciones de datos, propuestas de lug
 
 Para contestarte más rápido, dime desde el primer mensaje de qué se trata.
 
+**Correo:** [contacto@ricknomada.com](mailto:contacto@ricknomada.com)
+
 ## Encontraste un dato que cambió
 
 Es el mensaje que más agradezco. Mándame el nombre del artículo, qué cambió (precio, horario, un camino cerrado) y cuándo fuiste. Si traes foto, mejor. Lo reviso, lo corrijo y actualizo la fecha del artículo.
@@ -18,7 +20,7 @@ Mándame el nombre como sale en Google Maps, el municipio y por qué vale la pen
 
 ## Tienes un negocio
 
-Cabañas, restaurantes, tours, ranchos y eventos de Nuevo León: escríbeme por **WhatsApp al [81 2443 0038](https://wa.me/528124430038)** y mira antes [cómo trabajo con negocios](/anunciate/).
+Cabañas, restaurantes, tours, ranchos y eventos de Nuevo León: escríbeme por **WhatsApp al [81 2443 0038](https://wa.me/528124430038)** o a [contacto@ricknomada.com](mailto:contacto@ricknomada.com), y mira antes [cómo trabajo con negocios](/anunciate/).
 
 ## Fotos, privacidad o quitar algo
 
