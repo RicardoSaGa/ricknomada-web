@@ -2,12 +2,11 @@
 title: "Cerro del Chupón: el cerro del sur de Monterrey con el Cerro de la Silla enfrente (cómo llegar y cuánto se tarda)"
 description: "Subí al Cerro del Chupón, en el sur de Monterrey. Por dónde se entra (parque de la colonia Villa Sol), cuánto se tarda, qué tan pesado es, qué llevar y a qué hora ir para ver la ciudad y el Cerro de la Silla."
 tipo: lugar
-pubDatetime: 2026-12-25T18:00:00-06:00
-draft: true
+pubDatetime: 2026-12-29T02:00:00-06:00
 featured: false
 tags: ["cerros", "gratis", "miradores", "monterrey"]
-portada: ../../assets/rutas/cerro-del-chupon/cerro-de-la-silla-desde-el-chupon.jpg
-portadaAlt: "El Cerro de la Silla y el sur de Monterrey vistos desde la cima del Cerro del Chupón, con el monte verde en primer plano"
+portada: ../../assets/rutas/cerro-del-chupon/dron-cima-cerro-de-la-silla.jpg
+portadaAlt: "La cima del Cerro del Chupón desde el dron, con el sur de Monterrey abajo y el Cerro de la Silla completo enfrente"
 municipio: "Monterrey (sur), N.L."
 comoLlegar: "Se entra por el parque de la colonia Villa Sol, al sur de Monterrey. Desde el centro: avenida Lázaro Cárdenas al sur, Paseo de la Reforma y calle Francisco Cárdenas"
 costo: "Gratis (no hay caseta ni cobro de entrada)"
@@ -17,7 +16,7 @@ dificultad: "Media a pesada: tramos empinados y muchas desviaciones"
 mapa: "https://www.google.com/maps/search/?api=1&query=Cerro+del+Chup%C3%B3n+Monterrey"
 galeria:
   - { src: ../../assets/rutas/cerro-del-chupon/cima-chupon-selfie.jpg, alt: "Ricardo en la cima del Cerro del Chupón, con un pico verde, el sur de Monterrey y el Cerro de la Silla de fondo" }
-  - { src: ../../assets/rutas/cerro-del-chupon/cerro-de-la-silla-desde-el-chupon.jpg, alt: "El Cerro de la Silla completo visto desde el Cerro del Chupón, con la ciudad abajo" }
+  - { src: ../../assets/rutas/cerro-del-chupon/atardecer-sierra.jpg, alt: "Atardecer detrás de la sierra visto desde el Cerro del Chupón" }
 fuentes:
   - { nombre: "Posta Nuevo León: cómo llegar al Cerro del Chupón (acceso por Villa Sol, altura, distancia y tiempo), 30 abr 2025", url: "https://www.posta.com.mx/nuevo-leon/descubre-el-cerro-del-chupon-en-monterrey/vl2031226" }
   - { nombre: "Posta Nuevo León: rutas de senderismo y ciclismo en el Cerro del Chupón, 2 may 2025", url: "https://www.posta.com.mx/nuevo-leon/3-planes-para-hacer-en-el-cerro-del-chupon/vl2033057" }
@@ -26,7 +25,9 @@ fuentes:
 
 Si quieres ver **el Cerro de la Silla completo, de frente y con todo Monterrey abajo**, sin pagar entrada ni manejar a otro municipio, el **Cerro del Chupón** es de los mejores. Está en el **sur de Monterrey**, se sube en una mañana o una tarde y desde arriba te queda la Silla como si fuera un cuadro.
 
-Yo lo subí en verano, con todo el monte verde, y la foto de la cima es de mis favoritas: la Silla de un lado, la ciudad en medio y un pico verde de la misma sierra junto a mí.
+Yo lo subí en junio de 2026, con todo el monte verde, y me tocó el atardecer arriba: la Silla de un lado, la ciudad en medio y un pico verde junto a mí.
+
+![Un pico verde junto a la cima del Cerro del Chupón, visto desde el dron al atardecer](../../assets/rutas/cerro-del-chupon/dron-pico-verde.jpg)
 
 ## Dónde está y por dónde se entra
 
@@ -47,11 +48,11 @@ Para llegar desde el centro, la referencia es irte al sur por la **avenida Láza
 El Chupón **no es un paseo de escalones** como la Loma Larga. Es vereda de monte, con **tramos empinados y piedra suelta**.
 
 - **Distancia:** la ruta más común son unos **6 km ida y vuelta** (dato de Posta).
-- **Tiempo:** como **2 a 2.5 horas en total**, sin contar el rato arriba. La gente que sube seguido dice que la subida sola es de como **una hora** con buen paso.
+- **Tiempo:** como **2 a 2.5 horas en total**, sin contar el rato arriba. La pura subida anda en **una hora** con buen paso, según la ficha de Wanderlog.
 - **Altura:** la cima anda en unos **995 metros sobre el nivel del mar**, según Posta.
 - **Nivel:** medio a pesado. Si nunca has subido un cerro, empieza por algo más corto y luego regresas.
 
-También hay **rutas más cortas** (Posta menciona una vereda de poco más de 1 km para principiantes y una circular de 2.7 km) y caminos que usa la gente en **bicicleta de montaña**, que incluso conectan hacia Chipinque. Si vas a pie, cuidado en las bajadas: los ciclistas bajan rápido.
+También hay **rutas más cortas** (Posta menciona una vereda de poco más de 1 km para principiantes y una circular de 2.7 km) y caminos que usa la gente en **bicicleta de montaña**. Si vas a pie, cuidado en las bajadas: los ciclistas bajan rápido.
 
 ## Qué se ve desde arriba
 
@@ -61,7 +62,9 @@ Lo que vale la subida es la vista:
 - **El sur de Monterrey** abajo, con las colonias pegadas al cerro.
 - **Los picos verdes de la sierra**, que en temporada de lluvias se ven tupidos de monte.
 
-En verano todo está verde y la ciudad se ve un poco brumosa. Cuando pasa un frente frío y el aire se limpia, la vista llega mucho más lejos.
+![El sur de Monterrey visto desde la cima del Cerro del Chupón, con gente en las rocas](../../assets/rutas/cerro-del-chupon/dron-ciudad.jpg)
+
+Cuando fui, la ciudad se veía un poco brumosa. Cuando pasa un frente frío y el aire se limpia, la vista llega mucho más lejos.
 
 ## Cómo no perderte
 
@@ -89,6 +92,8 @@ Este es el consejo más importante: **la vereda tiene muchas desviaciones** y la
 
 ## ¿Vale la pena?
 
-Si ya subiste la Loma Larga y quieres el siguiente nivel **sin irte hasta La Huasteca o pagar Chipinque**, sí. Es gratis, está dentro de la ciudad y te da **una de las mejores vistas del Cerro de la Silla** que hay en Monterrey.
+Si ya subiste la Loma Larga y quieres el siguiente nivel **sin irte hasta La Huasteca o pagar Chipinque**, sí. Es gratis, está dentro de la ciudad y te pone el Cerro de la Silla completo enfrente.
+
+**No te lo recomiendo** si es tu primer cerro, si vas con niños chiquitos o si nadie del grupo sabe seguir una ruta en el celular. Para eso está mejor la [Loma Larga](/posts/loma-larga-mirador-cristal/), que son puros escalones.
 
 ¿Ya lo subiste? Cuéntame en los comentarios de Facebook por dónde entraste y cuánto te tardaste. Y si quieres más cerros para esta temporada, aquí tienes [4 cerros para subir en invierno cerca de Monterrey](/posts/cerros-para-subir-en-invierno-monterrey/).

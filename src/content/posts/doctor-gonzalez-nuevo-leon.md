@@ -2,8 +2,7 @@
 title: "Doctor González, Nuevo León: qué ver en el pueblo a una hora de Monterrey que queda a un lado de la carretera"
 description: "Fui en moto a Doctor González, a 48 km de Monterrey: las letras, la logia masónica de 1945, la plaza, el río y el atardecer en el Mirador de la Santa Cruz. Cómo llegar y en qué orden verlo."
 tipo: lugar
-pubDatetime: 2026-12-23T20:10:00-06:00
-draft: true
+pubDatetime: 2026-12-29T02:00:00-06:00
 featured: false
 tags: ["viajes", "miradores", "planes", "doctor gonzalez"]
 portada: ../../assets/rutas/doctor-gonzalez/letras-doctor-gonzalez.jpg
@@ -29,13 +28,13 @@ fuentes:
   - { nombre: "Wikipedia: Doctor González, Nuevo León (Hacienda de Ramos y año del municipio)", url: "https://en.wikipedia.org/wiki/Doctor_Gonz%C3%A1lez,_Nuevo_Le%C3%B3n" }
 ---
 
-Si vas por la carretera a Miguel Alemán, es muy fácil que **pases Doctor González de largo sin darte cuenta**. Me desvié en la moto el 2 de noviembre de 2026 y me encontré un pueblo tranquilo, con una logia masónica, un río y **un atardecer que valió toda la vuelta**.
+Si vas por la carretera a Miguel Alemán, es muy fácil que **pases Doctor González de largo sin darte cuenta**. Me desvié en la moto a principios de noviembre de 2026 y me encontré un pueblo tranquilo, con una logia masónica, un río y **un atardecer que valió toda la vuelta**.
 
 ## Cómo llegar
 
 Está a unos **48 km de Monterrey**, por la **carretera Monterrey–Miguel Alemán**; yo hice como una hora desde el centro. El detalle está en la entrada: hay un **tramo elevado que sigue de frente** y un camino a un lado, que es el que te mete al pueblo. Fíjate en los letreros azules (uno marca "El Sabinal" y la "L. Masónica").
 
-Ya en el camino correcto pasas por debajo de un **arco grande que dice "Doctor González N.L."**. Yo me paré antes de llegar a la intersección, porque ahí los carros vienen rápido; si quieres foto, busca un lugar amplio fuera del carril.
+Ya en el camino correcto pasas por debajo de un **arco grande que dice "Doctor González N.L."**. En la intersección los carros vienen rápido; si quieres foto, busca un lugar amplio fuera del carril.
 
 ## Un pueblo chiquito con nombre de doctor
 
@@ -49,19 +48,21 @@ Su estatua está justo atrás de las **letras de colores**, en la entrada. Es la
 
 En la entrada, un poste amarillo con escuadra y compás te da la bienvenida a la **"Cuna de la Masonería de N.L."**. La **logia** es el edificio blanco con azul que está más adelante, con una escuadra y un compás de metal en la reja.
 
-En la fachada vas a ver dos fechas: **1845 y 1945**. El edificio **se construyó en 1945**, para conmemorar cien años de actividad masónica en el estado. Fíjate en las columnas: son de estilo egipcio.
+En la fachada vas a ver dos fechas: **1845 y 1945**. La primera logia de Nuevo León se formó aquí por **1845**, pero el edificio que ves **se construyó en 1945**, para conmemorar los cien años. En mi video digo que la construcción es de 1845: ahí me equivoqué. Fíjate en las columnas: son de estilo egipcio.
 
 Yo la vi **desde afuera**, no sé si se puede visitar por dentro.
 
 ### 2. La plaza principal
 
-El centro se recorre rápido: una **plaza con mucha sombra**, la torre del reloj, casas de colores y caballos en los alrededores. No es un pueblo fantasma: hay tiendas, restaurantes y hasta un Oxxo, así que no batallas por agua o algo de comer.
+El centro se recorre rápido: una **plaza con mucha sombra**, la torre del reloj y casas de colores. No es un pueblo fantasma: hay tiendas, restaurantes y hasta un Oxxo, así que no batallas por agua o algo de comer.
 
 Ojo si llegas manejando: alrededor de la plaza hay calles de un solo sentido y yo me metí en contra.
 
 ### 3. El río
 
-De ahí me fui por terracería hasta el río. Hay partes con árboles, pasto y agua que corre; ese día no estaba fría y se veían pececitos. También te digo lo malo: **le falta limpieza y mantenimiento**, y hay tramos con agua estancada y mucha maleza.
+De ahí me fui por terracería hasta el río, junto a la presa. Donde el agua corre está más limpia, y ese día no estaba nada fría. También te digo lo malo: **le falta limpieza y mantenimiento**. Hay mucha maleza, y en la parte estancada el agua se ve verdosa y sucia; ahí no te metas.
+
+Fui entre semana y casi no había gente; los fines de semana se llena un poco más.
 
 Y una advertencia por experiencia propia: **intenté cruzarlo en la moto y me caí**. Las piedras están muy sueltas y al acelerar me hundía más. Mejor deja el vehículo en la orilla y camina. Si ha llovido o el agua va fuerte, no te metas.
 
@@ -69,11 +70,15 @@ Y una advertencia por experiencia propia: **intenté cruzarlo en la moto y me ca
 
 Deja esto para el final. Es una **explanada con una cruz blanca, bancas y lámparas**, y desde ahí ves el centro del pueblo abajo y todo el horizonte. Búscalo en Google Maps como **Mirador de la Santa Cruz** y agrega "Doctor González", porque **en Allende hay otro con el mismo nombre**.
 
-En noviembre llegué antes de las seis de la tarde y me tocó el cielo naranja y rosa. Quédate hasta que prendan las lámparas.
+Se sube por unas escaleras, y también hay camino para llegar en vehículo. Yo metí la moto hasta arriba porque no había nadie, pero no lo hagas: suele haber gente, así que déjala abajo. Me tocó el cielo naranja y rosa con el pueblo a mis pies.
+
+En el camino al mirador pasé por un enjambre de mosquitos. Lleva repelente.
 
 ## ¿Vale la pena ir?
 
-Sí, si te gustan los pueblos tranquilos y vas sin prisa. No esperes un Pueblo Mágico lleno de tiendas: es un lugar sencillo que se ve en una tarde. Para mí lo mejor fue el mirador, y con más limpieza en el río tendría mucho más turismo.
+Sí, si te gustan los pueblos tranquilos y vas sin prisa. No esperes un Pueblo Mágico lleno de tiendas: es un lugar sencillo que se ve en una tarde. Con más limpieza en el río tendría mucho más turismo.
+
+**No te lo recomiendo** si vas buscando dónde nadar o un día completo de actividades. Para agua hay mejores opciones.
 
 ## Consejos rápidos
 
