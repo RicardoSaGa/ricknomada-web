@@ -67,4 +67,4 @@ Todo lo de esta página lo grabé desde la **calle pública**, sin entrar. El dr
 
 ## Y sí, ya entré
 
-Me invitó **Olivo House**, un departamento de adentro, y estuve una tarde y una noche. En la segunda parte te enseño [cómo es la entrada, el departamento por dentro y qué se puede hacer cuando cierra la laguna](/posts/olivo-house-dream-lagoons-apodaca/).
+Me invitó **Olivo House**, un departamento de adentro, y estuve la tarde y parte de la noche, sin quedarme a dormir. En la segunda parte te enseño [cómo es la entrada, el departamento por dentro y qué se puede hacer cuando cierra la laguna](/posts/olivo-house-dream-lagoons-apodaca/).

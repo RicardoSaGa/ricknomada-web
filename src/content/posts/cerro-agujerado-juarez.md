@@ -4,8 +4,8 @@ description: "Cómo llegar al Cerro Agujerado, cuánto se camina de verdad (las 
 pubDatetime: 2026-11-27T19:00:00-06:00
 modDatetime: 2026-12-29T01:40:00-06:00
 tags: ["cerros", "juarez"]
-portada: ../../assets/rutas/cerro-agujerado-juarez/02.jpg
-portadaAlt: "Vista desde la ventana del Cerro Agujerado"
+portada: ../../assets/rutas/cerro-agujerado-juarez/04.jpg
+portadaAlt: "La ventana del Cerro Agujerado desde adentro de la cueva, con la aguja de roca enfrente"
 municipio: "Juárez, N.L."
 comoLlegar: "Carretera a San Mateo hasta la colonia Bosques de la Silla; el sendero empieza al final de la calle Bosques de Acutzingo"
 costo: "Unos $50 por estacionarte, según POSTA"
@@ -64,6 +64,10 @@ Desde adentro, la roca hace de marco: enfrente tienes una aguja de piedra enorme
 ![El cañón que se abre frente al Cerro Agujerado](../../assets/rutas/cerro-agujerado-juarez/03.jpg)
 
 La zona también la usan escaladores. Si ves cuerdas, no te pares debajo.
+
+Yo aproveché para sacar la estufita y un libro, y hacerme un cafecito ahí adentro. Si llegas temprano, date ese rato.
+
+![Mi estufita y un libro dentro de la cueva del Cerro Agujerado](../../assets/rutas/cerro-agujerado-juarez/05.jpg)
 
 ## Cuándo ir
 
