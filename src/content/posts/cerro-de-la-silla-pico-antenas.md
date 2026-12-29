@@ -1,8 +1,8 @@
 ---
 title: "Cerro de la Silla de madrugada: así se ve el mar de nubes desde el Pico Antenas"
-description: "Subí de madrugada por Bosques de la Pastora para llegar al amanecer. Los tiempos de cada tramo, dónde estacionarte, qué hay arriba, cuánto se tarda la bajada y cómo saber si va a haber cama de nubes."
+description: "Subí a las 2:30 de la mañana por Bosques de la Pastora para llegar al amanecer. Los tiempos de cada tramo, dónde estacionarte, qué hay arriba, cuánto se tarda la bajada y cómo saber si va a haber cama de nubes."
 pubDatetime: 2026-11-24T19:00:00-06:00
-modDatetime: 2026-12-29T01:46:00-06:00
+modDatetime: 2026-12-29T02:20:00-06:00
 featured: true
 tags: ["cerros", "madrugada", "cerro-de-la-silla", "guadalupe", "dron"]
 portada: ../../assets/rutas/cerro-de-la-silla-pico-antenas/02.jpg
@@ -24,7 +24,7 @@ fuentes:
   - { nombre: "Programa Destinos México: acceso y horario recomendado", url: "https://programadestinosmexico.com/es/maravillas-naturales/cerro-de-la-silla-nuevo-leon/" }
 ---
 
-Subí al Cerro de la Silla de madrugada para ver esto. Llegué al Pico Antenas cuando todavía estaba oscuro, me senté a esperar y, cuando aclaró, abajo todo era **un mar de nubes**: Monterrey había desaparecido. Un día antes vi el clima y le aposté a que se iba a dar. Esta vez le atiné.
+Subí al Cerro de la Silla a las **2:30 de la madrugada** para ver esto. Llegué al Pico Antenas cuando todavía estaba oscuro, me senté a esperar y, cuando aclaró, abajo todo era **un mar de nubes**: Monterrey había desaparecido. Un día antes vi el clima y le aposté a que se iba a dar. Esta vez le atiné.
 
 Esa foto la subí a Facebook y pasó de **1.2 millones de vistas**. Mucha gente me preguntó lo mismo: *¿por dónde se sube y cuánto se tarda?* Aquí está todo.
 
@@ -38,11 +38,12 @@ El camino está **totalmente marcado y no tiene pierde**. Hay tramos de concreto
 
 ## Cuánto se tarda: mis tiempos
 
-| Punto | Cuánto llevaba |
+| Punto | Hora |
 |---|---|
-| Primer vistazo de la ciudad, como a 1,300 metros | Más o menos 1 hora |
-| Antiguo teleférico | Unas 2 horas y media |
-| La figura de Cristo | Eran las 4:18 a. m. |
+| Entrada, en Bosques de la Pastora | 2:30 a. m. |
+| Primer vistazo de la ciudad, como a 1,300 metros | Más o menos una hora después |
+| Antiguo teleférico | Antes de las 4:18 |
+| La figura de Cristo | 4:18 a. m. |
 | Mirador de la curva | El último paso antes de la antena |
 | Pico Antenas | Todavía de noche, con tiempo de sobra para el amanecer |
 

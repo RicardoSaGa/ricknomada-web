@@ -2,7 +2,7 @@
 title: "Cascada El Chipitín: la cascada turquesa que sale de una cueva en Santiago"
 description: "Cómo llegar a Chipitín, en la sierra de Santiago: por qué no pasa un carro normal, cuánto se camina, cuánto me cobraron, qué tan honda está la poza y qué llevar."
 pubDatetime: 2026-11-25T19:00:00-06:00
-modDatetime: 2026-12-29T01:30:00-06:00
+modDatetime: 2026-12-29T02:20:00-06:00
 tags: ["cascadas", "santiago", "moto"]
 portada: ../../assets/rutas/cascada-chipitin/01.jpg
 portadaAlt: "Cascada El Chipitín saliendo de la cueva con agua turquesa"
@@ -37,7 +37,7 @@ La ruta más directa es la **Carretera Nacional hasta Santiago, la desviación a
 
 ## Cómo es la caminata
 
-Dejé la moto **con el señor de una tiendita** y de ahí seguí a pie. Empieza de pura bajada: en unos 10 minutos ya estás en la parte de abajo. Luego el sendero rodea la montaña, sube, baja y se abre a la sierra completa.
+Dejé la moto **en Potrero Redondo, con el señor de una tiendita**, y de ahí seguí a pie. Empieza de pura bajada: en unos 10 minutos ya estás en la parte de abajo. Luego el sendero rodea la montaña, sube, baja y se abre a la sierra completa.
 
 Yo le pongo nivel **principiante tirando a intermedio**. La bajada engaña, porque lo pesado es la subida de regreso, cuando ya vas cansado y mojado. Las guías marcan **de 3 a 4 km ida y vuelta desde Potrero Redondo**.
 

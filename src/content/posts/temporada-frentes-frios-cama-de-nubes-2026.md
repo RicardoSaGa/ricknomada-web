@@ -37,7 +37,7 @@ Antes de salir revisa el pronóstico del **Servicio Meteorológico Nacional** (e
 
 ## Desde dónde se ve
 
-- **Cerro de la Silla, Pico Antenas (Guadalupe).** Es desde donde tomé las fotos de esta nota. Subí de madrugada para esperar ahí el amanecer. Te dejo [la guía completa de cómo subir](/posts/cerro-de-la-silla-pico-antenas/).
+- **Cerro de la Silla, Pico Antenas (Guadalupe).** Es desde donde tomé las fotos de esta nota. Subí a las 2:30 a. m. para esperar ahí el amanecer. Te dejo [la guía completa de cómo subir](/posts/cerro-de-la-silla-pico-antenas/).
 - **Chipinque (San Pedro).** El mirador de las letras queda a buena altura y se llega en carro. Cuando fui, el boleto se compraba solo en línea: revisa sus redes oficiales antes de ir.
 - **Loma Larga.** Más baja, pero cuando la nube está muy pegada a la ciudad se ven las torres de San Pedro saliendo de entre las nubes. Aquí la [guía de la Loma Larga](/posts/loma-larga-mirador-cristal/).
 

@@ -57,7 +57,7 @@ export const temas: Record<string, Tema> = {
 
 const nombres: Record<string, string> = {
   agua: "Agua", "aguas-termales": "Aguas termales", allende: "Allende", apodaca: "Apodaca", "cerro-de-la-silla": "Cerro de la Silla",
-  dron: "Tomas con dron", guadalupe: "Guadalupe", juarez: "Juárez", kayak: "Kayak", madrugada: "Amaneceres y madrugada", monterrey: "Monterrey",
+  dron: "Tomas con dron", "doctor-gonzalez": "Doctor González", guadalupe: "Guadalupe", juarez: "Juárez", kayak: "Kayak", madrugada: "Amaneceres y madrugada", monterrey: "Monterrey",
   moto: "Rutas en moto", noticias: "Noticias", planes: "Planes de un día", "san-pedro": "San Pedro", "santa-catarina": "Santa Catarina",
   tips: "Consejos de viaje", viajes: "Viajes", pueblos: "Pueblos", chipinque: "Chipinque", parques: "Parques",
 };

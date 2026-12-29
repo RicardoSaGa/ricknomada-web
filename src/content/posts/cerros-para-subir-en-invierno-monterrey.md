@@ -33,7 +33,7 @@ Estos son cuatro que he subido yo, ordenados del más pesado al más tranquilo, 
 
 ## 1. Cerro de la Silla, Pico Antenas
 
-El más famoso y el que más vale la pena **en temporada de cama de nubes**. Yo subí **de madrugada** por la entrada de **Bosques de la Pastora**, en Guadalupe, y esperé el amanecer arriba. La foto de las antenas saliendo de las nubes pasó del millón de vistas en Facebook.
+El más famoso y el que más vale la pena **en temporada de cama de nubes**. Yo subí a las **2:30 de la mañana** por la entrada de **Bosques de la Pastora**, en Guadalupe, y esperé el amanecer arriba. La foto de las antenas saliendo de las nubes pasó del millón de vistas en Facebook.
 
 El camino está marcado hasta arriba, pero es pendiente constante y sin descansos: cuenta **de 3 a 5 horas y media de subida**, según tu condición, y luego la bajada. No es para la primera vez que subes un cerro. A media subida está el antiguo teleférico, que ya es buena meta si no quieres llegar a la punta.
 
