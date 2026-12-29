@@ -1,18 +1,19 @@
 ---
 title: "4 cerros para subir en invierno cerca de Monterrey (y qué llevar para no congelarte)"
-description: "Cerro de la Silla, La Rayita, Cerro Agujerado y Loma Larga: los que he subido en temporada de frío, cuánto se tarda cada uno y lo que tienes que llevar."
+description: "Cerro de la Silla, La Rayita, Cerro Agujerado y Loma Larga: cuatro que he subido yo, cuánto se tarda cada uno, cuál te toca según tu condición y qué llevar con frío."
 pubDatetime: 2026-12-05T02:10:00-06:00
+modDatetime: 2026-12-29T01:48:00-06:00
 featured: true
 tags: ["cerros", "madrugada", "planes", "monterrey"]
 portada: ../../assets/rutas/la-rayita-la-huasteca/02.jpg
 portadaAlt: "Paredes de La Huasteca pintadas de rosa al amanecer desde La Rayita"
 municipio: "Área metropolitana de Monterrey"
-costo: "Los cuatro son gratis"
+costo: "Subir es gratis en los cuatro; en el Agujerado cobran estacionamiento"
 horario: "Para el amanecer, sal de madrugada"
 dificultad: "De fácil (Loma Larga) a pesada (Cerro de la Silla)"
 galeria:
   - { src: ../../assets/rutas/cerro-de-la-silla-pico-antenas/04.jpg, alt: "Antenas del Cerro de la Silla saliendo de entre las nubes" }
-  - { src: ../../assets/rutas/la-rayita-la-huasteca/03.jpg, alt: "Vista de La Huasteca desde el sendero de La Rayita" }
+  - { src: ../../assets/rutas/la-rayita-la-huasteca/03.jpg, alt: "Gente en la cima de La Rayita con la ciudad al amanecer" }
   - { src: ../../assets/rutas/cerro-agujerado-juarez/02.jpg, alt: "La ventana gigante del Cerro Agujerado, en Juárez" }
   - { src: ../../assets/rutas/loma-larga-mirador-cristal/01.jpg, alt: "Mirador de la Loma Larga con la ciudad de fondo" }
 ---
@@ -25,16 +26,16 @@ Estos son cuatro que he subido yo, ordenados del más pesado al más tranquilo, 
 
 | Cerro | Municipio | Tiempo de subida | Nivel |
 |---|---|---|---|
-| Cerro de la Silla (Pico Antenas) | Guadalupe | Larga, de noche | Pesado |
+| Cerro de la Silla (Pico Antenas) | Guadalupe | De 3 a 5 horas y media | Pesado |
 | La Rayita | Santa Catarina (La Huasteca) | 30 min a 1 hora | Medio, con tramo angosto |
-| Cerro Agujerado | Juárez | Como 1 hora | Medio |
+| Cerro Agujerado | Juárez | De 1 hora a 2 y media | Medio, con agua que cruzar |
 | Loma Larga | Monterrey | Media hora | Fácil, puros escalones |
 
 ## 1. Cerro de la Silla, Pico Antenas
 
-El más famoso y el que más vale la pena **en temporada de cama de nubes**. Yo subí a las **2:30 de la mañana** por la entrada de **Bosques de la Pastora**, en Guadalupe, y llegué arriba justo cuando empezaba a aclarar. La foto de las antenas saliendo de las nubes pasó del millón de vistas en Facebook.
+El más famoso y el que más vale la pena **en temporada de cama de nubes**. Yo subí **de madrugada** por la entrada de **Bosques de la Pastora**, en Guadalupe, y esperé el amanecer arriba. La foto de las antenas saliendo de las nubes pasó del millón de vistas en Facebook.
 
-Es una subida **larga y empinada**, y casi toda de noche con lámpara. No es para la primera vez que subes un cerro.
+El camino está marcado hasta arriba, pero es pendiente constante y sin descansos: cuenta **de 3 a 5 horas y media de subida**, según tu condición, y luego la bajada. No es para la primera vez que subes un cerro. A media subida está el antiguo teleférico, que ya es buena meta si no quieres llegar a la punta.
 
 👉 [Guía completa del Pico Antenas](/posts/cerro-de-la-silla-pico-antenas/)
 
@@ -42,13 +43,13 @@ Es una subida **larga y empinada**, y casi toda de noche con lámpara. No es par
 
 Al amanecer, las paredes de La Huasteca **se pintan de rosa**, y desde aquí se ve todo. Se sube en **media hora si tienes condición** o como una hora si no.
 
-Lo delicado es el final: el sendero es **tan delgado que parece una rayita** y ahí han pasado accidentes. Calzado que agarre, nada de selfies en la orilla y no vayas solo la primera vez.
+Lo delicado es el final: el sendero es **tan delgado que parece una rayita** y ahí ha habido caídas mortales. Calzado que agarre, nada de selfies en la orilla y no vayas solo la primera vez.
 
 👉 [Todo sobre La Rayita](/posts/la-rayita-la-huasteca/)
 
 ## 3. Cerro Agujerado, en Juárez
 
-Una **cueva con una ventana gigante** en plena sierra. Son como **una hora caminando**, con un charco que hay que cruzar sí o sí y una última parte muy empinada. Yo fui tempranito y con frío, y casi no había nadie.
+Una **cueva con una ventana gigante** en plena sierra. A mí me tomó como **una hora de ida** a buen paso; otras guías hablan de hasta dos horas y media. Hay un charco que se cruza sí o sí y una última parte muy empinada. Yo fui tempranito y con frío, y casi no había nadie.
 
 En invierno el charco está helado: lleva **zapatos que se puedan mojar** y calcetines de cambio.
 
@@ -56,7 +57,7 @@ En invierno el charco está helado: lleva **zapatos que se puedan mojar** y calc
 
 ## 4. Loma Larga
 
-La opción para ir **con niños o sin condición**: es puro escalón y en media hora con calma llegas al **mirador de piso de cristal** junto a la cruz. Es gratis, y cuando la nube está muy baja, desde aquí ves las torres de San Pedro asomándose.
+La opción para ir **con niños o sin condición**: es puro escalón (y también hay subida en carro) y en media hora con calma llegas al **mirador de piso de cristal** junto a la cruz. Es gratis, y cuando la nube está muy baja, desde aquí ves las torres de San Pedro asomándose.
 
 👉 [Guía de la Loma Larga](/posts/loma-larga-mirador-cristal/)
 
@@ -72,6 +73,13 @@ La opción para ir **con niños o sin condición**: es puro escalón y en media 
 ## Cómo saber si va a haber cama de nubes
 
 Fíjate en **la mañana después de que pasa un frente frío**: si amanece nublado en la ciudad pero ves la punta de la sierra libre, vas bien. Te expliqué las señales en la nota de la [temporada de frentes fríos 2026-2027](/posts/temporada-frentes-frios-cama-de-nubes-2026/).
+
+## ¿Cuál te toca a ti?
+
+- **Nunca has subido nada:** Loma Larga. Si te gustó, el Agujerado.
+- **Caminas seguido, pero te da vértigo:** Agujerado o Cerro de la Silla hasta el teleférico. La Rayita, no.
+- **Quieres amanecer con poco tiempo:** La Rayita, si no le tienes miedo a la altura.
+- **Buscas la cama de nubes:** Pico Antenas, y revisa el clima un día antes.
 
 ## Antes de salir
 

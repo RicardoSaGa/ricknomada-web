@@ -2,6 +2,7 @@
 title: "Navidad Mágica de Santiago 2026: ¿vale la pena ir? Le puse calificación"
 description: "Fui a la Plaza Ocampo a ver el pino de 10 metros, los pingüinos y la Aurora Glaciar. Mi calificación de 6 puntos, cuánto gastas, a qué hora ir y qué más hacer en el pueblo."
 pubDatetime: 2026-12-09T23:30:00-06:00
+modDatetime: 2026-12-29T01:58:00-06:00
 featured: false
 nieve: true
 tags: ["navidad", "gratis", "santiago", "planes"]
@@ -76,7 +77,7 @@ Llega **como a las 5:30 p. m.** Alcanzas la plaza y la iglesia con el atardecer 
 
 Como el pueblo está a más de una hora de la ciudad, mi consejo es **juntarlo con otro plan de Santiago** el mismo día:
 
-- En la mañana, la [cascada El Chipitín](/posts/cascada-chipitin/) o las [aguas termales de El Bañito](/posts/el-banito-aguas-termales-santiago/), y en la tarde-noche cierras en la plaza.
+- En la mañana, un rato de [kayak en la Presa La Boca](/posts/presa-la-boca-kayak-el-flotante/) o las [aguas termales de El Bañito](/posts/el-banito-aguas-termales-santiago/), y en la tarde-noche cierras en la plaza. La [cascada El Chipitín](/posts/cascada-chipitin/) también es de Santiago, pero pide 4x4 y el día completo: déjala para otra salida.
 - Si quieres comparar con otras navidades de la ciudad, aquí está mi guía de [Navidad 2026 en Monterrey](/posts/navidad-monterrey-2026-luces-pistas-de-hielo/) y el [show sobre hielo de Apodaca, donde Santa hace nevar](/posts/navidad-contigo-apodaca-show-sobre-hielo/).
 
 ¿Ya fuiste? Dime en los comentarios de mis videos cuánto le das tú del 1 al 10. ❄️

@@ -138,6 +138,8 @@ collections:
           - { name: body, label: Texto, widget: markdown }
       - { name: contacto, label: Contacto, file: src/content/pages/contacto.md, fields: *pagina }
       - { name: privacidad, label: Aviso de privacidad, file: src/content/pages/privacidad.md, fields: *pagina }
+      - { name: como-trabajo, label: Cómo trabajo, file: src/content/pages/como-trabajo.md, fields: *pagina }
+      - { name: terminos, label: Términos de uso, file: src/content/pages/terminos.md, fields: *pagina }
 
   - name: ajustes
     label: Ajustes del sitio

@@ -18,7 +18,8 @@ import { Image } from "astro:assets";
 import Anuncio from "@/components/Anuncio.astro";
 import Equipo from "@/components/Equipo.astro";
 import Cerca from "@/components/Cerca.astro";
-import ListaSecretos from "@/components/ListaSecretos.astro";
+import Autor from "@/components/Autor.astro";
+import { nombreTema } from "@/data/temas";
 import Apoyo from "@/components/Apoyo.astro";
 import VideoYT from "@/components/VideoYT.astro";
 import Tarjeta from "@/components/Tarjeta.astro";
@@ -121,6 +122,7 @@ const ogImage = ogImageUrl
   canonicalURL={canonicalURL}
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
+  seccion={tipo === "noticia" ? { nombre: "Noticias", url: "/noticias/" } : { nombre: "Lugares", url: "/posts/" }}
 >
   <Header sobreFoto={!!portada} />
 
@@ -185,11 +187,11 @@ const ogImage = ogImageUrl
       <Anuncio slot="finArticulo" />
 
       <div class="cola">
-        <ul class="tags">{tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}</ul>
+        <ul class="tags">{tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={nombreTema(slugifyStr(tag), tag)} size="sm" />)}</ul>
         <ShareLinks />
       </div>
 
-      <div data-pagefind-ignore style="margin-bottom:1rem"><ListaSecretos origen={`articulo:${post.id}`} /></div>
+      <div data-pagefind-ignore><Autor noticia={tipo === "noticia"} /></div>
       <Apoyo />
       <div data-pagefind-ignore><PostEnd {post} /></div>
     </div>
@@ -204,7 +206,7 @@ const ogImage = ogImageUrl
     )}
     <BackToTopButton headings={[]} />
   </main>
-  <Footer />
+  <Footer sinApoyo />
   {nieve && <Nieve />}
 </PostLayout>
 

@@ -1,4 +1,5 @@
 ---
+// Sin lugares no se muestra nada: una sección vacía que solo vende espacio le resta valor al artículo.
 // "Dónde comer y dormir cerca": espacio que se vende a negocios (patrocinado: true).
 import { monetizacion } from "@/monetizacion";
 type Lugar = { nombre: string; tipo: string; nota?: string; url?: string; patrocinado?: boolean };
@@ -6,9 +7,9 @@ type Props = { lugares?: Lugar[]; zona: string };
 const { lugares = [], zona } = Astro.props;
 const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent(`Hola Rick, quiero aparecer en tu página en "${zona}"`)}`;
 ---
+{lugares.length > 0 && (
 <section class="cerca" data-pagefind-ignore>
   <h2>Dónde comer y dormir cerca</h2>
-  {lugares.length > 0 && (
     <ul>
       {lugares.map(l => (
         <li>
@@ -18,12 +19,12 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent(`Ho
         </li>
       ))}
     </ul>
-  )}
   <a class="cta" href={wa} target="_blank" rel="noopener">
     <b>¿Tienes una cabaña, restaurante o tour cerca de {zona}?</b>
     <span>Aparece aquí y en mis videos. Escríbeme por WhatsApp →</span>
   </a>
 </section>
+)}
 <style>
   .cerca { margin: 2.5rem 0; }
   h2 { font-size: 32px; margin: 0 0 1rem; }

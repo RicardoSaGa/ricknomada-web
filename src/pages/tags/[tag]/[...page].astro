@@ -12,6 +12,7 @@ import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyAll } from "@/utils/slugify";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import { temas, nombreTema } from "@/data/temas";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -31,19 +32,26 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 }
 
 const { page, tagName } = Astro.props;
+const tema = temas[Astro.params.tag!];
+const nombre = nombreTema(Astro.params.tag!, tagName);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`} noindex={page.total < 3}>
+<Layout
+  title={`${tema?.titulo ?? nombre} | ${config.site.title}`}
+  description={tema?.descripcion ?? `${t.pages.tagDesc} ${nombre}.`}
+  noindex={!tema || page.total < 3 || page.currentPage > 1}
+>
   <Header />
 
 
   <Main
-    pageTitle={`${t.pages.tagTitle}: ${tagName}`}
-    pageDesc={`${t.pages.tagDesc} "${tagName}".`}
+    pageTitle={tema?.titulo ?? nombre}
+    pageDesc={tema?.descripcion ?? `${t.pages.tagDesc} ${nombre}.`}
   >
+    {tema && page.currentPage === 1 && <div class="app-prose mb-8 max-w-3xl" set:html={tema.intro} />}
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

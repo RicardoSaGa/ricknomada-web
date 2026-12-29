@@ -13,7 +13,7 @@ const noticias = getSortedPosts(await getCollection("posts")).filter(p => p.data
   <Header />
   <main id="main-content" class="nt max-w-sitio">
     <h1>Noticias</h1>
-    <p class="sub">Cómo están hoy los lugares de Nuevo León: aperturas y cierres, agua en ríos y presas, frentes fríos, eventos y planes de temporada. Cada nota trae sus fuentes.</p>
+    <p class="sub">Cómo están hoy los lugares de Nuevo León: aperturas y cierres, agua en ríos y presas, frentes fríos, eventos y planes de temporada. Cada nota trae sus fuentes y la fecha del dato. Cuando algo cambia, la corrijo y arriba del artículo sale "Actualizado".</p>
     {noticias.length ? (
       <ul class="g">{noticias.map((p, i) => <Tarjeta post={p} grande={i === 0} prioridad={i === 0} />)}</ul>
     ) : (

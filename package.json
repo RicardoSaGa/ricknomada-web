@@ -14,6 +14,7 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint .",
+    "calidad": "node scripts/calidad.mjs",
     "start": "node dist/server/entry.mjs"
   },
   "dependencies": {

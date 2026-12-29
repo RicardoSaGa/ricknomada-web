@@ -13,6 +13,8 @@ type Props = {
   ogImage?: string;
   canonicalURL?: string;
   noindex?: boolean;
+  /** Carga AdSense. Solo en páginas con contenido propio (portada y artículos). */
+  anuncios?: boolean;
 };
 
 const { site } = config;
@@ -23,6 +25,7 @@ const {
   ogImage = resolveDefaultOgImagePath(config),
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   noindex = false,
+  anuncios = false,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
@@ -115,7 +118,7 @@ const rssHref = getAssetPath("rss.xml");
 
     <ClientRouter />
 
-    <CustomHead {title} {description} />
+    <CustomHead {title} {description} {anuncios} />
   </head>
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"

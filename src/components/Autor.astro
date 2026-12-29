@@ -1,0 +1,26 @@
+---
+// Quién escribe, al final de cada artículo. Enlaza a Quién soy y a Cómo trabajo.
+import { Image } from "astro:assets";
+import foto from "@/assets/site/ricardo-cara.jpg";
+type Props = { noticia?: boolean };
+const { noticia = false } = Astro.props;
+---
+<aside class="au" aria-label="Sobre el autor">
+  <Image src={foto} alt="Ricardo, de RickNómada" widths={[120, 240]} sizes="96px" loading="lazy" class="au-f" />
+  <div>
+    <p class="au-n">Ricardo · RickNómada</p>
+    <p>{noticia
+      ? "Vivo en Apodaca y sigo cómo están los parques, cerros y presas de Nuevo León. Los datos de esta nota salen de las fuentes que ves arriba."
+      : "Vivo en Apodaca y recorro Nuevo León en moto, a pie y con dron. Lo que cuento aquí lo viví yo; lo que consulté lleva su fuente."}</p>
+    <p class="au-l"><a href="/about/">Quién soy</a> · <a href="/como-trabajo/">Cómo trabajo</a> · <a href="/contacto/">¿Cambió un dato? Avísame</a></p>
+  </div>
+</aside>
+<style>
+  .au { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: 1.2rem; border: 1px solid var(--border); border-radius: 18px; margin: 0 0 1rem; }
+  .au :global(.au-f) { width: 96px; height: 96px; object-fit: cover; border-radius: 999px; }
+  .au p { margin: 0 0 .4rem; }
+  .au-n { font-family: var(--font-titulo); font-weight: 800; font-size: 24px; line-height: 1.1; }
+  .au .au-l { margin: 0; font-size: 15px; }
+  .au a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 480px) { .au { grid-template-columns: 72px minmax(0, 1fr); gap: .9rem; padding: 1rem; } .au :global(.au-f) { width: 72px; height: 72px; } }
+</style>

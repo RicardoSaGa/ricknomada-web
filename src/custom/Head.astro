@@ -3,12 +3,15 @@
 import { monetizacion } from "@/monetizacion";
 import { PUBLIC_ADSENSE_CLIENT, PUBLIC_GA_ID } from "astro:env/client";
 import Medicion from "@/components/Medicion.astro";
-type Props = { title: string; description: string };
+type Props = { title: string; description: string; anuncios?: boolean };
+// El script de anuncios solo va en portada y artículos: las políticas no permiten anuncios en páginas
+// de navegación, legales, de búsqueda, de error o sin contenido propio. La meta de verificación va en todas.
+const { anuncios = false } = Astro.props;
 const client = monetizacion.adsenseClient || PUBLIC_ADSENSE_CLIENT || "";
 const ga = PUBLIC_GA_ID || "";
 ---
 {client && <meta name="google-adsense-account" content={client} />}
-{client && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
+{client && anuncios && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`} crossorigin="anonymous"></script>}
 {ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>}
 {ga && <script is:inline define:vars={{ ga }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",ga);</script>}
 

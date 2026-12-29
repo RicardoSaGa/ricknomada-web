@@ -24,3 +24,15 @@ Este flujo aplica a colaboraciones publicadas, cortes de métricas y cambios de 
 - Prueba `/mediakit/`, `#colaboraciones`, `#lugares`, `#productos`, `#paquetes`, `#contacto` y `/anunciate/`. Comprueba pestañas, detalle móvil, fotos, videos, enlaces de WhatsApp sin enviar y navegación sin JavaScript. Verifica que se mantenga `noindex, nofollow`.
 - Evita promesas de resultados, importes públicos, recorridos virtuales y fotos de gestos exagerados. Identifica las colaboraciones y separa permisos de uso orgánico, pauta, originales y exclusividad.
 - Para un corte de datos, compara que los dos catálogos de planes sigan intactos. Para una nueva colaboración, comprueba que las métricas y demás casos sigan iguales. Si el cambio no generó diferencias, no redespliegues.
+
+## Calidad de los artículos (AdSense)
+
+AdSense rechazó el sitio el 25 dic 2026 por **contenido de bajo valor**. El 29 dic se corrigió lo que lo causaba. Para no regresar ahí:
+
+1. Corre `npm run calidad` antes de cada push. Revisa los artículos publicados y marca los cortos, los que parecen a medias, los datos vencidos y las notas sin fuentes.
+2. Un artículo de lugar se publica cuando contesta: cómo llegar y en qué vehículo, cuánto cuesta, cuánto se tarda, qué tan pesado es, qué llevar, qué salió mal y a quién no se lo recomienda. Guía: 500 palabras propias o más. Si no hay material para eso, se queda en borrador; no se rellena.
+3. Nada de "todavía no grabo", "próximamente" ni secciones vacías. Lo que Ricardo no vivió lleva fuente. Si su dato y una fuente no coinciden, van los dos.
+4. Los datos de campo salen de sus videos (las transcripciones), de los documentos del proyecto y de él. No se inventan escenas, horas ni opiniones suyas.
+5. El script de anuncios solo carga en la portada y en los artículos (`anuncios` en `Layout.astro`). No lo agregues a páginas legales, de búsqueda, de etiquetas, de error, `/secretos/`, `/deseos/` ni `/anunciate/`.
+6. Solo se indexan las etiquetas con introducción propia en `src/data/temas.ts`. Para sumar un tema, escribe su introducción; no quites el `noindex` de las demás.
+7. Al cambiar un artículo, conserva `pubDatetime` y pon `modDatetime`: es la fecha que ve el lector y la que sale en el sitemap.

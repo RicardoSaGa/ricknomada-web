@@ -38,6 +38,7 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
   title="RickNómada · Lugares de Nuevo León que vale la pena visitar"
   description="Cerros, cascadas y miradores de Nuevo León grabados con dron: cómo llegar, cuánto cuesta y qué hay. Arma tu Senderismo Wrapped 2026."
   ogImage={ogPortada}
+  anuncios
 >
   <Header sobreFoto />
   <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "RickNómada", url: "https://ricknomada.com/", inLanguage: "es-MX", publisher: { "@type": "Organization", name: "RickNómada", sameAs: ["https://www.youtube.com/@ricknomada", "https://www.facebook.com/ricknomadamx", "https://www.tiktok.com/@ricknomada", "https://www.instagram.com/ricknomada/"] } })} />
@@ -50,6 +51,12 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
         {recientes.map(p => <Tarjeta post={p} />)}
       </Carrusel>
     )}
+
+    <!-- Qué es el sitio, en dos líneas, para quien llega por primera vez -->
+    <section class="que max-w-sitio">
+      <h2>Lugares de Nuevo León, contados por alguien que ya fue</h2>
+      <p>Soy <a href="/about/">Ricardo</a>, vivo en Apodaca y cada que puedo agarro la moto, la cámara y el dron. Aquí dejo lo que no cabe en un video: por dónde se llega, qué vehículo aguanta el camino, cuánto me cobraron, a qué hora conviene y qué me salió mal. Los datos que cambian llevan fecha y fuente; así es <a href="/como-trabajo/">cómo trabajo</a>.</p>
+    </section>
 
     <ul class="cifras max-w-sitio" aria-label="RickNómada en números">
       {ini.cifras.map(c => <li><b>{c.valor}</b><span>{c.texto}</span></li>)}
@@ -120,6 +127,10 @@ const wa = `https://wa.me/${monetizacion.whatsapp}?text=${encodeURIComponent("Ho
   .b1 { background: var(--marca); color: var(--tinta); }
   .b2 { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); }
   .b3 { border: 2px solid var(--foreground); }
+  .que { width: 100%; box-sizing: border-box; margin: 0 auto; padding: clamp(28px, 4vw, 56px) max(4vw, 16px) 0; }
+  .que h2 { font-size: clamp(32px, 4.4vw, 48px); margin: 0 0 .6rem; }
+  .que p { font-size: 18px; max-width: 760px; margin: 0; color: var(--muted-foreground); }
+  .que a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .cifras { list-style: none; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 auto; padding: 1.4rem max(4vw, 16px) .4rem; }
   .cifras li { display: grid; gap: .1rem; }
   .cifras b { font-family: var(--font-titulo); font-size: clamp(30px, 4vw, 44px); line-height: 1; }

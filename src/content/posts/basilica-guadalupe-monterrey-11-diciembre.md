@@ -127,4 +127,6 @@ Le puse **8.5 de 10**. Lo único que le bajó: **la limpieza** (con tanta gente 
 4. **Pregunta el precio** antes de pedir en los restaurantes de alrededor.
 5. Si vas con niños, **quédense juntos**: en la explanada se junta muchísima gente.
 
-¿Tú vas cada 11 de diciembre o lo ves desde casa? Mi siguiente video es **el mirador de la Cruz**, para ver todo esto desde arriba.
+¿Quieres ver la colonia desde arriba y sin tanta gente? Cualquier otro día del año puedes subir a pie al [mirador de cristal de la Loma Larga](/posts/loma-larga-mirador-cristal/): las escaleras empiezan en la misma Independencia y en media hora estás junto a la Virgen.
+
+¿Tú vas cada 11 de diciembre o lo ves desde casa?

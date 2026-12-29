@@ -9,12 +9,15 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  seccion?: { nombre: string; url: string };
 };
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title, description, ogImage, canonicalURL, pubDatetime, modDatetime,
+  seccion = { nombre: "Lugares", url: "/posts/" },
+} = Astro.props;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -31,20 +34,31 @@ const structuredData = {
     {
       "@type": "Person",
       name: site.author,
-      ...(site.profile && { url: site.profile }),
+      url: new URL("/about/", Astro.site).href,
+      sameAs: config.socials.map(s => s.url),
     },
+  ],
+};
+
+const migas = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: seccion.nombre, item: new URL(seccion.url, Astro.site).href },
+    { "@type": "ListItem", position: 3, name: (title ?? site.title).replace(/ \| .*$/, "") },
   ],
 };
 
 // JSON.stringify leaves `<` alone, so a title containing `</script>` would
 // end the ld+json block early. `\u003c` reads back as `<` for JSON parsers.
-const structuredDataJson = JSON.stringify(structuredData).replace(
+const structuredDataJson = JSON.stringify([structuredData, migas]).replace(
   /</g,
   "\\u003c"
 );
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} {canonicalURL} anuncios>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />

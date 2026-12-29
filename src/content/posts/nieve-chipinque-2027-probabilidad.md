@@ -78,4 +78,6 @@ O sea: de los inviernos de 2021 a 2025, en **3 hubo nieve o aguanieve** reportad
 - Calzado que agarre. El hielo en el piso es lo que más lastima.
 - Capas, guantes y algo caliente en termo. Adentro del parque no se puede prender fuego.
 
+Mientras llega la nieve, los mismos frentes fríos dejan otra cosa que sí es seguido: la cama de nubes. Aquí está [cuándo se forma y desde dónde verla](/posts/temporada-frentes-frios-cama-de-nubes-2026/).
+
 En cuanto vea un aviso serio de aguanieve para la sierra, lo subo a mis redes. ¿Tú viste la de 2021 en vivo?

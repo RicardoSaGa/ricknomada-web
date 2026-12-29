@@ -10,6 +10,7 @@ import Pagination from "@/components/Pagination.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
+import { temas } from "@/data/temas";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -22,11 +23,21 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
+<Layout
+  title={page.currentPage > 1 ? `Lugares de Nuevo León, página ${page.currentPage} | ${config.site.title}` : `Lugares de Nuevo León: cerros, cascadas y miradores | ${config.site.title}`}
+  description="Guías de cerros, cascadas, presas y miradores de Nuevo León: cómo llegar, cuánto cuesta, qué tan pesado es y qué llevar, contado por alguien que ya fue."
+  noindex={page.currentPage > 1}
+>
   <Header />
 
 
   <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
+    {page.currentPage === 1 && (
+      <div class="app-prose mb-8 max-w-3xl">
+        <p>Cada guía contesta lo mismo que yo me pregunto antes de salir: <strong>por dónde se llega, qué vehículo aguanta el camino, cuánto cobran, cuánto se camina y a quién no se lo recomendaría</strong>. Si es tu primera vez subiendo cerros, empieza por <a href="/posts/cerros-para-subir-en-invierno-monterrey/">4 cerros ordenados por dificultad</a>. Si buscas agua, aquí están <a href="/posts/cascadas-cerca-de-monterrey/">las cascadas y charcos que he visitado</a>.</p>
+        <p>Por tema: {Object.entries(temas).map(([slug, x], i) => <>{i > 0 && " · "}<a href={`/tags/${slug}/`}>{x.corto}</a></>)}</p>
+      </div>
+    )}
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

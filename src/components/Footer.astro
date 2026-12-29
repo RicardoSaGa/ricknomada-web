@@ -2,6 +2,9 @@
 import Socials from "./Socials.astro";
 import Marca from "./Marca.astro";
 import Apoyo from "./Apoyo.astro";
+type Props = { sinApoyo?: boolean; noMarginTop?: boolean };
+// En los artículos la caja "¿Te sirvió?" ya sale arriba: no se repite en el pie.
+const { sinApoyo = false } = Astro.props;
 const anio = new Date().getFullYear();
 ---
 
@@ -19,6 +22,8 @@ const anio = new Date().getFullYear();
         <li><a href="/noticias/">Noticias</a></li>
         <li><a href="/tags/cerros/">Cerros</a></li>
         <li><a href="/tags/cascadas/">Cascadas y agua</a></li>
+        <li><a href="/tags/miradores/">Miradores</a></li>
+        <li><a href="/tags/gratis/">Planes gratis</a></li>
         <li><a href="/wrapped/">Senderismo Wrapped</a></li>
       </ul>
     </div>
@@ -26,14 +31,17 @@ const anio = new Date().getFullYear();
       <p class="tit">RickNómada</p>
       <ul>
         <li><a href="/about/">Quién soy</a></li>
+        <li><a href="/como-trabajo/">Cómo trabajo</a></li>
         <li><a href="/anunciate/">Anuncia tu negocio</a></li>
         <li><a href="/contacto/">Contacto</a></li>
         <li><a href="/privacidad/">Aviso de privacidad</a></li>
+        <li><a href="/terminos/">Términos de uso</a></li>
+        <li><a href="/secretos/">Lista por correo</a></li>
       </ul>
     </div>
-    <div class="col"><Apoyo compacto /></div>
+    {!sinApoyo && <div class="col"><Apoyo compacto /></div>}
   </div>
-  <p class="legal max-w-sitio">© {anio} RickNómada · Fotos y videos propios. Algunos enlaces son de afiliado: si compras, gano una pequeña comisión sin que te cueste más.</p>
+  <p class="legal max-w-sitio">© {anio} RickNómada · Fotos y videos propios, salvo los que llevan otro crédito. Algunos enlaces son de afiliado: si compras, gano una pequeña comisión sin que te cueste más.</p>
 </footer>
 
 <style>

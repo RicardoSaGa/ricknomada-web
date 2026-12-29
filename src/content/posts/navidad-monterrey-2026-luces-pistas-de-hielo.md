@@ -2,6 +2,7 @@
 title: "Navidad 2026 en Monterrey: luces, pistas de hielo y planes gratis (fechas y horarios)"
 description: "Macro Navidad, Regia Navidad en Plaza Zaragoza, Luztopía en Fundidora y el show sobre hielo de Apodaca: qué hay, cuánto cuesta y a qué hora ir este diciembre."
 pubDatetime: 2026-12-05T02:30:00-06:00
+modDatetime: 2026-12-29T01:56:00-06:00
 tipo: noticia
 featured: true
 nieve: true
@@ -17,6 +18,8 @@ galeria:
   - { src: ../../assets/rutas/navidad-contigo-apodaca/letras-apodaca.jpg, alt: "Las letras de Apodaca adornadas para Navidad" }
   - { src: ../../assets/rutas/navidad-contigo-apodaca/publico-lleno.jpg, alt: "Gradas llenas para ver el show navideño sobre hielo" }
 fuentes:
+  - { nombre: "Uno TV: Macro Navidad 2026 y fechas de los festejos de fin de año", url: "https://www.unotv.com/estados/nuevo-leon/macro-navidad-2026-anuncian-fechas-para-los-festejos-de-fin-de-ano-en-monterrey/" }
+  - { nombre: "Players of Life: qué hacer en Monterrey del 25 al 27 de diciembre de 2026", url: "https://playersoflife.com/monterrey/que-hacer-en-monterrey-fin-de-semana-25-27-diciembre-2026/" }
   - { nombre: "El Mundo MX: Macro Navidad 2026 y agenda de diciembre", url: "https://elmundomx.com/nuevoleon/cultura/que-hacer-en-monterrey-diciembre/" }
   - { nombre: "MVS Noticias: Luztopía 2026, fechas y precios", url: "https://mvsnoticias.com/nuevo-leon/2026/10/20/luztopia-regresa-a-monterrey-fechas-precios-y-nueva-tematica-en-parque-fundidora-750464.html" }
   - { nombre: "Telegrama: Luztopía abre con temática Navidad Retro", url: "https://telegrama.tv/nuevo-leon/comunidad/luztopia-2026-abre-en-parque-fundidora-con-tematica-navidad-retro" }
@@ -25,7 +28,7 @@ fuentes:
   - { nombre: "Sitio oficial de Luztopía (boletos)", url: "https://luztopia.mx" }
 ---
 
-Diciembre en Monterrey ya tiene pinos encendidos, pistas de hielo y luces por todos lados, y **casi todo es gratis**. Junté en un solo lugar lo que hay este 2026, con horarios y precios al **5 de diciembre**, para que armes tu salida sin andar buscando en diez páginas.
+Diciembre en Monterrey ya tiene pinos encendidos, pistas de hielo y luces por todos lados, y **casi todo es gratis**. Junté en un solo lugar lo que hay este 2026, con horarios y precios al **5 de diciembre** y las fechas de cierre revisadas el 29, para que armes tu salida sin andar buscando en diez páginas.
 
 Las fotos son del show sobre hielo de Apodaca, que fui a grabar yo.
 
@@ -40,7 +43,7 @@ Las fotos son del show sobre hielo de Apodaca, que fui a grabar yo.
 
 ## Macro Navidad (Macroplaza)
 
-Es la más grande del centro: **pista de hielo, rueda de la fortuna, carrusel iluminado, corredor de comida y decoración por toda la explanada**, sin costo. Arrancó a finales de noviembre y dura todo diciembre.
+Es la más grande del centro: **pista de hielo, rueda de la fortuna, carrusel iluminado, corredor de comida y decoración por toda la explanada**, sin costo. Arrancó a finales de noviembre y sigue hasta el **15 de enero de 2027**.
 
 - **Lunes a jueves:** 4:00 a 9:00 p.m.
 - **Viernes a domingo:** 4:00 a 10:00 p.m.
@@ -70,9 +73,19 @@ Fui a grabarlo y me sorprendió: un **show sobre hielo con patinadores, acróbat
 
 Te dejo [toda la info del show de Apodaca y cómo registrarte](/posts/navidad-contigo-apodaca-show-sobre-hielo/).
 
-## Este fin de semana: mercado navideño en Fundidora
+## Qué sigue abierto después de Año Nuevo
 
-El **sábado 5 y domingo 6 de diciembre** está el **Mercado Hecho en Nuevo León Navidad 2026** en la **Nave Lewis del Parque Fundidora**, con unos 250 emprendedores locales. Sábado de 10 a.m. a 9 p.m. y domingo de 10 a.m. a 8 p.m. Buen pretexto para comprar regalos y quedarte a Luztopía en la noche.
+Si diciembre se te fue volando, todavía alcanzas:
+
+| Evento | Último día |
+|---|---|
+| Luztopía (Fundidora) | 6 de enero de 2027 |
+| Navidad Contigo (Apodaca) | 6 de enero de 2027, con registro |
+| Macro Navidad (Macroplaza) | 15 de enero de 2027 |
+
+La primera semana de enero es buena fecha para ir: ya pasó lo más fuerte y siguen las luces. Yo fui a mediados de diciembre a las dos del centro la misma noche; aquí está [la comparación entre Macro Navidad y Regia Navidad](/posts/macro-navidad-vs-regia-navidad-monterrey-2026/), con lo que tiene cada una.
+
+¿Quieres salir de la ciudad? En Santiago pusieron la [Navidad Mágica en la Plaza Ocampo](/posts/navidad-magica-santiago-plaza-ocampo/), y en San Pedro los pinos del [Parque Rufino Tamayo](/posts/navidad-parque-rufino-tamayo-san-pedro/).
 
 ## Consejos para que no se te haga pesado
 

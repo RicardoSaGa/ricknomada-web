@@ -85,4 +85,6 @@ La **Sierra Las Mitras** es **Área Natural Protegida estatal desde el 24 de nov
 
 Sí, si te gusta caminar y quieres algo distinto a los cerros de siempre. No es para ir de paseo con niños chiquitos ni en chanclas, pero con calma, temprano y con agua, es una de esas rutas que te hacen decir "¿esto está en Santa Catarina?".
 
-Si ya fuiste, cuéntame por dónde subiste. Y si quieres más lugares así, en RickNómada subo los que voy descubriendo en Nuevo León.
+Si lo tuyo es más el amanecer que la historia, en el mismo municipio está [La Rayita](/posts/la-rayita-la-huasteca/), más corta pero con una orilla que hay que respetar. Y si apenas empiezas a caminar cerros, primero mira [cuál te toca según tu condición](/posts/cerros-para-subir-en-invierno-monterrey/).
+
+Si ya fuiste a las minas, cuéntame por dónde subiste.

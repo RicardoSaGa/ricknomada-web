@@ -119,4 +119,6 @@ Les pongo **8 a las dos**. **Están bonitas**, se pasa una buena noche y lo mejo
 - **Ojo el 24 y el 31:** la Macro Navidad abre solo en la mañana.
 - Si vas en carro, hay estacionamientos de paga alrededor de la Macro; también puedes llegar en **Metro** (estación Zaragoza).
 
+Si te sobra tarde antes de que prendan las luces, los [puentes peatonales nuevos sobre el Santa Catarina](/posts/puentes-la-virgen-puente-nuevo-monterrey/) también están en Monterrey y se cruzan gratis. Y para ver qué más hay y hasta cuándo, está la guía de [Navidad 2026 en Monterrey](/posts/navidad-monterrey-2026-luces-pistas-de-hielo/).
+
 Y tú, ¿cuál te late más, la del Municipio o la del Estado? Te leo en los comentarios de mi video.

@@ -2,6 +2,7 @@
 title: "Navidad Contigo en Apodaca: el show sobre hielo donde Santa hace nevar"
 description: "Patinadores disfrazados, una acróbata volando, un aro de fuego y Santa llenando todo de nieve. Cómo registrarte gratis, horarios y qué más hay alrededor."
 pubDatetime: 2026-12-05T01:00:00-06:00
+modDatetime: 2026-12-29T01:57:00-06:00
 featured: true
 nieve: true
 tags: ["navidad", "gratis", "apodaca", "planes"]
@@ -73,5 +74,13 @@ Aunque no alcances lugar para el show, vale la pena ir:
 - **Llega 30 minutos antes** de tu función: se forma fila para entrar a las gradas.
 - **Abrígate:** la pista está bajo una carpa, pero es hielo de verdad y se siente el frío.
 - **Graba el final desde abajo** cuando Santa hace nevar: con la nieve cayendo de frente se ve como en las fotos de aquí.
+
+## Si ya no alcanzaste registro
+
+- **Ve de todos modos** por el patinaje libre, la rueda y la foto con el pino. Eso no depende de tu función.
+- **Cambia de noche.** La [Macro Navidad y la Regia Navidad](/posts/macro-navidad-vs-regia-navidad-monterrey-2026/), en el centro de Monterrey, no piden registro y están a unos pasos una de la otra. La Macro sigue hasta el 15 de enero.
+- **Compara todo lo que hay** en la guía de [Navidad 2026 en Monterrey](/posts/navidad-monterrey-2026-luces-pistas-de-hielo/), con fechas de cierre.
+
+Y si eres de Apodaca y te preguntas por la laguna que sale en las fotos de dron, aquí te cuento [cómo se entra a Dream Lagoons](/posts/dream-lagoons-apodaca/).
 
 ¿Ya fuiste? Toca el botón de nieve de abajo y haz nevar esta página tú también. ❄️

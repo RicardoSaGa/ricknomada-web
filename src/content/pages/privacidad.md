@@ -3,13 +3,17 @@ title: "Aviso de privacidad"
 description: "Qué datos se usan en ricknomada.com, cookies, publicidad de Google y enlaces de afiliado."
 ---
 
-_Última actualización: 4 de diciembre de 2026._
+_Última actualización: 29 de diciembre de 2026._
 
-En **ricknomada.com** (RickNómada) respetamos tu privacidad. Este aviso explica qué información se usa cuando visitas la página.
+El responsable de los datos de **ricknomada.com** es Ricardo (RickNómada), desde Apodaca, Nuevo León, México. Este aviso explica qué información se usa cuando visitas la página, para qué y cómo pedir que se borre.
 
 ## Información que no te pedimos
 
 Para leer los artículos no necesitas crear una cuenta ni darnos tus datos.
+
+## Estadísticas de visitas
+
+Para saber qué artículos sirven contamos las visitas y los clics: página vista, enlace que tocaste, de qué sitio llegaste, tipo de dispositivo y ubicación aproximada (país, estado y ciudad). A cada visita se le pone un número al azar que se borra al cerrar la pestaña. **No guardamos tu dirección IP** en estas estadísticas. También usamos Cloudflare Web Analytics, que funciona sin cookies.
 
 ## Senderismo Wrapped
 
@@ -25,9 +29,14 @@ Si dejas una carta **abierta**, guardamos el nombre o apodo y el mensaje que esc
 
 ## Cookies y publicidad
 
-Esta página muestra anuncios de **Google AdSense**. Google y sus socios usan cookies para mostrar anuncios según tus visitas a este y otros sitios. Puedes desactivar la publicidad personalizada en [Configuración de anuncios de Google](https://adssettings.google.com) y conocer más en [cómo usa Google los datos](https://policies.google.com/technologies/partner-sites).
+La portada y los artículos usan **Google AdSense** para mostrar publicidad.
 
-También podemos usar herramientas de estadísticas para saber cuántas personas visitan cada página, de forma agregada.
+- Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este sitio o a otros.
+- Con las cookies de publicidad, Google y sus socios pueden mostrarte anuncios según tus visitas a este y a otros sitios de internet.
+- Puedes desactivar la publicidad personalizada en la [Configuración de anuncios de Google](https://adssettings.google.com). Para otros proveedores, en [aboutads.info](https://www.aboutads.info/choices/).
+- Aquí explica Google [cómo usa los datos de los sitios que usan sus servicios](https://policies.google.com/technologies/partner-sites).
+
+También puedes borrar o bloquear las cookies desde tu navegador; los artículos se siguen leyendo igual. El sitio guarda en tu navegador, sin mandarlo a ningún lado, si prefieres el modo claro u oscuro.
 
 ## Enlaces de afiliado
 
@@ -36,6 +45,18 @@ Algunos enlaces a productos (por ejemplo, Amazon o Mercado Libre) son de afiliad
 ## Videos de YouTube
 
 Los videos se cargan solo cuando tocas el botón de reproducir, desde el dominio de privacidad mejorada de YouTube.
+
+## Tus derechos
+
+Puedes pedir en cualquier momento ver, corregir o borrar los datos que nos hayas dado, u oponerte a que se usen. Escríbenos desde [Contacto](/contacto/) diciendo qué quieres hacer y con qué correo o número de carta. No vendemos datos personales.
+
+## Menores de edad
+
+El sitio es para público general y no pide datos a menores. Si crees que un menor dejó sus datos, escríbenos y los borramos.
+
+## Cambios a este aviso
+
+Si cambia la forma en que usamos la información, se actualiza esta página y la fecha de arriba.
 
 ## Contacto
 

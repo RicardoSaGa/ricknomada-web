@@ -16,11 +16,12 @@ const ruta = Astro.url.pathname;
 
 const links = [
   { href: "/posts/", label: "Lugares" },
+  { href: "/tags/cerros/", label: "Cerros" },
+  { href: "/tags/cascadas/", label: "Cascadas" },
   { href: "/noticias/", label: "Noticias" },
-  { href: "/wrapped/", label: "Senderismo Wrapped" },
-  { href: "/secretos/", label: "🔒 Secretos" },
-  { href: "/anunciate/", label: "Anúnciate" },
+  { href: "/wrapped/", label: "Wrapped" },
   { href: "/about/", label: "Quién soy" },
+  { href: "/anunciate/", label: "Anúnciate" },
 ];
 const activo = (h: string) => ruta.startsWith(h);
 ---

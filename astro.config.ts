@@ -21,6 +21,18 @@ import {
 } from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
 import cloudflare from "@astrojs/cloudflare";
+import { existsSync, readFileSync } from "node:fs";
+import { temas } from "./src/data/temas";
+
+/** Última fecha del artículo (modDatetime o, si no hay, pubDatetime) para el sitemap. */
+function fechaArticulo(slug: string) {
+  const ruta = new URL(`./src/content/posts/${slug}.md`, import.meta.url);
+  if (!existsSync(ruta)) return undefined;
+  const texto = readFileSync(ruta, "utf8");
+  const valor = /^modDatetime: *(\S+)/m.exec(texto)?.[1] ?? /^pubDatetime: *(\S+)/m.exec(texto)?.[1];
+  const fecha = valor ? new Date(valor) : undefined;
+  return fecha && !Number.isNaN(fecha.getTime()) ? fecha.toISOString() : undefined;
+}
 
 export default defineConfig({
   site: config.site.url,
@@ -30,10 +42,21 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: page =>
-        !/\/(panel|search|archives|santa)\/?$/.test(page) &&
-        !/\/(basilica|santiago)\/?$/.test(page) &&
-        !/\/tags(\/|$)/.test(page),
+      // Fuera del sitemap: panel, búsqueda, archivo, lista por correo, páginas 2, 3… del listado,
+      // la nave de Año Nuevo (temporal) y las etiquetas que no son tema principal.
+      filter: page => {
+        const ruta = new URL(page).pathname;
+        if (/^\/(panel|search|archives|santa|secretos|deseos|basilica|santiago)(\/|$)/.test(ruta)) return false;
+        if (/^\/posts\/\d+\/?$/.test(ruta)) return false;
+        const tema = ruta.match(/^\/tags\/([^/]+)\/?$/);
+        if (/^\/tags(\/|$)/.test(ruta)) return !!tema && tema[1] in temas;
+        return true;
+      },
+      serialize: item => {
+        const slug = new URL(item.url).pathname.match(/^\/posts\/([^/]+)\/$/)?.[1];
+        const fecha = slug && fechaArticulo(slug);
+        return fecha ? { ...item, lastmod: fecha } : item;
+      },
     }),
     inlineTocDeprecation(),
   ],
